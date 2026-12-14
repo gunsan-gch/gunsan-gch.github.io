@@ -404,6 +404,7 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
 .subjc{--subject:#2f5bea;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:3px 13px;width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;text-align:left}
 .subjc[data-subj="hangul"]{--subject:#006783}
 .subjc[data-subj="excel"]{--subject:#107c41}
+.subjc[data-subj="ppt"]{--subject:#b63d1d}
 .subjc .ic{grid-row:1/3;display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--subject);color:#fff;font-size:1.45rem;font-weight:900}
 .subjc b{font-size:1.06rem}
 .subjc small{color:#475467;font-size:.82rem;line-height:1.42}
@@ -463,7 +464,7 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
     <button class="tbtn reset" id="resetTop" aria-label="이 회차 처음부터 다시 하기">↺ 초기화</button>
     <button class="tbtn master" id="masterBtn" aria-label="실기 마스터">🎓<span class="wl"> 실기 마스터</span></button>
     <button class="tbtn" id="helpBtn" aria-label="도움말">?</button>
-    <button class="tbtn subj" id="subjBtn" aria-haspopup="dialog" aria-controls="subjDlg" aria-label="과목 바꾸기 (워드프로세서 / ITQ 아래한글 / ITQ 엑셀)">⇄<span class="wl"> 과목</span></button>
+    <button class="tbtn subj" id="subjBtn" aria-haspopup="dialog" aria-controls="subjDlg" aria-label="과목 바꾸기 (워드프로세서 / ITQ 아래한글 / ITQ 엑셀 / ITQ 한글파워포인트)">⇄<span class="wl"> 과목</span></button>
   </div>
   <nav class="map" id="map" aria-label="단계 바로 가기"></nav>
 </header>
@@ -567,6 +568,7 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
     <button class="subjc" data-subj="word"><span class="ic" aria-hidden="true">📝</span><b>워드프로세서</b><small>한글 · 신입사원의 첫 업무 보고</small></button>
     <button class="subjc" data-subj="hangul"><span class="ic" aria-hidden="true">한</span><b>ITQ 아래한글</b><small>한글 2022 / 2020 · 1~3회차 (A · B · C형)</small></button>
     <button class="subjc" data-subj="excel"><span class="ic" aria-hidden="true">📊</span><b>ITQ 엑셀</b><small>MS 엑셀 2021 · 1~3회차 (A · B · C형)</small></button>
+    <button class="subjc" data-subj="ppt"><span class="ic" aria-hidden="true">P</span><b>ITQ 한글파워포인트</b><small>MS 파워포인트 2021 · 1~3회차 (A · B · C형)</small></button>
   </div>
   <button class="btn" id="subjCancel" hidden>현재 과목으로 돌아가기</button>
 </div></dialog>
@@ -1691,8 +1693,8 @@ $('#masterDlg').addEventListener('click',e=>{
     const idx=curM().findIndex(m=>m.id===EXAMS[E.round][j][4]);go(idx<0?0:idx);toast('힌트: 이 단계를 확인하고 🎓에서 이어 하세요')}
 });
 
-/* ───────── 3과목 전환 네비게이션 (워드 · ITQ 아래한글 · ITQ 엑셀) ───────── */
-const destinations={word:'index.html#word',hangul:'hangul.html',excel:'excel.html'};
+/* ───────── 4과목 전환 네비게이션 (워드 · ITQ 아래한글 · ITQ 엑셀 · ITQ 한글파워포인트) ───────── */
+const destinations={word:'index.html#word',hangul:'hangul.html',excel:'excel.html',ppt:'ppt.html'};
 const allowedSubject=x=>typeof x==='string'&&Object.hasOwn(destinations,x);
 function resolveSubject(here,hash,remembered){
   const h=hash.slice(1);

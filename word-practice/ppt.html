@@ -1,0 +1,1621 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ITQ 한글파워포인트(MS 파워포인트 2021) 실기를 3개 회차(A · B · C형)로 한 단계씩 따라 하며 연습해요.">
+<title>ITQ 한글파워포인트 연습 · 군산여상</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f8f5f3;--card:#fff;--ink:#1d2433;--muted:#475467;--line:#e5dcd7;
+  --brand:#b63d1d;--brand-d:#8c2b13;--brand-l:#fff1eb;--brand-b:#e39b86;--brand-bd:#c04424;
+  --ok:#11713a;--ok-l:#e7f7ec;--hi:#fff1a8;--hi-b:#d99a00;--red:#b42318;--orange:#a64b00;--focus:#8c2b13;
+  --exam-yellow:#ffff00;--exam-green:#c5e0b4;--exam-green-d:#4f7934;
+  --r:16px;--sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;line-height:1.55;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:where(button,a,summary,select,input,textarea,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 2px #fff;border-radius:8px}
+img{max-width:100%;height:auto;display:block}
+kbd{display:inline-block;font:inherit;font-size:.82em;font-weight:700;line-height:1.3;padding:1px 7px;margin:0 1px;border:1px solid #cdbdb6;border-bottom-width:3px;border-radius:6px;background:#fff;color:#1d2433;white-space:nowrap}
+.k{white-space:nowrap}
+b{font-weight:800}
+.hidden,[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ── 상단 ── */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:auto;padding:8px 16px 6px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;row-gap:6px}
+.logo{display:flex;align-items:center;gap:8px;min-width:0}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:18px;font-weight:900;flex:none}
+.logo strong{font-size:1rem;letter-spacing:-.03em;white-space:nowrap}
+.rank{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--brand-l);color:var(--brand-d);border-radius:999px;padding:4px 12px 4px 6px;font-size:.85rem;font-weight:800;white-space:nowrap}
+.rank .em{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px}
+.tbtn{padding:7px 11px;border-radius:10px;font-size:.85rem;font-weight:700;background:#f3efed;white-space:nowrap}
+.tbtn:hover{background:#e7dfdb}
+.tbtn.whob{background:#fff3b0;color:#7a5b00}
+.tbtn.roundb{background:var(--brand-l);color:var(--brand-d)}
+.tbtn.reset{background:#fdecec;color:var(--red)}
+.tbtn.reset:hover{background:#fbd5d5}
+.tbtn.master{background:#ede9fe;color:#5b21b6}
+.tbtn.subj{background:#eef2f7;color:#344054}
+.map{max-width:980px;margin:auto;padding:2px 16px 10px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.map::-webkit-scrollbar{display:none}
+.mapg{flex:none;align-self:center;font-size:.68rem;font-weight:900;color:var(--brand-d);background:var(--brand-l);border-radius:7px;padding:4px 6px;white-space:nowrap}
+.dot{flex:1 0 30px;max-width:44px;height:30px;border-radius:9px;background:#f0eae7;color:#475467;font-size:.78rem;font-weight:800;display:grid;place-items:center;position:relative;transition:.15s}
+.dot:hover{background:#e6dbd6}
+.dot.done{background:var(--ok);color:#fff}
+.dot.cur{background:var(--brand);color:#fff;box-shadow:0 0 0 3px var(--brand-b)}
+.dot.done.cur{background:var(--ok);box-shadow:0 0 0 3px #9ddbb2}
+
+/* ── 본문 ── */
+main{max-width:980px;margin:auto;padding:18px 16px 110px}
+main:focus{outline:none}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--line)}
+.head{display:flex;gap:14px;align-items:center;padding:18px 20px}
+.num{flex:none;width:56px;height:56px;border-radius:16px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.55rem;font-weight:900;letter-spacing:-.04em}
+.num.ok{background:var(--ok)}
+.head h1{margin:0;font-size:1.48rem;letter-spacing:-.04em;line-height:1.25}
+.head p{margin:2px 0 0;color:var(--muted);font-size:.94rem}
+.head .tag{margin-left:auto;align-self:flex-start;font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--ok-l);color:var(--ok);white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.col{display:grid;gap:14px;min-width:0}
+.grid .card{padding:16px;min-width:0}
+.grid .extra,.grid .help{margin-top:0}
+.grid .help{padding:6px 16px}
+.grid .dls{grid-template-columns:1fr}
+.lab{display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:900;letter-spacing:.02em;color:var(--muted);margin:0 0 10px}
+.lab i{font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:.75rem;flex:none}
+.lab .l1{background:#7c3aed}.lab .l2{background:var(--orange)}.lab .l3{background:var(--brand)}.lab .l4{background:var(--ok)}.lab .l5{background:var(--red)}
+.labn{font-weight:600;color:var(--brand-d);letter-spacing:0}
+
+/* 완성 모습 */
+.goal{display:grid;gap:8px}
+.goal button{display:block;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff;position:relative}
+.goal button::after{content:"🔍 크게";position:absolute;right:6px;bottom:6px;background:rgba(29,36,51,.78);color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:6px;opacity:0;transition:.15s}
+.goal button:hover::after,.goal button:focus-visible::after{opacity:1}
+.goal img{width:100%;height:auto}
+.goal.tall img{max-height:310px;object-fit:cover;object-position:top}
+
+/* 염 대리 */
+.mascot{display:flex;align-items:flex-end;gap:6px;margin-top:12px}
+.mascot img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 2px 8px rgba(16,24,40,.12)}
+.bubble{position:relative;background:#fff8d6;border:2px solid #ffd84d;border-radius:14px;padding:9px 12px;font-size:.92rem;font-weight:600}
+.bubble::before{content:"";position:absolute;left:-9px;bottom:14px;border:8px solid transparent;border-right-color:#ffd84d;border-left:0}
+.bubble small{display:block;font-size:.72rem;font-weight:900;color:#854d0e;margin-bottom:1px}
+
+/* 메뉴 경로 */
+.paths{display:grid;gap:8px}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:.87rem}
+.path .seg{background:#fff;border:1px solid #d7c7c0;border-radius:8px;padding:4px 9px;font-weight:700}
+.path .seg:first-child{background:var(--brand-l);border-color:var(--brand-b);color:var(--brand-d)}
+.path .arr{color:#667085;font-weight:900}
+.path .or{font-size:.76rem;color:var(--muted);margin-left:3px}
+
+/* 가짜 대화상자 */
+.dlg{border:1px solid #d7c7c0;border-radius:10px;overflow:hidden;background:#fcfaf9;box-shadow:0 4px 14px rgba(16,24,40,.08);margin-bottom:10px}
+.dlg:last-child{margin-bottom:0}
+.dlg .bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#faf5f3,#f0e5e0);padding:7px 11px;font-size:.85rem;font-weight:800;border-bottom:1px solid #dfd0ca}
+.dlg .bar span{color:#667085;font-weight:400}
+.dlg .tabs{display:flex;gap:2px;padding:6px 8px 0;border-bottom:1px solid #dfd0ca;background:#f5edea;overflow-x:auto;scrollbar-width:none}
+.dlg .tab{font-size:.75rem;padding:4px 9px;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;color:#475467;white-space:nowrap}
+.dlg .tab.on{background:#fcfaf9;border-color:#dfd0ca;color:var(--ink);font-weight:800;margin-bottom:-1px}
+.dlg .body{padding:10px 11px;display:grid;gap:6px}
+.dlg .sec{font-size:.73rem;font-weight:900;color:var(--brand-d);margin-top:4px;display:flex;align-items:center;gap:6px}
+.dlg .sec::after{content:"";flex:1;height:1px;background:#e4d5cf}
+.fld{display:grid;grid-template-columns:minmax(78px,38%) 1fr;align-items:center;gap:8px;font-size:.84rem}
+.fld .fl{color:#475467;text-align:right;line-height:1.25;font-weight:600}
+.fld .fv{display:flex;align-items:center;gap:7px;background:var(--hi);border:1.5px solid var(--hi-b);border-radius:6px;padding:4px 8px;font-weight:800;line-height:1.3;min-height:30px}
+.sw{width:18px;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,.3);flex:none}
+.chk{width:16px;height:16px;border-radius:4px;background:var(--brand);color:#fff;display:inline-grid;place-items:center;font-size:11px;flex:none}
+.chk.off{background:#fff;border:1.5px solid #667085}
+.dlg .foot{display:flex;justify-content:flex-end;gap:6px;padding:0 11px 10px}
+.dlg .foot span{font-size:.75rem;padding:4px 14px;border-radius:6px;border:1px solid #d7c7c0;background:#fff}
+.dlg .foot span:first-child{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:800}
+
+/* 체크리스트 */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.step{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:.15s;font-size:.96rem;user-select:none}
+.step:hover{border-color:var(--brand-b);background:#fffaf8}
+.step .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #b5a7a1;display:grid;place-items:center;font-weight:900;font-size:.85rem;color:#667085;background:#fff;transition:.15s}
+.step.on{border-color:#9ddbb2;background:var(--ok-l)}
+.step.on .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.step.on .tx{color:#1f5e39}
+.step .tx{padding-top:1px;min-width:0}
+.step.cur{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-l)}
+.step .peek,.stepbody .peek{margin-left:auto;align-self:center;flex:none;padding:4px 9px;border-radius:8px;background:var(--brand-l);color:var(--brand-d);font-size:.76rem;font-weight:800}
+.step .peek:hover,.stepbody .peek:hover{background:#ffe1d5}
+.stepbody{list-style:none;margin:-2px 0 4px;padding:12px;border-radius:12px;background:#fff8f5;border:1.5px solid #ecc2b3;display:grid;gap:10px;animation:open .2s ease-out}
+.stepbody>*{min-width:0}
+.stepbody .dlg,.stepbody .card{margin:0;box-shadow:none}
+.stepbody .bodyhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stepbody .bodylab{flex:1;margin:0;font-size:.78rem;font-weight:900;color:var(--brand-d)}
+.stepbody .complete{justify-content:center}
+@keyframes open{from{opacity:0;transform:translateY(-4px)}}
+.allvals{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.allvals>summary{cursor:pointer;font-size:.85rem;font-weight:800;color:var(--muted);padding:4px 0}
+.allvals[open]>summary{margin-bottom:8px}
+.allvals>*{min-width:0}
+.stepnote{font-size:.8rem;color:var(--muted);margin:8px 2px 0}
+.snote{margin:0;font-size:.86rem;color:#344054;line-height:1.55}
+.snote.warn{background:#fff8d6;border:1.5px solid #f2b705;border-radius:10px;padding:8px 10px}
+.snote.good{background:var(--ok-l);border:1.5px solid #9ddbb2;border-radius:10px;padding:8px 10px}
+.snote.bad{background:#fdecec;border:1.5px solid #f3b1b1;border-radius:10px;padding:8px 10px;color:#7a1c14;font-weight:700}
+
+/* 막혔어요 · 부가 */
+.help{margin-top:14px;padding:6px 16px}
+.help summary{cursor:pointer;font-weight:800;padding:8px 0;list-style:none;display:flex;align-items:center;gap:8px}
+.help summary::-webkit-details-marker{display:none}
+.help summary::before{content:"🆘"}
+.help summary::after{content:"펼치기 ▾";margin-left:auto;font-size:.78rem;color:var(--muted);font-weight:600}
+.help[open] summary::after{content:"접기 ▴"}
+.qa{border-top:1px dashed var(--line);padding:9px 0;font-size:.9rem}
+.qa b{display:block;color:var(--red);font-weight:800}
+.qa b::before{content:"Q. "}
+.qa span::before{content:"→ ";color:var(--ok);font-weight:900}
+.extra{margin-top:14px;padding:16px}
+.xhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.xhead h2,.xhead b{margin:0;font-size:.94rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:10px;font-weight:800;font-size:.85rem;background:var(--brand-l);color:var(--brand-d);text-decoration:none;white-space:nowrap}
+.btn:hover{background:#ffe1d5}
+.btn[aria-pressed="true"]{background:var(--brand);color:#fff}
+.cbox .copyzone{background:#fcf9f7;border:1px dashed #d7beb4;border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.68;max-height:220px;overflow:auto;user-select:text}
+.dls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.dl{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;background:#fff;font-weight:800;font-size:.87rem}
+.dl:hover{border-color:var(--brand-b);background:#fff9f6}
+.dl .ic{font-size:1.35rem;flex:none}
+.dl small{display:block;font-weight:500;color:var(--muted);font-size:.74rem}
+.splitdemo{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:2px solid #1d2433;border-radius:10px;padding:6px;background:#1d2433;max-width:320px}
+.splitdemo div{background:#fff;border-radius:5px;height:70px;display:grid;place-items:center;font-size:.78rem;font-weight:800;text-align:center;line-height:1.3}
+.splitdemo div:last-child{background:var(--brand-l);color:var(--brand-d)}
+
+/* ── 파워포인트 전용 인터랙티브 위젯 4종 ── */
+.slidemap,.ppttbl,.chartspec,.animmap{min-width:0;background:#fff;border:1px solid #e6d6cf;border-radius:12px;padding:12px;display:grid;gap:10px}
+.ppttools{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.ppttools .btn{min-height:38px;white-space:normal}
+.pptscroll{min-width:0;max-width:100%;overflow:auto;padding:2px;overscroll-behavior-inline:contain}
+.pptcaption{margin:0;font-size:.8rem;line-height:1.55;color:var(--muted)}
+.ppttitle{margin:0;font-size:.93rem;font-weight:900;color:var(--brand-d)}
+
+/* ① 6슬라이드 스토리보드 맵 */
+.slidemap .mbar{display:grid;grid-template-columns:auto 1fr;gap:7px;align-items:stretch}
+.slidemap .skip1{display:grid;place-items:center;padding:6px 10px;border-radius:9px;background:var(--brand-l);color:var(--brand-d);font-size:.76rem;font-weight:900;border:1px solid var(--brand-b);white-space:nowrap}
+.slidemap .mrule{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:9px;background:#e4f2dc;color:#1b4d24;border:1.5px solid #598a3f;font-size:.8rem;font-weight:900}
+.slidemap .mrule:hover{background:#d4eac8}
+.slidemap .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.slidemap .scard{display:grid;gap:3px;justify-items:center;position:relative;padding:8px 6px;border:1.5px solid #d9cbc4;border-radius:10px;background:#fff;text-align:center;transition:.15s}
+.slidemap .scard:hover{border-color:var(--brand);background:#fff9f6}
+.slidemap .scard[aria-current="step"]{border-color:var(--brand);background:var(--brand-l);box-shadow:0 0 0 2px var(--brand-b)}
+.slidemap .scard .here{position:absolute;top:-8px;right:6px;padding:1px 7px;border-radius:8px;background:var(--brand);color:#fff;font-size:.66rem;font-weight:900}
+.slidemap .scard i{display:grid;place-items:center;width:100%;max-width:72px;aspect-ratio:1.414;font-style:normal;font-size:.82rem;font-weight:900;border-radius:4px;border:1px solid #9ab98f;color:#1d4722;background:linear-gradient(#4f7934 24%,#fff 24%)}
+.slidemap .scard.cover i{background:linear-gradient(125deg,#fff 20%,#ffe7dc 20% 80%,#fff 80%);border-color:var(--brand-b);color:var(--brand-d)}
+.slidemap .scard b{font-size:.79rem;line-height:1.25;color:var(--ink)}
+.slidemap .scard small{font-size:.71rem;font-weight:800;color:var(--brand-d)}
+
+/* ② 슬라이드 4 표 + 상단/좌측 도형 미리보기 (셀 클릭 복사) */
+.ppttbl table{width:100%;min-width:280px;border-collapse:separate;border-spacing:3px;table-layout:fixed;color:#16381e;font-family:'굴림',Gulim,'Malgun Gothic',sans-serif;font-size:.75rem}
+.ppttbl thead td{width:21%;background:none}
+.ppttbl thead th:nth-child(2){width:34%}
+.ppttbl thead th:nth-child(3){width:45%}
+.ppttbl :is(th,td){position:relative;isolation:isolate;padding:0;vertical-align:middle}
+.ppttbl thead th{background:linear-gradient(#4f7934,#4f7934) center/100% 62% no-repeat;border-radius:2px}
+.ppttbl thead th::before{content:"";position:absolute;inset:2px 6%;z-index:-1;background:#a9d18e;border:1px solid #3c6127}
+.ppttbl[data-form="A"] thead th::before{clip-path:polygon(11% 0,89% 0,100% 50%,89% 100%,11% 100%,0 50%)}
+.ppttbl[data-form="B"] thead th::before{border-radius:50% 0 50% 50%}
+.ppttbl[data-form="C"] thead th::before{border-radius:0 28px 28px 0;clip-path:polygon(11% 0,100% 0,100% 100%,11% 100%,0 50%)}
+.ppttbl tbody th::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,#4f7934,#b8d8a2 45%,#ffffff);border:1px solid #597c46;border-radius:0 14px 0 0}
+.ppttbl[data-form="C"] tbody th::before{border-radius:0;clip-path:polygon(0 0,86% 0,100% 16%,100% 100%,14% 100%,0 84%)}
+.ppttbl tbody td{background:#b4d39c;border:1px solid #8eb374}
+.ppttbl tbody td:hover,.ppttbl th:hover{filter:brightness(.95)}
+.ppttbl button[data-copy]{display:block;width:100%;padding:9px 5px;background:transparent;color:#111;font-weight:600;line-height:1.35;text-align:center;cursor:copy;word-break:keep-all;overflow-wrap:anywhere}
+.ppttbl thead button[data-copy]{padding:11px 10%;font-weight:800}
+.ppttbl tbody th button[data-copy]{font-weight:800;color:#152e18}
+
+/* ③ 슬라이드 5 차트 데이터 · 축 · 단일 값 카드 */
+.chartspec table{width:100%;min-width:340px;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums;text-align:center}
+.chartspec th,.chartspec td{border:1px solid #ded4ce;padding:6px 4px}
+.chartspec thead th{background:var(--brand-l);color:var(--brand-d);font-weight:800}
+.chartspec tbody th{background:#faf6f4;font-weight:800}
+.chartspec mark{display:inline-block;padding:1px 6px;border-radius:6px;background:var(--brand);color:#fff;font-weight:900}
+.chartspec .cmeta{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem;color:#344054}
+.chartspec .cmeta span{background:#faf6f4;border:1px solid #e6d6cf;border-radius:8px;padding:4px 8px}
+.chartspec .calloutwrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.82rem}
+.chartspec .callout{position:relative;display:inline-block;padding:8px 16px;background:linear-gradient(#dceaf7,#9dc3e6);border:1.5px solid #4472c4;color:#143866;font-family:'굴림',Gulim,'Malgun Gothic',sans-serif;font-weight:800;cursor:copy}
+.chartspec[data-form="A"] .callout{padding-right:28px;clip-path:polygon(0 14%,80% 14%,80% 0,100% 50%,80% 100%,80% 86%,0 86%)}
+.chartspec:not([data-form="A"]) .callout{border-radius:10px 4px}
+
+/* ④ 슬라이드 6 그룹화 · 애니메이션 청사진 */
+.animmap .atabs{display:flex;gap:5px;flex-wrap:wrap}
+.animmap .atabs button{flex:1 1 auto;min-height:36px;padding:6px 9px;border-radius:9px;border:1px solid #d7c0b7;background:#faf6f4;color:#344054;font-size:.79rem;font-weight:800}
+.animmap .atabs button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.animmap .stage{display:grid;grid-template-columns:1fr;gap:10px;overflow:hidden;padding:4px 2px}
+.animmap .agrp{padding:11px;border:2px solid #4f7934;border-radius:14px;background:#f4faef;display:grid;gap:7px}
+.animmap .agrp.g2{border-style:dashed;background:#f2f9ed}
+.animmap .agrp h4{margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.84rem;color:#1b4d24}
+.animmap .agrp h4 span{font-size:.73rem;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid #8eb374;color:#1b4d24}
+.animmap .shrow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:.79rem;line-height:1.45}
+.animmap .shname{font-weight:800;color:#344054;background:#fff;border:1px solid #d0dec8;border-radius:6px;padding:2px 7px}
+.animmap .shname.sa{background:#eef4ff;border-color:#9bbcf0;color:#1b4482}
+.animmap .chip{padding:4px 9px;border-radius:8px;background:#fff1eb;border:1px solid var(--brand-b);color:var(--brand-d);font-size:.8rem;font-weight:800;cursor:copy}
+.animmap .chip:hover{background:#ffe1d5}
+.animmap .playnote{margin:0;font-size:.8rem;font-weight:800;color:var(--brand-d);background:var(--brand-l);padding:6px 10px;border-radius:8px}
+@keyframes pptSpin{0%{transform:rotate(0) scale(.92);opacity:.35}100%{transform:rotate(360deg) scale(1);opacity:1}}
+@keyframes pptFly{0%{transform:translateY(-80%);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .animmap .stage.run .g1{animation:pptSpin .85s ease-in-out}
+  .animmap .stage.run .g2{animation:pptFly .65s ease-out .85s backwards}
+}
+
+/* 시작 화면 · 히어로 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center;padding:22px;background:linear-gradient(135deg,#8c2b13,#b63d1d 62%,#d1512d);color:#fff;border:0;overflow:hidden;position:relative}
+.hero small{font-weight:800;letter-spacing:.03em;opacity:.95}
+.hero h1{margin:4px 0 6px;font-size:1.62rem;line-height:1.3;letter-spacing:-.04em}
+.hero p{margin:0;opacity:.96}
+.hero .thumb{background:#fff;border-radius:8px;padding:4px;transform:rotate(2.5deg);box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.hero .roundnow{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#fff;color:var(--brand-d);border-radius:12px;padding:8px 14px;font-weight:900}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.flowline span{background:rgba(102,28,10,.55);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:800}
+.flowline i{font-style:normal;opacity:.85}
+.ranks{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ranks span{font-size:.78rem;background:#f0eae7;border-radius:999px;padding:3px 9px;font-weight:700;color:#475467}
+.ranks span.me{background:var(--brand);color:#fff}
+
+/* 수료증 */
+.cert{padding:26px;text-align:center;background:#fffdf5;border:3px double #c9a227;position:relative;overflow:hidden}
+.cert h1{margin:0;font-size:1.58rem;letter-spacing:.08em}
+.cert .big{font-size:2.9rem;font-weight:900;color:var(--brand);line-height:1.1;margin:10px 0 2px}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-width:480px;margin:16px auto 6px}
+.stamps span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:900;border:2px dashed #c8d2dc;color:#667085;cursor:pointer}
+.stamps span.ok{border:2px solid var(--red);color:var(--red);transform:rotate(-12deg);background:#fff5f5}
+
+/* 하단 바 */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+.bin{max-width:980px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.bprev{padding:11px 16px;border-radius:12px;background:#f0eae7;font-weight:800}
+.bprev:disabled{opacity:.4;cursor:default}
+.meter{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-size:.85rem;color:var(--muted);font-weight:700}
+.meter .bar{flex:1;height:8px;border-radius:9px;background:#ebe3df;overflow:hidden;max-width:220px}
+.meter .bar i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .25s}
+.bnext{padding:12px 20px;border-radius:12px;font-weight:900;background:#ebe3df;color:#344054;white-space:nowrap}
+.bnext.go{background:var(--ok);color:#fff;box-shadow:0 6px 16px rgba(17,113,58,.32);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.035)}}
+
+/* 도장 · 축하 · 모달 */
+.stamp{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none}
+.stamp div{width:190px;height:190px;border-radius:50%;border:8px solid var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font-size:2.1rem;font-weight:900;line-height:1.1;background:rgba(255,255,255,.9);animation:stamp .55s cubic-bezier(.2,1.6,.4,1) both;transform:rotate(-14deg)}
+.stamp div small{display:block;font-size:.9rem}
+@keyframes stamp{from{transform:scale(2.6) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-14deg);opacity:1}}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,calc(100vw - 24px));width:100%;max-height:92dvh;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:rgba(17,24,39,.55)}
+.dh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:1.05rem}
+.db{padding:16px}
+#goalDlg{max-width:min(1060px,calc(100vw - 24px));max-height:94dvh}
+#goalTabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px}
+#goalTabs button{flex:none;min-height:40px;padding:7px 11px;border:1px solid #c7b8b1;border-radius:9px;background:#fff;color:#344054;font-weight:800;font-size:.83rem}
+#goalTabs [aria-selected="true"]{border-color:var(--brand);color:#fff;background:var(--brand)}
+#goalZoom{max-height:64dvh;min-height:110px;overflow:auto;background:#eee6e2;border-radius:10px;overscroll-behavior:contain}
+#goalZoom img{width:100%;max-width:none;height:auto;margin-inline:auto;transition:width .15s}
+#goalStatus{margin:8px 0}
+#copyDlg{max-width:min(600px,calc(100vw - 24px))}
+#copyText{display:block;width:100%;padding:12px;border:2px solid var(--brand);border-radius:10px;font:inherit;line-height:1.6;white-space:pre;overflow:auto;resize:vertical}
+
+/* 실기 마스터 */
+.mtabsbar{display:flex;gap:6px;padding:10px 16px 0;position:sticky;top:53px;background:#fff;z-index:2;border-bottom:1px solid var(--line)}
+.mtabsbar button{padding:9px 12px;border-radius:10px 10px 0 0;font-weight:800;font-size:.9rem;color:var(--muted)}
+.mtabsbar button.on{background:#ede9fe;color:#5b21b6}
+.minfo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.minfo section{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.minfo h3{margin:0 0 6px;font-size:.98rem}
+.minfo ul{margin:0;padding-left:18px;font-size:.9rem;line-height:1.7}
+.minfo .wide{grid-column:1/-1}
+.mnote{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.qcard{max-width:540px;margin:0 auto;text-align:center}
+.qcard .qn{font-size:.82rem;font-weight:800;color:var(--muted)}
+.qcard .qq{font-size:1.3rem;font-weight:900;margin:8px 0 14px;line-height:1.4}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qopt{padding:14px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:800}
+.qopt:hover:not(:disabled){border-color:var(--brand-b);background:#fff9f6}
+.qopt.right{background:var(--ok-l);border-color:var(--ok);color:#1f5e39}
+.qopt.wrong{background:#fdecec;border-color:var(--red);color:var(--red)}
+.qfb{min-height:1.6em;margin:12px 0;font-weight:700}
+.examhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:96px;background:#fff;padding:8px 0;z-index:1}
+.timer{font-size:1.68rem;font-weight:900;font-variant-numeric:tabular-nums;color:var(--brand)}
+.timer.late{color:var(--red)}
+.exw{margin:14px 0 4px;font-size:.9rem;font-weight:900;color:var(--brand-d)}
+.exlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.exlist li{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start}
+.exlist li.ok{background:var(--ok-l);border-color:#9ddbb2}
+.exlist li.hint{background:#fff8d6;border-color:#ffd84d}
+.exlist input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok)}
+.exlist b.t{display:block}
+.exlist span.d{font-size:.86rem;color:#475467;white-space:pre-line}
+.exlist li .pt{font-size:.74rem;font-weight:900;color:var(--brand-d);background:var(--brand-l);border-radius:999px;padding:1px 7px;margin-left:5px}
+.exres{border:2px solid var(--ok);border-radius:14px;padding:14px;margin-top:12px;background:#f6fef9}
+.exsel{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.exsel button{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;background:#fff}
+.exsel button.on{border-color:var(--brand);background:var(--brand-l);color:var(--brand-d)}
+
+/* 승진 · 학생 · 회차 · 4과목 선택 모달 */
+#upDlg{max-width:min(420px,calc(100vw - 24px))}
+.up{text-align:center;padding:26px 22px}
+.up img{width:140px;margin:0 auto 8px}
+.up h2{margin:0;font-size:1.5rem}
+.up .r{font-size:2.3rem;font-weight:900;color:var(--brand);margin:6px 0}
+#whoDlg,#subjDlg{max-width:min(480px,calc(100vw - 24px))}
+#roundDlg{max-width:min(620px,calc(100vw - 24px))}
+.who{padding:24px 22px;text-align:center}
+.who>img{width:96px;height:96px;border-radius:50%;margin:0 auto 8px}
+.who h2{margin:0 0 4px;font-size:1.35rem}
+.who>p{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+.whocont{display:block;width:100%;padding:14px;border-radius:14px;background:var(--brand);color:#fff;font-weight:900;font-size:1.05rem;margin-bottom:14px}
+.whocont small{display:block;font-weight:600;opacity:.9;font-size:.8rem}
+.whosel{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.whosel label{display:grid;gap:4px;font-size:.78rem;font-weight:800;color:var(--muted);text-align:left}
+.whosel select{font:inherit;font-size:1rem;font-weight:800;padding:9px 8px;border:1.5px solid #cdbdb6;border-radius:10px;background:#fff;color:var(--ink)}
+#whoGo{width:100%}
+#whoGo:disabled{opacity:.45;cursor:default;animation:none}
+.wholist{margin-top:14px;text-align:left;font-size:.85rem}
+.wholist summary{cursor:pointer;font-weight:800;color:var(--muted)}
+.wholist div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wholist button{padding:6px 10px;border-radius:999px;background:#f3efed;font-weight:700;font-size:.82rem}
+.wholist button:hover{background:#e7dfdb}
+.whonote{margin:14px 0 0;font-size:.78rem;color:var(--muted)}
+.rcards{display:grid;gap:10px;margin-top:12px;text-align:left}
+.rcard{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;text-align:left}
+.rcard:hover{border-color:var(--brand-b);background:#fff9f6}
+.rcard.on{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-l)}
+.rcard .rn{width:46px;height:46px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.05rem}
+.rcard b{display:block;font-size:1rem}
+.rcard small{display:block;color:var(--muted);font-size:.78rem;line-height:1.4}
+.rcard .rp{font-size:.8rem;font-weight:900;color:var(--brand-d);text-align:right;white-space:nowrap}
+.rcard .rbar{display:block;height:6px;border-radius:9px;background:#ebe3df;margin-top:6px;overflow:hidden}
+.rcard .rbar i{display:block;height:100%;background:var(--ok)}
+.subjs{display:grid;gap:10px;text-align:left}
+.subjc{--subject:#2f5bea;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:3px 13px;width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;text-align:left}
+.subjc[data-subj="hangul"]{--subject:#006783}
+.subjc[data-subj="excel"]{--subject:#107c41}
+.subjc[data-subj="ppt"]{--subject:#b63d1d}
+.subjc .ic{grid-row:1/3;display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--subject);color:#fff;font-size:1.45rem;font-weight:900}
+.subjc b{font-size:1.04rem}
+.subjc small{color:#475467;font-size:.81rem;line-height:1.42}
+.subjc:hover,.subjc[aria-current="page"]{border-color:var(--subject);background:#fff9f6}
+.subjc[aria-current="page"] b::after{content:" · 현재";color:var(--subject);font-size:.78rem}
+#subjCancel{margin-top:14px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.9rem;align-items:center}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 16px;border-radius:12px;font-size:.88rem;font-weight:700;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 24px);text-align:center}
+
+@media(max-width:760px){
+  .grid{display:flex;flex-direction:column;align-items:stretch}
+  .col{display:contents}
+  .gb{order:1}.ga{order:2}.gx{order:3}.gh{order:4}
+  .hero{grid-template-columns:1fr}
+  .hero .thumb{display:none}
+  .logo strong{display:none}
+  .head h1{font-size:1.3rem}
+  .num{width:48px;height:48px;font-size:1.3rem}
+  .meter .bar{display:none}
+  .rcard{grid-template-columns:auto 1fr}
+  .rcard .rp{grid-column:1/-1;text-align:left}
+}
+@media(max-width:480px){
+  #goalDlg .db,#goalDlg .dh{padding:10px}
+  #goalZoom{max-height:58dvh}
+  .slidemap .sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .slidemap .mbar{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  main{padding:14px 12px 110px}
+  .topin,.map,.bin{padding-left:12px;padding-right:12px}
+  .bnext{padding:12px 14px}
+  .tbtn.fs,.tbtn .wl{display:none}
+  .tbtn.reset{font-size:0}
+  .tbtn.reset::before{content:"↺";font-size:.95rem}
+  .rank{padding:4px 8px 4px 4px;font-size:.78rem}
+  .minfo,.qopts{grid-template-columns:1fr}
+  .subjc{padding:11px;gap:4px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="logo"><span class="mark" aria-hidden="true">P</span><strong>ITQ 파워포인트</strong></div>
+    <button class="tbtn whob" id="whoBtn" aria-label="학생 바꾸기">👤 <span id="whoChip">학생 선택</span></button>
+    <button class="tbtn roundb" id="roundBtn" aria-label="회차 바꾸기">📚 <span id="roundChip">회차</span> ▾</button>
+    <div class="rank" id="rank" title="완료한 단계 수에 따라 승진해요"></div>
+    <button class="tbtn" id="goalBtn" aria-label="출력형태 크게 보기" title="출력형태 크게 보기">🖼</button>
+    <button class="tbtn fs" id="fsDown" aria-label="글자 작게">가−</button>
+    <button class="tbtn fs" id="fsUp" aria-label="글자 크게">가+</button>
+    <button class="tbtn reset" id="resetTop" aria-label="이 회차 처음부터 다시 하기">↺ 초기화</button>
+    <button class="tbtn master" id="masterBtn" aria-label="실기 마스터">🎓<span class="wl"> 실기 마스터</span></button>
+    <button class="tbtn" id="helpBtn" aria-label="도움말">?</button>
+    <button class="tbtn subj" id="subjBtn" aria-haspopup="dialog" aria-controls="subjDlg" aria-label="과목 바꾸기 (워드프로세서 / ITQ 아래한글 / ITQ 엑셀 / ITQ 한글파워포인트)">⇄<span class="wl"> 과목</span></button>
+  </div>
+  <nav class="map" id="map" aria-label="단계 바로 가기"></nav>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="bottom">
+  <div class="bin">
+    <button class="bprev" id="prev" aria-label="이전 단계">←</button>
+    <div class="meter"><span id="meterText"></span><span class="bar"><i id="meterBar"></i></span></div>
+    <button class="bnext" id="next"></button>
+  </div>
+</footer>
+
+<dialog id="goalDlg" aria-labelledby="goalTitle">
+  <div class="dh">
+    <h2 id="goalTitle">출력형태</h2>
+    <div class="ppttools">
+      <button class="tbtn" data-z="-25" aria-label="25퍼센트 축소">−</button>
+      <button class="tbtn" data-fit id="zoomValue" aria-label="기본 크기로 맞추기">100%</button>
+      <button class="tbtn" data-z="25" aria-label="25퍼센트 확대">+</button>
+      <button class="tbtn" data-close>닫기 ✕</button>
+    </div>
+  </div>
+  <div class="db">
+    <div id="goalTabs" role="tablist" aria-label="출력형태 선택"></div>
+    <div id="goalPanel" role="tabpanel" tabindex="0"><div class="zoom" id="goalZoom"></div></div>
+    <p id="goalStatus" class="pptcaption" role="status"></p>
+    <a class="btn" id="goalPdf" download>📑 문제지 PDF 받기</a>
+  </div>
+</dialog>
+
+<dialog id="copyDlg" aria-labelledby="copyTitle">
+  <div class="dh"><h2 id="copyTitle">직접 복사하기</h2><button class="tbtn" data-close>닫기 ✕</button></div>
+  <div class="db">
+    <p style="margin-top:0">자동 복사가 막혀 있어요. 아래 내용이 선택되어 있으니 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 누른 뒤 파워포인트에서 <kbd>Ctrl</kbd>+<kbd>V</kbd> 해 주세요.</p>
+    <textarea id="copyText" readonly spellcheck="false" aria-label="복사할 원문" rows="7"></textarea>
+  </div>
+</dialog>
+
+<dialog id="masterDlg" aria-labelledby="masterTitle">
+  <div class="dh"><h2 id="masterTitle">🎓 실기 마스터 (ITQ 한글파워포인트)</h2><button class="tbtn" data-close>닫기 ✕</button></div>
+  <div class="mtabsbar" role="tablist"><button data-mt="info" role="tab">① 시험 알기</button><button data-mt="quiz" role="tab">② 단축키 퀴즈</button><button data-mt="exam" role="tab">③ 실전 모의 60분</button></div>
+  <div class="db" id="masterBody"></div>
+</dialog>
+
+<dialog id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dh"><h2 id="helpTitle">도움말</h2><button class="tbtn" data-close>닫기 ✕</button></div>
+  <div class="db">
+    <p style="margin-top:0"><b>파워포인트 창을 한 번 클릭</b>한 다음 단축키를 누르세요.</p>
+    <div class="keys">
+      <span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span><span>실행 취소 (실수했을 때 제일 먼저!)</span>
+      <span><kbd>Ctrl</kbd>+<kbd>S</kbd></span><span>저장 (슬라이드 1장 끝날 때마다!)</span>
+      <span><kbd>F12</kbd></span><span>다른 이름으로 저장 (수험번호-성명.pptx)</span>
+      <span><kbd>Ctrl</kbd>+<kbd>M</kbd></span><span>새 슬라이드 추가 (총 6장)</span>
+      <span><kbd>Ctrl</kbd>+<kbd>D</kbd></span><span>도형 복제 (간격 맞춰 쭉 늘리기!)</span>
+      <span><kbd>Ctrl</kbd>+<kbd>K</kbd></span><span>하이퍼링크 (4번 글자 드래그 후!)</span>
+      <span><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></span><span>글머리 기호 수준 내리기(➤→✓) / 올리기</span>
+      <span><kbd>Ctrl</kbd>+<kbd>G</kbd></span><span>개체 그룹화 (애니메이션 넣기 전에 먼저!)</span>
+      <span><kbd>F5</kbd> / <kbd>Shift</kbd>+<kbd>F5</kbd></span><span>처음부터 / 현재 슬라이드부터 쇼 확인</span>
+    </div>
+    <p style="font-size:.84rem;color:var(--muted)">파워포인트 2016에서는 탭 이름이 <b>그리기 도구 › 서식</b>, <b>차트 도구 › 디자인</b>처럼 보이지만 버튼은 같아요.</p>
+    <h3 style="margin:18px 0 8px;font-size:1rem">문제지 PDF · 실습 파일</h3>
+    <div class="dls" id="dlsHelp"></div>
+    <h3 style="margin:18px 0 8px;font-size:1rem">글자 크기</h3>
+    <button class="btn" id="fsDown2">가− 작게</button> <button class="btn" id="fsUp2">가+ 크게</button>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:14px">진행 기록은 <b>반·번호별 · 회차별로 이 PC</b>에 저장돼요. 워드·한글·엑셀과 학생 정보는 공유하고, 진도는 과목마다 따로 저장돼요.</p>
+    <button class="btn" id="resetBtn" style="background:#fdecec;color:#b42318">↺ 이 회차 내 기록 처음부터</button>
+    <button class="btn" id="wipeBtn" style="margin-top:8px;background:#f1f3f8;color:#475467">🧹 이 PC의 ITQ 파워포인트 학생 기록 모두 지우기 (선생님용)</button>
+  </div>
+</dialog>
+
+<dialog id="upDlg"><div class="up" id="upBody"></div></dialog>
+
+<dialog id="roundDlg" aria-labelledby="roundTitle"><div class="who">
+  <h2 id="roundTitle">어떤 회차를 연습할까요?</h2>
+  <p>회차마다 진도가 따로 저장돼요. 언제든 위의 <b>📚 회차</b> 버튼으로 바꿀 수 있어요.</p>
+  <div class="rcards" id="rcards"></div>
+</div></dialog>
+
+<dialog id="whoDlg" aria-labelledby="whoTitle"><div class="who">
+  <img src="img/avatar-me.webp" alt="" width="256" height="256">
+  <h2 id="whoTitle">누구의 ITQ 파워포인트 연습인가요?</h2>
+  <p>반과 번호를 고르면 이 PC에 내 진도가 따로 저장돼요.</p>
+  <div id="whoLast"></div>
+  <div class="whosel">
+    <label>반 (1학년)<select id="wC" autofocus></select></label>
+    <label>번호<select id="wN"></select></label>
+  </div>
+  <button class="bnext go" id="whoGo" disabled>시작하기 →</button>
+  <div id="whoList"></div>
+  <p class="whonote">이름은 받지 않아요. 기록은 이 PC에만 남고 다른 PC에서는 이어지지 않아요.</p>
+</div></dialog>
+
+<dialog id="subjDlg" aria-labelledby="subjTitle"><div class="who">
+  <h2 id="subjTitle">무엇을 연습할까요?</h2>
+  <p>과목마다 진도가 따로 저장돼요.</p>
+  <div class="subjs">
+    <button class="subjc" data-subj="word"><span class="ic" aria-hidden="true">📝</span><b>워드프로세서</b><small>한글 · 신입사원의 첫 업무 보고</small></button>
+    <button class="subjc" data-subj="hangul"><span class="ic" aria-hidden="true">한</span><b>ITQ 아래한글</b><small>한글 2022 / 2020 · 1~3회차 (A · B · C형)</small></button>
+    <button class="subjc" data-subj="excel"><span class="ic" aria-hidden="true">📊</span><b>ITQ 엑셀</b><small>MS 엑셀 2021 · 1~3회차 (A · B · C형)</small></button>
+    <button class="subjc" data-subj="ppt"><span class="ic" aria-hidden="true">P</span><b>ITQ 한글파워포인트</b><small>MS 파워포인트 2021 · 1~3회차 (A · B · C형)</small></button>
+  </div>
+  <button class="btn" id="subjCancel" hidden>현재 과목으로 돌아가기</button>
+</div></dialog>
+
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const k=s=>s.split(',').map(g=>g.trim().split('+').map(x=>`<kbd>${x.trim()}</kbd>`).join('+')).join(', ');
+const K=s=>`<span class="k">${k(s)}</span>`;
+const ON='☑',OFF='☐';
+const SW={yellow:'#ffff00',green:'#4f7934',lgreen:'#c5e0b4',blue:'#4472c4',white:'#ffffff',black:'#000000',gray:'#bfbfbf'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ───────── 회차별 문제 데이터 (111회 문제지 PDF · 공식 모범답안 PPTX XML 100% 검증) ───────── */
+const YEARS=['2020년','2021년','2022년','2023년','2024년'];
+const RD={
+A:{
+  id:'A',lc:'a',no:1,type:'A형',emoji:'💊',
+  title:'비만치료제',en:'Anti-Obesity Drug',
+  master:{front:'팔각형',tip:'연한 초록 직사각형 위에 진한 초록 <b>팔각형</b>을 겹쳐요.'},
+  s1:{shape:'한쪽 모서리가 잘린 사각형',flip:true,art:'Anti-Obesity Drug'},
+  s2:{
+    numShape:'블록 화살표 › 오각형',
+    numTip:'집 모양 정오각형이 아니라 <b>오른쪽이 뾰족한 화살표 오각형</b>이에요!',
+    items:['비만치료제','음식섭취 내분비 조절자','연령대별 성인 비만율','비만치료제 주요 기전'],
+    picFile:'pic5.jpg',picName:'그림5.jpg',picPart:'가운데 오른쪽 (의사와 환자)'
+  },
+  s3:{
+    title:'1. 비만치료제',
+    enHead:'Anti-Obesity Drugs',
+    enBody:['With the rise in obesity and groundbreaking treatments, the weight-loss drug market is gaining prominence'],
+    koHead:'비만치료제',
+    koBody:['비만치료는 섭취 열량을 줄이고, 에너지 소비량을 늘리는 방법 권장','생활 습관 개선을 통해 치료되지 않는 경우 비만치료제를 통해 치료에 도움을 받을 수 있음']
+  },
+  s4:{
+    title:'2. 음식섭취 내분비 조절자',
+    topFront:'육각형',heads:['상황','조절자'],
+    sideShape:'한쪽 모서리가 둥근 사각형 (2개)',
+    sideTip:'<b>A형 주의!</b> 왼쪽 도형은 2개예요. <b>단기반응</b>이 1~2행 높이(두 줄 높이), <b>장기반응</b>이 3행 높이에요!',
+    rows:[
+      ['단기반응',2,'음식물 섭취가 예상될 때','그렐린'],
+      ['',0,'음식물 섭취 이후','콜레시스토키닌, 펩타이드 YY, 글루카곤유사펩타이드-1, 포도당 의존성 인슐린노트로픽 폴리펩타이드'],
+      ['장기반응',1,'체내 지방 축적 양에 비례','렙틴, 인슐린, 아밀린']
+    ]
+  },
+  s5:{
+    title:'3. 연령대별 성인 비만율',chartTitle:'연령대별 성인 비만율(%)',
+    cats:['20대','30대','40대','50대','60대'],
+    bar:['남자',42.8,55.7,52.6,49.2,36.8],
+    line:['여자',18.2,21.8,27.2,28.6,36.4],
+    axes:[[0,60,10,'일반'],[0,60,20,'일반']],
+    axTip:'기본·보조 둘 다 0~60이지만, <b>기본 단위 10 / 보조 단위 20</b>으로 달라요!',
+    labelCol:2,labelWho:'60대의 여자 계열 (꺾은선)',labelVal:'36.4',
+    calloutShape:'오른쪽 화살표',callout:'여성 비만 증가',fmt:'plain'
+  },
+  s6:{
+    title:'4. 비만치료제 주요 기전',
+    bg:'대각선 방향의 모서리가 둥근 사각형',
+    left:[['육각형',['과거 비만치료제']],['접힌 모서리',['시판 후 실패 사례 다수 발생']]],
+    smart:[
+      ['관계형 › 깔때기형','3차원 만화',['식욕억제제','부작용']],
+      ['행렬형 › 기본 행렬형','3차원 벽돌',['비만치료제 (중앙)','교감신경','세로토닌','신경계','중독위험']]
+    ],
+    right:[
+      ['십자형',['최근 비만치료제']],['사방향 화살표',['GLP-1']],['별 8포인트 (살짝 회전)',['포만감']],
+      ['위쪽 화살표',['증가']],['평행사변형',['당뇨병 치료 중','체중 감소 효과']],
+      ['가로로 말린 모양',['식욕 조절 호르몬']],['순서도: 저장 데이터',['혈압 감소']],['팔각형',['식이요법과 규칙적 운동']]
+    ],
+    link:'곡선 화살표 연결선 (당뇨병 치료 중 → 체중 감소 효과)'
+  }
+},
+B:{
+  id:'B',lc:'b',no:2,type:'B형',emoji:'💳',
+  title:'간편결제 시스템',en:'Digital Wallet',
+  master:{front:'대각선 방향의 모서리가 잘린 사각형',tip:'<b>B형 주의!</b> 앞쪽 진한 초록 도형이 팔각형이 아니라 <b>대각선 모서리가 잘린 사각형</b>이에요.'},
+  s1:{shape:'평행사변형',flip:false,art:'Digital Wallet'},
+  s2:{
+    numShape:'순서도 › 지연 (오른쪽이 둥근 D 모양)',
+    numTip:'왼쪽은 직각, 오른쪽은 둥근 <b>순서도: 지연</b> 도형을 써요.',
+    items:['간편결제 시스템이란?','간편결제 서비스 비교','간편결제 서비스 일평균 이용 현황','간편결제 프로세스'],
+    picFile:'pic4.jpg',picName:'그림4.jpg',picPart:'오른쪽 위 (길과 사람들)'
+  },
+  s3:{
+    title:'1. 간편결제 시스템이란?',
+    enHead:'Digital Wallet',
+    enBody:['A digital wallet is an electronic device, online service, or software that facilitates electronic transactions with digital currency for goods and services'],
+    koHead:'간편결제 시스템',
+    koBody:['간편결제시스템은 소비자가 자신의 신용카드, 은행 계좌, 또는 선불 충전금 등의 결제 정보를 미리 등록','비밀번호, 지문, 얼굴 인식 등 간단한 인증 절차로 신속하게 결제']
+  },
+  s4:{
+    title:'2. 간편결제 서비스 비교',
+    topFront:'눈물방울',heads:['핵심 강점','특징'],
+    sideShape:'한쪽 모서리가 둥근 사각형 (3개)',
+    sideTip:'3개 도형을 각 행 높이에 딱 맞춰 배치하고 <b>선형 아래쪽</b> 그라데이션을 넣어요.',
+    rows:[
+      ['카카오페이',1,'송금/결제 및 금융 서비스 확장','높은 접근성, 금융 슈퍼 앱 지향'],
+      ['네이버페이',1,'네이버 쇼핑 특화, 포인트 혜택','온라인 결제에 강점'],
+      ['토스페이',1,'간편 송금 시작, 종합 금융 서비스','직관적인 UI/UX, 젊은 층에 인기']
+    ]
+  },
+  s5:{
+    title:'3. 간편결제 서비스 일평균 이용 현황',chartTitle:'간편결제 서비스 이용 현황',
+    cats:YEARS,
+    bar:['이용 건수',1843,2127,2412,2735,3072],
+    line:['이용 금액',5695,6626,7613,8755,9594],
+    axes:[[0,3500,500,'회계 (쉼표, 0은 -)'],[0,12000,4000,'회계 (쉼표, 0은 -)']],
+    axTip:'<b>B형 핵심!</b> 축 숫자 0이 <b>-</b> 로 보이고 천 단위 쉼표가 있어요 → 표시 형식 <b>회계 · 소수 0 · 기호 없음</b>!',
+    labelCol:1,labelWho:'2024년의 이용 건수 계열 (막대)',labelVal:'3,072',
+    calloutShape:'가로로 말린 모양',callout:'단위 : 만 건, 억 원',fmt:'acct'
+  },
+  s6:{
+    title:'4. 간편결제 프로세스',
+    bg:'한쪽 모서리가 잘린 사각형',
+    left:[['갈매기형 수장',['오프라인']],['배지',['온라인']]],
+    smart:[
+      ['프로세스형 › 연속 화살표 프로세스형','3차원 만화',['소비자','간편결제','가맹점','VAN사']],
+      ['목록형 › 기본 블록 목록형','3차원 벽돌',['소비자','가맹점\n간편결제','PG사','VAN사','카드사']]
+    ],
+    right:[
+      ['사방향 화살표',['간편 결제 이용 사유']],['순서도: 화면 표시',['이용 편리']],['팔각형',['적립금']],
+      ['순서도: 순차적 액세스 저장소 (살짝 회전)',['호기심']],['눈물방울',['지인 추천']],['빗면',['간편결제 미이용 사유']],
+      ['대각선 모서리가 잘린 사각형',['개인정보 보호','보안 우려']],['가로로 말린 모양',['이용절차 불편']]
+    ],
+    link:'곡선 화살표 연결선 (개인정보 보호 ↔ 보안 우려)'
+  }
+},
+C:{
+  id:'C',lc:'c',no:3,type:'C형',emoji:'🍷',
+  title:'알코올과 건강',en:'Alcohol and Health',
+  master:{front:'팔각형',tip:'연한 초록 직사각형 위에 진한 초록 <b>팔각형</b>을 겹쳐요.'},
+  s1:{shape:'사다리꼴',flip:false,art:'Alcohol and Health'},
+  s2:{
+    numShape:'기본 도형 › 정오각형 (집 모양)',
+    numTip:'<b>C형 주의!</b> 화살표 오각형이 아니라 <b>기본 도형의 정오각형</b>이에요!',
+    items:['알코올이 인체에 미치는 영향','알코올 관련 주요 질병','성인 알코올 의존도 추이','알코올에 취약한 영역'],
+    picFile:'pic4.jpg',picName:'그림4.jpg',picPart:'오른쪽 위 (길과 사람들)'
+  },
+  s3:{
+    title:'1. 알코올이 인체에 미치는 영향',
+    enHead:'Alcohol and Health',
+    enBody:['Alcohol, when consumed, is rapidly absorbed into the bloodstream and affects almost every organ in the body'],
+    koHead:'알코올과 건강',
+    koBody:['알코올은 면역계를 억제하여 폐렴, 결핵을 포함한 감염 및 질병에 신체를 더 취약하게 함','또한 영양분 흡수를 방해하여 영양실조를 유발']
+  },
+  s4:{
+    title:'2. 알코올 관련 주요 질병',
+    topFront:'순서도: 화면 표시',heads:['발생률 특징','주요 증상 및 특징'],
+    sideShape:'대각선 방향의 모서리가 잘린 사각형 (3개)',
+    sideTip:'<b>C형 주의!</b> 좌측 도형이 둥근 사각형이 아니라 <b>대각선 모서리가 잘린 사각형</b>이에요!',
+    rows:[
+      ['간질환',1,'비교적 높은 발생률','지방간, 간염, 간경변 등 간 기능 손상'],
+      ['알코올 중독',1,'상당한 발생률','술에 대한 의존, 조절 상실, 금단 증상'],
+      ['알코올성 췌장염',1,'주의가 필요한 발생률','복통, 구토, 설사 등 소화기 및 전신 증상']
+    ]
+  },
+  s5:{
+    title:'3. 성인 알코올 의존도 추이',chartTitle:'성인 문제음주율 및 알코올 의존도',
+    cats:YEARS,
+    bar:['문제음주율',15.2,16.5,17.1,16.8,17.5],
+    line:['알코올 의존도',2.5,2.7,3.1,3.2,3.5],
+    axes:[[14.0,18.0,0.5,'숫자 (소수 1자리)'],[0.0,4.0,1.0,'숫자 (소수 1자리)']],
+    axTip:'<b>C형 초주의!</b> 기본 세로축 최솟값이 0이 아니라 <b>14.0</b>이에요! 안 바꾸면 막대 높이가 완전히 달라져요!',
+    labelCol:1,labelWho:'2024년의 문제음주율 계열 (막대)',labelVal:'17.5',
+    calloutShape:'가로로 말린 모양',callout:'(단위 : %)',fmt:'dec1'
+  },
+  s6:{
+    title:'4. 알코올에 취약한 영역',
+    bg:'한쪽 모서리는 잘리고 다른 쪽은 둥근 사각형',
+    left:[['정육면체',['알코올성 치매 요인']],['블록 화살표 오각형',['40/50대']]],
+    smart:[
+      ['프로세스형 › 기본 갈매기형 프로세스','3차원 만화',['어린나이','음주','위험']],
+      ['목록형 › 세로 곡선 목록형','3차원 벽돌',['습관적 음주','과다 섭취','폭음','장기간 과음','영양 결핍']]
+    ],
+    right:[
+      ['사방향 화살표',['소뇌의 손상']],['대각선 모서리가 잘린 사각형',['균형감각 상실']],['정오각형',['기억력 저하']],
+      ['십자형 (살짝 회전)',['성격 변화']],['별 8포인트',['수면 장애']],['순서도: 문서',['정서 변화']],
+      ['평행사변형',['걱정','우울']],['가로로 말린 모양',['감정 반응 저하']]
+    ],
+    link:'곡선 화살표 연결선 (걱정 → 우울)'
+  }
+}
+};
+
+/* ───────── 공통 조각 · 복사 레지스트리 ───────── */
+const CP=Object.create(null);
+let CPN=0;
+function regCopy(value){const key='c'+(++CPN);CP[key]=String(value);return key}
+function copyButton(label,value){
+  const key=regCopy(value);
+  return `<button type="button" class="btn" data-copy="${key}" aria-label="${esc(label)} 복사">📋 ${esc(label)} 복사</button>`;
+}
+function cbox(label,text,pre=true){
+  return `<div class="cbox"><div class="xhead"><b>${esc(label)}</b>${copyButton(label,text)}</div>${pre?`<div class="copyzone">${esc(text)}</div>`:''}</div>`;
+}
+const goalButton=(T,key,label)=>`<button type="button" class="btn" data-goal="${T.lc}-${key}">🔍 ${esc(label)}</button>`;
+function pathHTML(p){
+  const keyLike=s=>/^(F\d+|Ctrl.*|Alt.*|Shift.*|Tab)$/.test(s);
+  const segs=p.filter(s=>!keyLike(s)),key=p.find(keyLike);
+  return `<div class="path">${segs.map(s=>`<span class="seg">${s}</span>`).join('<span class="arr">›</span>')}${key?`<span class="or">또는 ${K(key)}</span>`:''}</div>`;
+}
+function fieldVal(v,sw){
+  let pre='';
+  if(v.startsWith(ON)){pre='<span class="chk">✓</span>';v=v.slice(1).trim()}
+  else if(v.startsWith(OFF)){pre='<span class="chk off"></span>';v=v.slice(1).trim()}
+  if(sw)pre=`<span class="sw" style="background:${sw}"></span>`;
+  return pre+v;
+}
+function dlgHTML(d){
+  const tabs=d.tabs||[],on=d.on||tabs.slice(0,1);
+  return `<div class="dlg" role="img" aria-label="${esc(d.t)} 입력 내용"><div class="bar">${d.t}<span>✕</span></div>
+  ${tabs.length?`<div class="tabs">${tabs.map(t=>`<span class="tab ${on.includes(t)?'on':''}">${t}</span>`).join('')}</div>`:''}
+  <div class="body">${d.rows.map(r=>r[0][0]==='#'?`<div class="sec">${r[0].slice(1)}</div>`:`<div class="fld"><span class="fl">${r[0]}</span><span class="fv">${fieldVal(r[1],r[2])}</span></div>`).join('')}</div>
+  <div class="foot"><span>${d.btn||'확인'}</span><span>취소</span></div></div>`;
+}
+const D=(t,rows,o={})=>dlgHTML({t,rows,...o});
+const note=s=>`<p class="snote">${s}</p>`;
+const warn=s=>`<p class="snote warn">⚠️ ${s}</p>`;
+const good=s=>`<p class="snote good">✅ ${s}</p>`;
+const bad=s=>`<p class="snote bad">🚨 ${s}</p>`;
+function fmtChart(v,fmt){
+  if(typeof v!=='number')return String(v);
+  if(fmt==='dec1')return v.toFixed(1);
+  if(fmt==='acct')return v===0?'-':v.toLocaleString('en-US');
+  return String(v);
+}
+
+/* ───────── Widget ①: 6슬라이드 스토리보드 맵 (.slidemap) ───────── */
+function slideMap(T,curSlide=0){
+  const slides=[
+    [1,'표지 디자인',40,'Aa',true],
+    [2,'목차 슬라이드',60,'☷',false],
+    [3,'텍스트·동영상',60,'▶',false],
+    [4,'표 슬라이드',80,'▦',false],
+    [5,'차트 슬라이드',100,'▂▅▇',false],
+    [6,'도형·애니',100,'◆→●',false]
+  ];
+  return `<nav class="slidemap" aria-label="슬라이드 6장 구성과 배점">
+    <div class="mbar">
+      <span class="skip1">1번 생략</span>
+      <button type="button" class="mrule" data-goal="${T.lc}-s0" aria-haspopup="dialog" aria-controls="goalDlg">🎨 마스터 적용 (2~6번) · 전체구성 60점</button>
+    </div>
+    <div class="sgrid">${slides.map(([n,name,pt,g,cov])=>`<button type="button" class="scard ${cov?'cover':''}" data-goal="${T.lc}-s${n}" ${curSlide===n?'aria-current="step"':''} aria-label="슬라이드 ${n} ${name} ${pt}점 크게 보기">${curSlide===n?'<span class="here">지금</span>':''}<i aria-hidden="true">${g}</i><b>${n}. ${name}</b><small>${pt}점</small></button>`).join('')}</div>
+    <p class="pptcaption">카드를 누르면 해당 슬라이드 <b>출력형태</b>가 크게 열려요. 총 <b>500점</b> (60+40+60+60+80+100+100)</p>
+  </nav>`;
+}
+
+/* ───────── Widget ②: 슬라이드 4 표 + 상단·좌측 도형 (.ppttbl) ───────── */
+function pptTable(T){
+  const s=T.s4;
+  const chip=(txt,clean=txt)=>`<button type="button" data-copy="${regCopy(clean)}" title="누르면 이 칸 글자만 복사">${esc(txt)}</button>`;
+  return `<section class="ppttbl" data-form="${T.id}">
+    <div class="ppttools"><b class="ppttitle">슬라이드 4 표 · 도형 미리 보기 (굴림 18pt)</b>${goalButton(T,'s4','원본 보기')}</div>
+    <p class="pptcaption">① 상단: 직사각형 + <b>${esc(s.topFront)}</b> · ② 좌측: <b>${esc(s.sideShape)}</b> (그라데이션 선형 아래쪽) · ③ 표: <b>테마 스타일 1 - 강조 6</b></p>
+    <div class="pptscroll" tabindex="0" role="region" aria-label="슬라이드 4 표 미리 보기">
+      <table>
+        <thead><tr><td></td>${s.heads.map(h=>`<th scope="col">${chip(h)}</th>`).join('')}</tr></thead>
+        <tbody>${s.rows.map(([side,span,c1,c2])=>`<tr>${span?`<th rowspan="${span}" scope="row">${chip(side)}</th>`:''}<td>${chip(c1)}</td><td>${chip(c2)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <p class="pptcaption">💡 표나 도형 안의 <b>아무 칸이나 누르면 그 칸 글자만 복사</b>돼요! 머리글 행·줄무늬 행 체크를 꺼야 3줄 모두 같은 연두색이 돼요.</p>
+  </section>`;
+}
+
+/* ───────── Widget ③: 슬라이드 5 차트 데이터 · 축 · 값 카드 (.chartspec) ───────── */
+function chartSpec(T){
+  const c=T.s5;
+  const matrix=[['',c.bar[0],c.line[0]],...c.cats.map((cat,i)=>[cat,c.bar[i+1],c.line[i+1]])];
+  const tsv=matrix.map(r=>r.join('\t')).join('\r\n');
+  const tsvKey=regCopy(tsv);
+  const rows=matrix.slice(1).map((r,i)=>`<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((v,j)=>{
+    const txt=fmtChart(v,c.fmt);
+    return `<td>${i===4&&j+1===c.labelCol?`<mark>${esc(txt)}</mark>`:esc(txt)}</td>`;
+  }).join('')}</tr>`).join('');
+  const axRows=c.axes.map(([mn,mx,un,fm],i)=>`<tr><th scope="row">${i?'보조 세로축':'기본 세로축'}</th><td>${esc(fmtChart(mn,c.fmt))}</td><td>${esc(fmtChart(mx,c.fmt))}</td><td>${esc(fmtChart(un,c.fmt))}</td><td>${esc(fm)}</td></tr>`).join('');
+  return `<section class="chartspec" data-form="${T.id}">
+    <div class="ppttools">
+      <b class="ppttitle">차트 데이터 · 축 서식 (${esc(c.chartTitle)})</b>
+      <button type="button" class="btn" data-copy="${tsvKey}" data-tsv="1">📋 차트 데이터 복사 (TSV · A1:C6)</button>
+      ${goalButton(T,'s5','원본 차트')}
+    </div>
+    <div class="pptscroll" tabindex="0" role="region" aria-label="차트 데이터 표">
+      <table><thead><tr><th>항목</th><th>${esc(c.bar[0])} (막대)</th><th>${esc(c.line[0])} (◆ 꺾은선·보조축)</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>
+    <div class="cmeta">
+      <span>🎯 값 표시 딱 1개: <b>${esc(c.labelWho)} = ${esc(c.labelVal)}</b></span>
+      <span>📊 데이터 표: <b>범례 표지 포함</b> · 눈금선 없음</span>
+    </div>
+    <div class="pptscroll" tabindex="0" role="region" aria-label="세로축 범위 표">
+      <table><thead><tr><th>축</th><th>최솟값</th><th>최댓값</th><th>주 단위</th><th>표시 형식</th></tr></thead><tbody>${axRows}</tbody></table>
+    </div>
+    <div class="calloutwrap">
+      <span>① 도형 (<b>${esc(c.calloutShape)}</b> · 미세 효과 - 파랑, 강조 1 · 굴림 18pt):</span>
+      <button type="button" class="callout" data-copy="${regCopy(c.callout)}" title="누르면 도형 글자 복사">${esc(c.callout)}</button>
+    </div>
+    <p class="pptcaption">💡 <b>TSV 복사</b> 후 파워포인트 차트 엑셀 시트의 <b>A1 칸</b>에 바로 붙여넣고, 남는 D열은 지운 뒤 파란 범위를 <b>A1:C6</b>에 맞춰요!</p>
+  </section>`;
+}
+
+/* ───────── Widget ④: 슬라이드 6 그룹화 · 애니메이션 청사진 (.animmap) ───────── */
+function animMap(T,initFilter=0){
+  const s=T.s6;
+  const chip=txt=>{
+    const clean=txt.replace(' (중앙)','');
+    const disp=txt.replace('\n',' / ');
+    return `<button type="button" class="chip" data-copy="${regCopy(clean)}" title="누르면 복사">${esc(disp)}</button>`;
+  };
+  const shRow=([name,labels],isSA=false)=>`<div class="shrow"><span class="shname ${isSA?'sa':''}">${esc(name)}</span>${labels.map(chip).join('')}</div>`;
+  const smartRows=s.smart.map(([lay,sty,labels])=>shRow([`SmartArt: ${lay} · ${sty}`,labels],true)).join('');
+  return `<section class="animmap" data-init-filter="${initFilter}">
+    <div class="ppttools">
+      <b class="ppttitle">슬라이드 6 그룹 · 애니메이션 청사진 (돋움 18pt)</b>
+      <button type="button" class="btn" data-animplay>▶ 애니메이션 순서 재생</button>
+      ${goalButton(T,'s6','원본 보기')}
+    </div>
+    <p class="pptcaption">배경 큰 도형 2개: <b>${esc(s.bg)}</b> (오른쪽만 점선 테두리) · 글자 칩을 누르면 복사돼요.</p>
+    <div class="atabs" role="group" aria-label="그룹 필터">
+      <button type="button" data-afilter="0" aria-pressed="${initFilter===0}">전체 (①⇒②)</button>
+      <button type="button" data-afilter="1" aria-pressed="${initFilter===1}">① 왼쪽 그룹 · 회전</button>
+      <button type="button" data-afilter="2" aria-pressed="${initFilter===2}">② 오른쪽 그룹 · 날아오기</button>
+    </div>
+    <div class="stage">
+      <article class="agrp g1" ${initFilter===2?'hidden':''}>
+        <h4>① 왼쪽 그룹 (배경 + 도형 + SmartArt 2개)<span>Ctrl+G → 회전</span></h4>
+        ${s.left.map(x=>shRow(x,false)).join('')}
+        ${smartRows}
+      </article>
+      <article class="agrp g2" ${initFilter===1?'hidden':''}>
+        <h4>② 오른쪽 그룹 (점선 배경 + 도형 + 연결선)<span>Ctrl+G → 날아오기(위에서)</span></h4>
+        ${s.right.map(x=>shRow(x,false)).join('')}
+        <div class="shrow"><span class="shname">연결선</span><span class="pptcaption">${esc(s.link)}</span></div>
+      </article>
+    </div>
+    <p class="playnote hidden" role="status"></p>
+  </section>`;
+}
+function setAnimFilter(panel,n){
+  const stage=panel.querySelector('.stage');
+  stage.classList.remove('run');
+  panel.querySelectorAll('[data-afilter]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.afilter===n)));
+  const g1=panel.querySelector('.g1'),g2=panel.querySelector('.g2');
+  if(g1)g1.hidden=n===2;
+  if(g2)g2.hidden=n===1;
+}
+function playAnim(panel){
+  setAnimFilter(panel,0);
+  const stage=panel.querySelector('.stage'),pn=panel.querySelector('.playnote');
+  void stage.offsetWidth;
+  stage.classList.add('run');
+  if(pn){
+    pn.classList.remove('hidden');
+    pn.textContent='▶ 재생 중: ① 왼쪽 그룹 [나타내기: 회전] → ② 오른쪽 그룹 [나타내기: 날아오기(위에서)]';
+  }
+}
+
+/* ───────── 다운로드 링크 ───────── */
+const DL_PDF=r=>`<a class="dl" href="files/itq-ppt-${RD[r].lc}.pdf" download="ITQ파워포인트_111회_${RD[r].type}_문제지.pdf"><span class="ic">📑</span><span>${RD[r].no}회차 ${RD[r].type} 문제지<small>${RD[r].title} (${RD[r].en})</small></span></a>`;
+const DL_MEDIA=T=>`<a class="dl" href="files/logo1.jpg" download="로고1.jpg"><span class="ic">🏢</span><span>로고1.jpg (마스터 · 표지)<small>시험장: 문서\\ITQ\\Picture\\로고1.jpg</small></span></a>
+<a class="dl" href="files/pic1.jpg" download="그림1.jpg"><span class="ic">🖼️</span><span>그림1.jpg (슬라이드 1 표지)<small>시험장: 문서\\ITQ\\Picture\\그림1.jpg</small></span></a>
+<a class="dl" href="files/${T.s2.picFile}" download="${T.s2.picName}"><span class="ic">✂️</span><span>${T.s2.picName} (슬라이드 2 자르기용)<small>${T.type} 전용 · ${T.s2.picPart}</small></span></a>
+<a class="dl" href="files/video.wmv" download="동영상.wmv"><span class="ic">🎬</span><span>동영상.wmv (슬라이드 3용)<small>시험장: 문서\\ITQ\\Picture\\동영상.wmv</small></span></a>`;
+const DL_ALL_MEDIA=`<a class="dl" href="files/logo1.jpg" download="로고1.jpg"><span class="ic">🏢</span><span>로고1.jpg (공통)<small>마스터 · 표지 로고</small></span></a>
+<a class="dl" href="files/pic1.jpg" download="그림1.jpg"><span class="ic">🖼️</span><span>그림1.jpg (공통)<small>슬라이드 1 그림 채우기</small></span></a>
+<a class="dl" href="files/pic5.jpg" download="그림5.jpg"><span class="ic">✂️</span><span>그림5.jpg (A형 슬라이드 2)<small>가운데 오른쪽 의사와 환자</small></span></a>
+<a class="dl" href="files/pic4.jpg" download="그림4.jpg"><span class="ic">✂️</span><span>그림4.jpg (B·C형 슬라이드 2)<small>오른쪽 위 길과 사람들</small></span></a>
+<a class="dl" href="files/video.wmv" download="동영상.wmv"><span class="ic">🎬</span><span>동영상.wmv (공통)<small>슬라이드 3 자동실행·반복재생</small></span></a>`;
+
+/* ───────── 20개 단계(미션) 빌더 (A·B·C형 공통 엔진) ───────── */
+function build(T){
+  const P=T.lc,M=[],add=o=>M.push(o),img=n=>`${P}-${n}`;
+  const s3En=T.s3.enHead+'\n'+T.s3.enBody.join('\n');
+  const s3Ko=T.s3.koHead+'\n'+T.s3.koBody.join('\n');
+
+  /* w=0 준비 */
+  add({id:'start',w:0,icon:'🚀',title:'시작하기',sub:'문제지 · 실습 파일 준비하고 파워포인트 켜기',imgs:[img('s1')],
+   paths:[['파일','새 프레젠테이션']],
+   steps:[
+    {t:`아래 <b>${T.no}회차 ${T.type} 문제지 PDF</b>를 열어 두기`,b:[`<div class="dls">${DL_PDF(T.id)}</div>`,note('전체구성 60점 + 슬라이드 1~6 (440점) = 총 500점, 제한 시간 60분이에요.')]},
+    {t:`이 창 ${K('Win+←')}, 파워포인트 창 ${K('Win+→')} 로 화면 반씩 나누기`,b:[`<div class="splitdemo" aria-hidden="true"><div>📙 이 페이지<br><kbd>Win</kbd>+<kbd>←</kbd></div><div>P 파워포인트<br><kbd>Win</kbd>+<kbd>→</kbd></div></div>`]},
+    {t:`연습용 파일 4개(<b>로고1 · 그림1 · ${T.s2.picName} · 동영상.wmv</b>) 내려받기`,b:[`<div class="dls">${DL_MEDIA(T)}</div>`,note('시험장에는 <b>내 PC\\문서\\ITQ\\Picture</b> 폴더에 미리 들어 있어요. 집이나 실습실에 없으면 여기서 받아 쓰세요.')]},
+    {t:'<b>MS 파워포인트</b> 실행 → 새 프레젠테이션 열기 (6장 구성 미리 보기)',b:[slideMap(T,0)]}],
+   tip:'문제지의 점선 동그라미(①②③)와 점선 상자는 <b>지시사항</b>이에요. 슬라이드에 그리지 않아요!',
+   help:[['파워포인트 2016이에요','괜찮아요! 탭 이름이 [그리기 도구]-[서식], [차트 도구]-[디자인]처럼 살짝 달라도 기능은 똑같아요.'],['동영상이 브라우저에서 안 열려요','정상이에요! <b>동영상.wmv</b>는 내려받은 뒤 파워포인트 안에서 [삽입 › 비디오]로 넣어요.']],
+   extra:'start',stamp:'준비',next:'준비 완료! A4·저장하러 가기 →'});
+
+  /* w=1 전체구성 · 마스터 (60점) */
+  add({id:'setup',w:1,icon:'💾',title:'저장 · A4 용지 · 6장 준비',sub:'수험번호-성명.pptx · A4 (210×297mm) · 슬라이드 6장',imgs:[img('s0')],
+   paths:[['파일','다른 이름으로 저장','F12'],['디자인','슬라이드 크기','사용자 지정 슬라이드 크기'],['홈','새 슬라이드','Ctrl+M']],
+   steps:[
+    {t:`${K('F12')} → <b>내 PC\\문서\\ITQ</b> 폴더에 <b>수험번호-성명.pptx</b>로 먼저 저장`,b:[D('다른 이름으로 저장',[['저장 위치','내 PC\\문서\\ITQ'],['파일 이름','수험번호-성명.pptx (예: 12345678-홍길동)']],{btn:'저장'}),bad('파일명이 틀리거나 슬라이드를 여러 파일로 나눠 저장하면 <b>실격</b>이에요!')]},
+    {t:'<b>디자인 › 슬라이드 크기 › 사용자 지정 슬라이드 크기</b> → <b>A4 용지(210×297mm)</b> → 확인 → <b>맞춤 확인</b>',b:[D('슬라이드 크기',[['슬라이드 크기 지정','A4 용지(210×297mm)'],['방향','가로'],['확인 후 선택','맞춤 확인']])]},
+    {t:`왼쪽 슬라이드 목록에서 ${K('Ctrl+M')}을 <b>5번</b> 눌러 슬라이드 <b>총 6장</b> 미리 만들기`,b:[good('6장을 미리 만들어 두면 슬라이드 2의 <b>슬라이드 6 하이퍼링크</b>와 슬라이드 번호가 한 번에 끝나요!')]},
+    {t:'(선택) 영타 자동 대문자·한/영 자동 변환이 방해되면 <b>파일 › 옵션 › 언어 교정 › 자동 고침 옵션</b>에서 끄기',b:[]}],
+   tip:'6장을 먼저 만들어 두고 마스터로 들어가면 2~6번 슬라이드에 제목·로고·번호가 한 번에 싹 들어가요!',
+   help:[['F12가 안 눌러져요','노트북은 <b>Fn+F12</b>를 누르거나, 메뉴에서 <b>파일 › 다른 이름으로 저장</b>을 누르세요.'],['맞춤 확인과 최대화 중 뭘 눌러요?','빈 슬라이드 단계라 <b>맞춤 확인</b>을 누르면 안전해요.']]});
+
+  add({id:'mtitle',w:1,icon:'🎨',title:'마스터 제목 도형 (2~6번)',sub:`세 번째 레이아웃 · 직사각형 + ${T.master.front} · 돋움 40pt 흰색`,imgs:[img('s0'),img('s2')],
+   paths:[['보기','슬라이드 마스터'],['삽입','도형'],['도형 서식','뒤로 보내기','맨 뒤로 보내기']],
+   steps:[
+    {t:'<b>보기 › 슬라이드 마스터</b> → 왼쪽에서 <b>위에서 세 번째 그림 (제목 및 내용 레이아웃)</b> 클릭!',b:[warn('맨 위 큰 그림(1번째)에 그리면 1번 표지에도 나와요! <b>반드시 3번째(제목 및 내용 레이아웃)</b>를 눌러요!')]},
+    {t:`<b>삽입 › 도형</b> → 뒤쪽 <b>직사각형(연한 초록)</b> + 앞쪽 <b>${esc(T.master.front)}(진한 초록)</b> 그리기`,b:[note(T.master.tip)]},
+    {t:'도형 2개 모두 선택 → <b>도형 윤곽선 › 윤곽선 없음</b> → <b>맨 뒤로 보내기</b>',b:[D('마스터 제목 도형',[['뒤 도형','직사각형 (연한 초록 · 윤곽선 없음)',SW.lgreen],['앞 도형',`${T.master.front} (진한 초록 · 윤곽선 없음)`,SW.green],['배치 순서','맨 뒤로 보내기 (제목 글자가 위에 보이게)']])]},
+    {t:`원래 있던 <b>제목 개체 틀</b>을 도형 위로 옮기고 → <b>돋움 · 40pt · 흰색 · 가운데 맞춤(${K('Ctrl+E')})</b>`,b:[D('제목 텍스트 서식',[['글꼴 · 크기','돋움 · 40pt'],['글자 색','흰색',SW.white],['정렬','가운데 맞춤 (Ctrl+E)']])]}],
+   tip:'맨 위 1번째는 전체, 2번째는 표지용이에요. 우리는 <b>3번째(제목 및 내용)</b>만 만지면 1번 슬라이드는 저절로 깨끗해요!',
+   help:[['1번 표지 슬라이드에도 제목 도형이 나와요','1번째 전체 마스터에 그린 거예요. 도형을 잘라내('+K('Ctrl+X')+') <b>3번째 레이아웃</b>에 붙여넣어요.'],['제목 글자가 도형 뒤로 숨었어요','도형 2개를 선택하고 <b>도형 서식 › 뒤로 보내기 ▾ › 맨 뒤로 보내기</b>!'],['어느 슬라이드에만 도형이 안 나와요','마스터를 닫고 그 슬라이드에서 <b>홈 › 레이아웃 › 제목 및 내용</b>으로 바꿔요.']]});
+
+  add({id:'mlogo',w:1,icon:'🏷️',title:'마스터 로고 · 슬라이드 번호',sub:'로고1.jpg 회색 투명 · 2~6번만 슬라이드 번호 (1번 생략!)',imgs:[img('s0'),img('s2')],
+   paths:[['삽입','그림','이 디바이스'],['그림 서식','색','투명한 색 설정'],['삽입','슬라이드 번호']],
+   steps:[
+    {t:'(같은 3번째 레이아웃) <b>삽입 › 그림 › 이 디바이스</b> → <b>로고1.jpg</b> 삽입',b:[`<div class="dls"><a class="dl" href="files/logo1.jpg" download="로고1.jpg"><span class="ic">🏢</span><span>로고1.jpg 내려받기<small>문서\\ITQ\\Picture\\로고1.jpg</small></span></a></div>`]},
+    {t:'로고 선택 → <b>그림 서식 › 색 › 투명한 색 설정</b> → 연필 모양으로 <b>회색 배경</b> 클릭 → 하단 가운데 배치',b:[D('로고 투명 처리',[['기능','그림 서식 › 색 › 투명한 색 설정'],['클릭 위치','글자 말고 회색 배경 빈 곳',SW.gray],['배치','슬라이드 하단 가운데 (출력형태 참고)']])]},
+    {t:'<b>슬라이드 마스터 › 마스터 보기 닫기</b> 클릭해 일반 보기로 나오기',b:[]},
+    {t:'<b>삽입 › 슬라이드 번호</b> → <b>슬라이드 번호 ☑</b> + <b>제목 슬라이드에는 표시 안 함 ☑</b> → 반드시 <b>[모두 적용]</b>!',b:[D('머리글/바닥글',[['슬라이드 번호',ON+' 체크'],['제목 슬라이드에는 표시 안 함',ON+' 꼭 체크! (1번 생략)'],['마지막 단추','[적용] 말고 [모두 적용]!']],{btn:'모두 적용'}),good('2~6번 슬라이드 오른쪽 아래에 2, 3, 4, 5, 6이 나오고 1번은 비어 있으면 전체구성 60점 완성!')]}],
+   tip:'마지막 버튼은 [적용]이 아니라 <b>[모두 적용]</b>! 그리고 <b>제목 슬라이드에는 표시 안 함</b>을 꼭 체크해요.',
+   help:[['1번 슬라이드에도 번호 1이 나와요','<b>제목 슬라이드에는 표시 안 함</b>을 체크하고, 1번 슬라이드의 레이아웃이 <b>제목 슬라이드</b>인지 확인해요.'],['회색 배경이 안 지워지고 로고 글자가 지워졌어요',K('Ctrl+Z')+' 후 다시 <b>투명한 색 설정</b>을 눌러 글자 옆의 넓은 회색 부분을 클릭해요.'],['2~6번에 번호가 아무 데도 안 나와요','마스터 보기에서 슬라이드 번호 틀(‹#›)을 지운 거예요. 마스터 보기에서 <b>바닥글</b> 체크를 다시 켜요.']],
+   stamp:'마스터 완료',next:'마스터 끝! 슬라이드 1 표지 만들기 →'});
+
+  /* w=2 슬라이드 1 · 2 (40 + 60 = 100점) */
+  add({id:'s1pic',w:2,icon:'🖼️',title:'슬라이드 1 · 표지 그림 채우기',sub:`${T.s1.shape}${T.s1.flip?' (좌우 대칭)':''} · 그림1.jpg · 투명도 50% · 5pt`,imgs:[img('s1')],
+   paths:[['삽입','도형'],['도형 서식','채우기','그림 또는 질감 채우기'],['도형 서식','도형 효과','부드러운 가장자리']],
+   steps:[
+    {t:'1번 슬라이드의 기본 제목·부제목 상자 2개를 드래그해 <b>Delete</b>로 모두 지우기',b:[slideMap(T,1)]},
+    {t:`<b>삽입 › 도형</b> → <b>${esc(T.s1.shape)}</b> 크게 그리기${T.s1.flip?' → <b>도형 서식 › 회전 › 좌우 대칭</b>':''} → 윤곽선 없음`,b:[T.s1.flip?warn('<b>A형 주의!</b> 잘린 모서리가 왼쪽 위에 오도록 <b>좌우 대칭</b>을 꼭 해 주세요!'):note(`출력형태와 같은 모양으로 <b>${esc(T.s1.shape)}</b>을 크게 그려요.`)]},
+    {t:'도형 우클릭 › <b>도형 서식</b> → 채우기 <b>그림 또는 질감 채우기</b> → 삽입 › <b>그림1.jpg</b> → 투명도 <b>50%</b>',b:[D('도형 서식 › 채우기',[['채우기','그림 또는 질감 채우기'],['그림 원본','삽입 › 그림1.jpg'],['투명도','50%'],['선','선 없음']]),`<div class="dls"><a class="dl" href="files/pic1.jpg" download="그림1.jpg"><span class="ic">🖼️</span><span>그림1.jpg 내려받기<small>문서\\ITQ\\Picture\\그림1.jpg</small></span></a></div>`]},
+    {t:'<b>도형 서식 › 도형 효과 › 부드러운 가장자리 › 5 포인트</b> 적용',b:[D('도형 효과',[['부드러운 가장자리','5 포인트 (5pt)']])]}],
+   tip:'그림을 [삽입 › 그림]으로 넣는 게 아니라 <b>도형 안에 물감 대신 사진으로 채우는</b> 거예요!',
+   help:[['투명도 칸이 안 보여요','오른쪽 도형 서식 창 스크롤을 아래로 내려요. 창이 닫혔으면 도형 우클릭 › <b>도형 서식</b>!'],['그림이 납작하거나 찌그러졌어요','도형 크기를 출력형태 비율에 맞게 조절하면 자연스러워져요.']]});
+
+  add({id:'s1art',w:2,icon:'✨',title:'슬라이드 1 · 워드아트 · 로고',sub:`${T.s1.art} · 갈매기형 수장 위로 · 근접 반사 터치`,imgs:[img('s1')],
+   paths:[['삽입','WordArt'],['도형 서식','텍스트 효과','변환'],['도형 서식','텍스트 효과','반사']],
+   steps:[
+    {t:`<b>삽입 › WordArt</b>(첫 번째 기본 스타일) → <b>${esc(T.s1.art)}</b> 입력 (철자·대소문자 주의!)`,b:[cbox('표지 워드아트 제목',T.s1.art)]},
+    {t:`글자 전체 선택 → <b>굴림 · 굵게(${K('Ctrl+B')})</b> → <b>도형 서식 › 텍스트 효과 › 그림자 › 그림자 없음</b>`,b:[warn('첫 번째 워드아트 기본 스타일에는 그림자가 들어 있어요. 조건에 없으니 <b>그림자 없음</b>으로 꺼 주세요!')]},
+    {t:'<b>도형 서식 › 텍스트 효과 › 변환 › 갈매기형 수장: 위로</b> + <b>반사 › 근접 반사: 터치</b> → 상자 크기 조절',b:[D('워드아트 텍스트 효과',[['글꼴','굴림 · 굵게'],['변환 (휘기)','갈매기형 수장: 위로'],['반사','근접 반사: 터치'],['그림자','그림자 없음']])]},
+    {t:'<b>로고1.jpg</b>를 오른쪽 위에 배치 (2번 슬라이드나 마스터의 투명 로고를 복사하면 30초 절약!)',b:[note('마스터에서 투명 처리한 로고를 '+K('Ctrl+C')+' → 1번 슬라이드에 '+K('Ctrl+V')+' 하면 회색 제거를 두 번 안 해도 돼요!')]}],
+   tip:'[도형 효과]가 아니라 바로 옆의 <b>[텍스트 효과](가 모양)</b>에서 변환과 반사를 걸어요!',
+   help:[['글자가 휘어지지 않아요','[도형 효과]를 누른 거예요. 바로 옆 <b>텍스트 효과 › 변환</b>에서 <b>갈매기형 수장: 위로</b>를 골라요.'],['글자가 출력형태보다 납작해요','변환을 넣은 뒤 워드아트 상자의 위·아래 조절점을 끌어서 높이를 키워요.']],
+   stamp:'1번 완료',next:'표지 완성! 슬라이드 2 목차로 →'});
+
+  add({id:'s2list',w:2,icon:'📋',title:'슬라이드 2 · 목차 도형 4줄',sub:`팔각형 막대 + ${T.s2.numShape} · 선 없음 · 돋움 24pt`,imgs:[img('s2')],
+   paths:[['삽입','도형'],['도형 서식','도형 윤곽선','윤곽선 없음'],['복제','Ctrl+D']],
+   steps:[
+    {t:'2번 슬라이드 제목 틀에 <b>목차</b> 입력 → 아래 <b>빈 내용 개체 틀은 클릭해 Delete</b>로 삭제',b:[slideMap(T,2)]},
+    {t:`1번 줄 만들기: 뒤쪽 긴 막대(<b>팔각형</b>) + 왼쪽 번호 도형(<b>${esc(T.s2.numShape)}</b>) 겹쳐 그리기`,b:[warn(T.s2.numTip),D('목차 도형 공통 서식',[['선 (윤곽선)','윤곽선 없음 (모든 목차 도형!)'],['글꼴 · 크기','돋움 · 24pt'],['번호 도형','1 입력 · 흰색 글자'],['뒤 막대 도형','출력형태 위치에 목차 글자 입력']])]},
+    {t:`1번 줄 도형 2개를 함께 드래그 선택 → ${K('Ctrl+D')} → 2번 위치로 옮기고 → ${K('Ctrl+D')} <b>2번 더</b> 눌러 4줄 완성!`,b:[good('첫 번째 복제본 위치를 맞춘 뒤 <b>Ctrl+D</b>를 또 누르면 같은 간격으로 3번, 4번 줄이 자동 정렬돼요!')]},
+    {t:'1~4번 번호와 아래 목차 제목 4개를 오타 없이 입력',b:[cbox('목차 4개 항목',T.s2.items.map((x,i)=>`${i+1}. ${x}`).join('\n')),...T.s2.items.map((x,i)=>cbox(`${i+1}번 항목`,x,false))]}],
+   tip:'한 줄만 완벽하게 만들고 <b>Ctrl+D</b>로 복제하면 글꼴·크기·윤곽선 없음까지 한 방에 복사돼요!',
+   help:[['도형에 테두리 선이 남아 있어요','목차 도형 8개를 한 번에 드래그해 선택하고 <b>도형 윤곽선 › 윤곽선 없음</b>!'],['번호 도형이 뒤 막대에 가려졌어요','긴 팔각형 막대를 선택하고 <b>맨 뒤로 보내기</b>를 눌러요.']]});
+
+  add({id:'s2link',w:2,icon:'🔗',title:'슬라이드 2 · 하이퍼링크 · 그림 자르기',sub:`4번 텍스트 → 슬라이드 6 · ${T.s2.picName} 자르기`,imgs:[img('s2')],
+   paths:[['삽입','링크','Ctrl+K'],['삽입','그림','이 디바이스'],['그림 서식','자르기']],
+   steps:[
+    {t:`4번 항목(<b>${esc(T.s2.items[3])}</b>)의 <b>글자만 드래그</b> → ${K('Ctrl+K')} → 왼쪽 <b>현재 문서</b> → <b>슬라이드 6</b> 선택 → 확인`,b:[D('하이퍼링크 삽입',[['선택 대상','도형 테두리 말고 4번 글자만 드래그!'],['연결 대상','현재 문서 › 슬라이드 6'],['성공 확인','글자 아래에 밑줄이 생기면 정답!']]),bad('도형에 링크를 걸면 밑줄이 안 생기고 <b>감점</b>이에요. 반드시 <b>글자만 드래그</b>해서 걸어요!')]},
+    {t:`<b>삽입 › 그림 › 이 디바이스</b> → <b>${T.s2.picName}</b> 불러오기`,b:[`<div class="dls"><a class="dl" href="files/${T.s2.picFile}" download="${T.s2.picName}"><span class="ic">✂️</span><span>${T.s2.picName} 내려받기<small>${T.type} 전용 · ${T.s2.picPart}</small></span></a></div>`]},
+    {t:`<b>그림 서식 › 자르기</b> 클릭 → <b>검은색 자르기 막대</b>를 안쪽으로 끌어 <b>${esc(T.s2.picPart)}</b>만 남기기 → ${K('Esc')}`,b:[note(`자른 뒤 크기를 조절해 오른쪽에 깔끔하게 배치해요. (${T.id==='A'?'A형은 그림5의 2행 3열 의사·환자!':'B·C형은 그림4의 오른쪽 위 길과 사람들!'})`)]}],
+   tip:'자르기 전에 그림을 크게 키워 놓고 검은 막대를 끌면 옆 그림이 안 딸려 와요!',
+   help:[['4번 글자에 밑줄이 안 생겼어요','도형에 걸린 거예요. 우클릭 › <b>링크 제거</b> 후, <b>글자만 드래그</b>하고 다시 '+K('Ctrl+K')+'!'],['그림이 잘리지 않고 찌그러져요','흰색 동그라미는 크기 조절이에요. <b>그림 서식 › 자르기</b>를 눌러 나타나는 <b>검은 막대</b>를 끌어야 해요.'],['슬라이드 목록에 슬라이드 6이 없어요','슬라이드가 아직 6장이 안 된 거예요. '+K('Ctrl+M')+'으로 6장을 먼저 채워요.']],
+   stamp:'2번 완료',next:'목차 완료! 슬라이드 3 텍스트·동영상 →'});
+
+  /* w=3 슬라이드 3 · 4 (60 + 80 = 140점) */
+  add({id:'s3txt',w:3,icon:'📝',title:'슬라이드 3 · 글머리 기호 문단',sub:'➤ 굴림 24pt 굵게 · ✓ 굴림 20pt · 줄 간격 1.5줄',imgs:[img('s3')],
+   paths:[['홈','글머리 기호 ▾','글머리 기호 및 번호 매기기'],['홈','줄 간격','1.5'],['수준 변경','Tab']],
+   steps:[
+    {t:`3번 슬라이드 제목에 <b>${esc(T.s3.title)}</b> 입력`,b:[slideMap(T,3),cbox('슬라이드 3 제목',T.s3.title)]},
+    {t:`내용 틀 너비를 왼쪽 절반으로 줄이고, <b>영문 제목 + Enter + ${K('Tab')} + 영문 본문</b> 입력`,b:[cbox('영문 문단 (➤ 1줄 + ✓ 1줄)',s3En),note('문단 맨 앞에서 '+K('Tab')+'을 누르면 2수준으로 내려가고, 되돌리기는 '+K('Shift+Tab')+'이에요.')]},
+    {t:'글머리 기호·글꼴·줄 간격 설정: 1수준 <b>➤ (굴림 24pt 굵게 · 1.5줄)</b> / 2수준 <b>✓ (굴림 20pt · 1.5줄)</b>',b:[D('텍스트 서식 (영문 · 한글 공통)',[['1수준 (➤)','글머리 기호 ➤ · 굴림 · 24pt · 굵게 · 줄 간격 1.5'],['2수준 (✓)','글머리 기호 ✓ · 굴림 · 20pt · 보통 · 줄 간격 1.5'],['자동 맞춤','우클릭 › 도형 서식 › 텍스트 상자 › 자동 맞춤 안 함']])]},
+    {t:`영문 상자 테두리 클릭 → ${K('Ctrl+D')}로 복제해 아래로 내리고 <b>한글 문단</b>으로 내용만 교체 (너비 넓게)`,b:[cbox('한글 문단 (➤ 1줄 + ✓ 2줄)',s3Ko),good('영문 상자를 복제하면 기호·글꼴·줄 간격 1.5가 그대로 따라와서 글자만 바꾸면 끝나요!')]}],
+   tip:'글자 크기가 20pt보다 작게 줄어들면 <b>도형 서식 › 텍스트 상자 › 자동 맞춤 안 함</b>을 꼭 눌러요!',
+   help:[['Tab을 눌렀는데 수준이 안 바뀌고 빈칸만 생겨요','커서를 줄 맨 앞에 두거나, <b>홈 › 단락 › 목록 수준 늘림</b> 버튼을 눌러요.'],['화살표 ➤나 체크 ✓ 기호가 목록에 없어요','<b>글머리 기호 및 번호 매기기 › 사용자 지정</b> → 글꼴 <b>Wingdings</b>에서 ➤ 와 ✓ 를 골라요.'],['줄바꿈 위치가 출력형태와 달라요','Enter를 치지 말고 <b>텍스트 상자 오른쪽 너비</b>를 살짝 늘리거나 줄여서 맞춰요.']]});
+
+  add({id:'s3vid',w:3,icon:'🎬',title:'슬라이드 3 · 동영상 넣기',sub:'동영상.wmv · 자동 실행 · 반복 재생',imgs:[img('s3')],
+   paths:[['삽입','비디오','이 디바이스'],['재생','시작','자동 실행'],['현재 슬라이드 쇼','Shift+F5']],
+   steps:[
+    {t:'<b>삽입 › 비디오 › 이 디바이스</b> → <b>동영상.wmv</b> 불러와 오른쪽에 배치',b:[`<div class="dls"><a class="dl" href="files/video.wmv" download="동영상.wmv"><span class="ic">🎬</span><span>동영상.wmv 내려받기<small>시험장: 문서\\ITQ\\Picture\\동영상.wmv</small></span></a></div>`]},
+    {t:'동영상 선택 → 상단 <b>[재생]</b> 탭 → 시작 <b>자동 실행</b> 선택 + <b>반복 재생 ☑</b> 체크',b:[D('비디오 도구 › 재생',[['시작','자동 실행 (클릭 시퀀스 아님!)'],['반복 재생',ON+' 체크']])]},
+    {t:`${K('Shift+F5')}로 3번 슬라이드만 실행해 <b>클릭 없이 바로 재생</b>되고 끝나면 다시 반복되는지 확인!`,b:[good('확인 후 '+K('Esc')+'로 빠져나오면 슬라이드 3 (60점) 완료!')]}],
+   tip:'<b>[재생] 탭</b>은 동영상을 한 번 클릭해야 맨 오른쪽에 나타나요. [비디오 형식] 바로 옆이에요!',
+   help:[['쇼에서 클릭해야만 동영상이 시작돼요','시작 옵션이 <b>클릭 시퀀스</b>로 남아 있는 거예요. <b>자동 실행</b>으로 바꿔요.'],['동영상이 너무 커서 영문 글자를 가려요','모서리 조절점을 끌어 영문 문단 오른쪽 빈 공간에 맞춰요.']],
+   stamp:'3번 완료',next:'슬라이드 3 완료! 슬라이드 4 표 만들기 →'});
+
+  add({id:'s4tbl',w:3,icon:'📊',title:'슬라이드 4 · 표 만들고 스타일 입히기',sub:'2열×3행 · 테마 스타일 1 - 강조 6 · 굴림 18pt',imgs:[img('s4')],
+   paths:[['삽입','표','2×3'],['테이블 디자인','표 스타일 옵션'],['레이아웃','세로 가운데 맞춤']],
+   steps:[
+    {t:`4번 슬라이드 제목에 <b>${esc(T.s4.title)}</b> 입력 → 내용 틀의 표 아이콘(또는 <b>삽입 › 표</b>)으로 <b>2열 × 3행</b> 표 만들기`,b:[slideMap(T,4),cbox('슬라이드 4 제목',T.s4.title)]},
+    {t:'<b>테이블 디자인 › 표 스타일 옵션</b>에서 <b>머리글 행 ☐ · 줄무늬 행 ☐ 체크 해제</b> → 표 스타일 <b>테마 스타일 1 - 강조 6</b> 선택!',b:[D('테이블 디자인 (표 스타일)',[['머리글 행',OFF+' 끄기 (1행만 진해지지 않게)'],['줄무늬 행',OFF+' 끄기 (3줄 같은 색으로)'],['표 스타일','테마 스타일 1 - 강조 6 (연두색)',SW.lgreen]]),warn('<b>핵심!</b> 머리글 행·줄무늬 행 체크를 꺼야 출력형태처럼 3줄 모두 균일한 연두색이 돼요!')]},
+    {t:'아래 표 미리 보기의 칸을 눌러 내용을 입력하고, <b>위쪽·왼쪽에 도형 들어갈 자리</b>를 남겨 표 크기·위치 조절',b:[pptTable(T)]},
+    {t:'표 바깥 테두리 클릭 → <b>굴림 · 18pt · 검정 · 가운데 맞춤</b> + <b>레이아웃 › 세로 가운데 맞춤</b>',b:[note('스타일을 먼저 입히고 글꼴을 나중에 바꿔야 굴림 18pt가 풀리지 않아요!')]}],
+   tip:'표 글꼴은 한 칸씩 말고 <b>표 바깥 테두리를 한 번 클릭</b>해서 6칸을 한꺼번에 굴림 18pt로 바꿔요!',
+   help:[['1행만 진한 초록색이 돼요','<b>테이블 디자인 › 머리글 행</b> 체크를 끄세요!'],['한 줄씩 색이 번갈아 나와요','<b>테이블 디자인 › 줄무늬 행</b> 체크를 끄세요!'],['테마 스타일 1 - 강조 6을 못 찾겠어요','표 스타일 목록 <b>맨 위쪽 [가장 잘 맞는 스타일]</b> 줄의 연두색에 마우스를 올려 이름을 확인해요.']]});
+
+  add({id:'s4shp',w:3,icon:'🧩',title:'슬라이드 4 · 상단 · 좌측 도형',sub:`상단 2개 조합(${T.s4.topFront}) · 좌측 그라데이션(선형 아래쪽)`,imgs:[img('s4')],
+   paths:[['삽입','도형'],['도형 서식','도형 채우기','그라데이션','선형 아래쪽'],['복제','Ctrl+D']],
+   steps:[
+    {t:`① 상단 도형 (2개 조합): 열 너비에 맞춰 <b>직사각형(진한 초록)</b> + 앞쪽 <b>${esc(T.s4.topFront)}(연한 초록)</b> 겹치고 글자 입력 → ${K('Ctrl+D')}로 오른쪽 열 복제`,b:[D('① 상단 2개 도형 조합',[['뒤 도형','직사각형 (진한 초록)',SW.green],['앞 도형',`${T.s4.topFront} (연한 초록)`,SW.lgreen],['글자 · 글꼴',`${T.s4.heads.join(' / ')} · 굴림 18pt 검정`]])]},
+    {t:`② 좌측 도형: <b>${esc(T.s4.sideShape)}</b>을 표 행 높이에 딱 맞춰 그리기`,b:[warn(T.s4.sideTip)]},
+    {t:'좌측 도형 선택 → 먼저 <b>도형 채우기(초록 단색)</b> 선택 → 다시 <b>도형 채우기 › 그라데이션 › 밝은 그라데이션 › 선형 아래쪽</b>',b:[D('② 좌측 도형 그라데이션',[['1단계','먼저 초록색 단색 채우기',SW.green],['2단계','그라데이션 › 선형 아래쪽 (위 진함 → 아래 밝음)'],['글꼴','굴림 · 18pt · 검정 · 가운데 맞춤']])]},
+    {t:`상단·좌측 도형 모두 <b>굴림 · 18pt</b> 확인하고 표와 딱 맞게 정렬 → ${K('Ctrl+S')} 저장`,b:[]}],
+   tip:'그라데이션 색이 이상하면 <b>먼저 단색으로 채운 뒤</b> 그라데이션 › <b>선형 아래쪽</b>을 고르면 딱 맞아요!',
+   help:[['그라데이션 방향이 반대로 보여요','마우스를 올려 이름이 <b>선형 아래쪽</b>인지 확인해요. 선형 위쪽과 헷갈리기 쉬워요.'],['A형 단기반응 도형이 표 1~2행과 안 맞아요','표의 1행+2행 높이를 합친 크기만큼 도형 아래 조절점을 늘려 맞춰요.']],
+   stamp:'4번 완료',next:'표 슬라이드 끝! 슬라이드 5 차트로 →'});
+
+  /* w=4 슬라이드 5 차트 (100점) */
+  add({id:'s5data',w:4,icon:'📈',title:'슬라이드 5 · 혼합 차트 · 데이터 입력',sub:`${T.s5.bar[0]}(막대) + ${T.s5.line[0]}(보조축 꺾은선)`,imgs:[img('s5')],
+   paths:[['삽입','차트','혼합'],['차트 디자인','데이터 편집']],
+   steps:[
+    {t:`5번 슬라이드 제목에 <b>${esc(T.s5.title)}</b> 입력 → 내용 틀의 차트 아이콘(또는 <b>삽입 › 차트</b>) 클릭`,b:[slideMap(T,5),cbox('슬라이드 5 제목',T.s5.title)]},
+    {t:'왼쪽 <b>[혼합]</b> 선택 → 계열 1: <b>묶은 세로 막대형</b> / 계열 2: <b>표식이 있는 꺾은선형 + 보조 축 ☑</b> → 확인',b:[D('차트 삽입 › 혼합',[['계열 1 ('+T.s5.bar[0]+')','묶은 세로 막대형 (보조 축 ☐)'],['계열 2 ('+T.s5.line[0]+')','표식이 있는 꺾은선형 · 보조 축 '+ON]])]},
+    {t:'아래 <b>[차트 데이터 복사 (TSV)]</b>를 눌러 엑셀 창 <b>A1 셀</b>에 붙여넣고, 남는 D열 삭제 후 파란 테두리를 <b>A1:C6</b>에 맞추기',b:[chartSpec(T)]},
+    {t:'엑셀 창에서 숫자 오타 없는지 한 번 더 확인하고 닫기 (필요 시 <b>차트 디자인 › 데이터 편집</b>으로 다시 열기)',b:[]}],
+   tip:'차트 숫자는 나중에 아래 <b>데이터 표에 그대로 다 출력</b>돼요. 붙여넣고 10초만 검산해요!',
+   help:[['계열 3이 남아서 빈 막대가 생겼어요','엑셀 창에서 D열 전체를 선택해 삭제하고, 파란 범위 테두리 모서리를 <b>C6</b>까지 당겨요.'],['차트를 묶은 세로 막대형으로 먼저 만들어 버렸어요','괜찮아요! <b>차트 디자인 › 차트 종류 변경 › 혼합</b>에서 두 번째 계열만 바꾸면 돼요.']]});
+
+  add({id:'s5sty',w:4,icon:'🟡',title:'슬라이드 5 · 글꼴 · 배경색 · 제목',sub:'전체 돋움 16pt 먼저! → 차트 노랑 / 그림 흰색 → 제목 궁서 24pt',imgs:[img('s5')],
+   paths:[['서식','도형 채우기'],['서식','도형 윤곽선'],['서식','도형 효과','그림자']],
+   steps:[
+    {t:'<b>차트 바깥 테두리(차트 영역)</b> 클릭 → <b>홈 › 돋움 · 16pt</b> + <b>서식 › 도형 윤곽선 › 검정</b> (전체 먼저!)',b:[warn('<b>순서 필수!</b> 차트 전체 돋움 16pt를 먼저 해야 나중에 바꾼 제목(궁서 24pt)이 덮어쓰이지 않아요!')]},
+    {t:'차트 영역 채우기 <b>노랑</b> → 안쪽 <b>그림 영역</b> 클릭해 채우기 <b>흰색</b>',b:[D('차트 · 그림 영역 채우기',[['차트 영역','채우기 노랑 · 외곽선 검정',SW.yellow],['그림 영역','채우기 흰색',SW.white]])]},
+    {t:`차트 제목에 <b>${esc(T.s5.chartTitle)}</b> 입력 → <b>궁서 · 24pt · 굵게</b> · 채우기 <b>흰색</b> · 테두리 <b>검정</b> · 그림자 <b>오프셋: 오른쪽</b>`,b:[cbox('차트 제목',T.s5.chartTitle),D('차트 제목 서식',[['글꼴 · 크기 · 속성','궁서 · 24pt · 굵게'],['채우기 · 테두리','흰색 · 검정 실선',SW.white],['도형 효과 › 그림자','바깥쪽 › 오프셋: 오른쪽']])]}],
+   tip:'노랑이 엉뚱한 곳에 칠해지면 <b>[서식] 탭 맨 왼쪽 위 선택 목록</b>에서 <b>차트 영역 / 그림 영역</b>을 골라요!',
+   help:[['차트 제목 글꼴이 돋움 16pt로 돌아갔어요','차트 전체 글꼴을 나중에 바꿔서 그래요. 제목만 다시 <b>궁서 24pt 굵게</b>로 바꿔요.'],['그림자 방향이 헷갈려요','그림자 목록 <b>바깥쪽</b> 첫 줄에서 마우스를 올려 이름이 <b>오프셋: 오른쪽</b>인 것을 골라요.']]});
+
+  add({id:'s5ax',w:4,icon:'📏',title:'슬라이드 5 · 데이터 표 · 눈금선 · 축',sub:`범례 표지 포함 · 눈금선 없음 · 기본(${T.s5.axes[0][0]}~${T.s5.axes[0][1]}) / 보조(${T.s5.axes[1][0]}~${T.s5.axes[1][1]})`,imgs:[img('s5')],
+   paths:[['차트 디자인','차트 요소 추가','데이터 테이블'],['차트 요소 추가','눈금선'],['축 서식','축 옵션']],
+   steps:[
+    {t:'<b>차트 디자인 › 차트 요소 추가</b> → <b>데이터 테이블 › 범례 표지 포함</b> / <b>범례 › 없음</b> / <b>눈금선 › 기본 주 가로 끄기</b>',b:[D('차트 요소 3종 정리',[['데이터 테이블','범례 표지 포함 (표 왼쪽에 ■ ◆ 표시)'],['범례','없음 (데이터 표와 중복 삭제)'],['눈금선','기본 주 가로 체크 해제']])]},
+    {t:`<b>왼쪽 기본 세로축</b> 더블클릭 → 최소 <b>${fmtChart(T.s5.axes[0][0],T.s5.fmt)}</b> · 최대 <b>${fmtChart(T.s5.axes[0][1],T.s5.fmt)}</b> · 단위 <b>${fmtChart(T.s5.axes[0][2],T.s5.fmt)}</b> (${T.s5.axes[0][3]})`,b:[warn(T.s5.axTip)]},
+    {t:`<b>오른쪽 보조 세로축</b> 더블클릭 → 최소 <b>${fmtChart(T.s5.axes[1][0],T.s5.fmt)}</b> · 최대 <b>${fmtChart(T.s5.axes[1][1],T.s5.fmt)}</b> · 단위 <b>${fmtChart(T.s5.axes[1][2],T.s5.fmt)}</b> + <b>눈금 › 주 종류: 바깥쪽</b>`,b:[D('양쪽 세로축 비교',[['기본 (왼쪽)',`${fmtChart(T.s5.axes[0][0],T.s5.fmt)} ~ ${fmtChart(T.s5.axes[0][1],T.s5.fmt)} (단위 ${fmtChart(T.s5.axes[0][2],T.s5.fmt)}) · ${T.s5.axes[0][3]}`],['보조 (오른쪽)',`${fmtChart(T.s5.axes[1][0],T.s5.fmt)} ~ ${fmtChart(T.s5.axes[1][1],T.s5.fmt)} (단위 ${fmtChart(T.s5.axes[1][2],T.s5.fmt)}) · ${T.s5.axes[1][3]}`]])]}],
+   tip:'축은 왼쪽·오른쪽 <b>두 개</b>예요! B형은 <b>회계(소수 0, 기호 없음)</b>로 0을 <b>-</b> 로, C형은 왼쪽 최솟값 <b>14.0</b>을 꼭 확인해요!',
+   help:[['B형에서 데이터 표 숫자에 쉼표가 없어요','데이터 표 숫자는 엑셀 시트 서식을 따라가요. <b>데이터 편집</b>을 열어 숫자 칸을 우클릭 › <b>셀 서식 › 회계(기호 없음, 소수 0)</b>로 바꿔요.'],['C형에서 14.0이 14로 보여요','축 서식 › <b>표시 형식 › 숫자 › 소수 자릿수 1</b>로 설정해요.']]});
+
+  add({id:'s5lbl',w:4,icon:'🔷',title:'슬라이드 5 · 표식 ◆ · 값 1개 · 도형',sub:`${T.s5.labelWho} ${T.s5.labelVal} · ① ${T.s5.calloutShape}`,imgs:[img('s5')],
+   paths:[['데이터 계열 서식','표식','표식 옵션'],['데이터 레이블 추가'],['삽입','도형']],
+   steps:[
+    {t:`꺾은선(<b>${esc(T.s5.line[0])}</b>) 더블클릭 → 채우기 및 선(페인트통) › <b>표식 › 표식 옵션 › 기본 제공 › 마름모(◆)</b> (크기 7~10)`,b:[D('꺾은선 표식 설정',[['표식 종류','기본 제공 › 마름모 (◆)'],['크기','출력형태와 비슷하게 (약 7~10)']])]},
+    {t:`<b>${esc(T.s5.labelWho)}</b>의 해당 점/막대를 <b>한 번 클릭 → 1초 뒤 한 번 더 클릭</b> → 우클릭 › <b>데이터 레이블 추가</b> → <b>${esc(T.s5.labelVal)}</b> 1개만 표시!`,b:[good(`첫 클릭 = 계열 전체, 두 번째 클릭 = <b>그 요소 딱 1개</b>! (${T.id==='A'?'A형만 꺾은선, B·C형은 막대예요!':'B·C형은 2024년 막대에 표시해요!'})`)]},
+    {t:`차트 밖 빈 곳을 한 번 클릭 후 → <b>삽입 › 도형 › ${esc(T.s5.calloutShape)}</b> 그리기 → <b>도형 스타일: 미세 효과 - 파랑, 강조 1</b> → <b>굴림 18pt</b> → <b>${esc(T.s5.callout)}</b> 입력`,b:[cbox('① 도형 글자',T.s5.callout),D('① 차트 위 도형',[['도형 모양',T.s5.calloutShape],['도형 스타일','미세 효과 - 파랑, 강조 1',SW.blue],['글꼴 · 크기','굴림 · 18pt · 검정']])]}],
+   tip:'값 표시할 때는 <b>더블클릭 말고 천천히 두 번 클릭</b>! 조절점이 딱 그 1개에만 생겼는지 확인해요.',
+   help:[['값이 5개 다 나와 버렸어요',K('Ctrl+Z')+' 후, 원하는 요소만 조절점이 잡히도록 천천히 한 번 더 클릭하고 추가해요.'],['차트 안에 도형이 붙어서 움직이기 불편해요','차트 바깥 흰 바탕을 먼저 클릭한 뒤 [삽입 › 도형]으로 그리면 깔끔해요.']],
+   stamp:'5번 완료',next:'100점 차트 완성! 마지막 슬라이드 6으로 →'});
+
+  /* w=5 슬라이드 6 도형 · 애니메이션 (100점) */
+  add({id:'s6left',w:5,icon:'🧠',title:'슬라이드 6 · ① 왼쪽 도형 · SmartArt',sub:`${T.s6.smart[0][0].split('›')[1].trim()}(3차원 만화) · ${T.s6.smart[1][0].split('›')[1].trim()}(3차원 벽돌)`,imgs:[img('s6')],
+   paths:[['삽입','도형'],['삽입','SmartArt'],['SmartArt 디자인','SmartArt 스타일']],
+   steps:[
+    {t:`6번 슬라이드 제목에 <b>${esc(T.s6.title)}</b> 입력 → <b>빈 내용 개체 틀은 반드시 삭제(Delete)</b>!`,b:[slideMap(T,6),cbox('슬라이드 6 제목',T.s6.title),bad('내용 개체 틀을 안 지우면 SmartArt가 틀 안에 들어가서 나중에 <b>그룹화(Ctrl+G)가 비활성화</b>돼요!')]},
+    {t:`왼쪽 큰 배경 도형(<b>${esc(T.s6.bg)}</b>)을 먼저 그리고, 안쪽 도형 2개 배치 (돋움 18pt)`,b:[animMap(T,1)]},
+    {t:`<b>삽입 › SmartArt</b> → ① <b>${esc(T.s6.smart[0][0])}</b> → 글자 입력 → <b>SmartArt 디자인 › 스타일 › 3차원 › 만화</b> → 테두리 클릭 후 <b>돋움 18pt</b>`,b:[note('칸이 남거나 모자라면 SmartArt 왼쪽 <b>텍스트 창</b>에서 Enter(추가) / Backspace(삭제)로 맞춰요.')]},
+    {t:`<b>삽입 › SmartArt</b> → ② <b>${esc(T.s6.smart[1][0])}</b> → 글자 입력 → <b>SmartArt 디자인 › 스타일 › 3차원 › 벽돌</b> → 테두리 클릭 후 <b>돋움 18pt</b>`,b:[T.id==='B'?note('<b>B형 팁!</b> 두 번째 칸 <b>가맹점 / 간편결제</b>는 Shift+Enter로 줄을 바꾸면 출력형태와 똑같아요!'):note('SmartArt 글꼴은 안쪽 글자를 하나씩 말고 <b>SmartArt 바깥 테두리</b>를 클릭해 한 번에 돋움 18pt로 바꿔요!')]}],
+   tip:'SmartArt는 <b>바깥 테두리를 클릭</b>하고 돋움 18pt를 넣어야 모든 칸 글꼴이 한 번에 바뀌어요!',
+   help:[['3차원 만화와 3차원 벽돌을 못 찾겠어요','<b>SmartArt 디자인 › SmartArt 스타일 ▾</b>을 펼친 뒤 아래쪽 <b>3차원</b> 구역에 마우스를 올려 이름을 확인해요.'],['SmartArt 색이 단색 파랑이에요','<b>SmartArt 디자인 › 색 변경</b>에서 출력형태와 비슷한 색상형 테마를 고르면 깔끔해요.']]});
+
+  add({id:'s6right',w:5,icon:'🔀',title:'슬라이드 6 · ② 오른쪽 도형 · 연결선',sub:'오른쪽 배경만 점선 테두리 · 도형 배치 · 연결선 · 돋움 18pt',imgs:[img('s6')],
+   paths:[['삽입','도형'],['도형 서식','도형 윤곽선','대시'],['삽입','도형','선']],
+   steps:[
+    {t:`왼쪽 큰 배경 도형을 ${K('Ctrl+D')}로 오른쪽에 복제 → <b>도형 윤곽선 › 대시 › 점선</b> 적용!`,b:[warn('<b>오른쪽 배경 큰 도형만 점선</b>이에요! 왼쪽 배경은 실선 그대로 둬요.')]},
+    {t:'아래 청사진 ②의 도형 모양과 글자 칩(클릭 복사)을 보고 위에서 아래로 배치 → 모두 <b>돋움 · 18pt</b>',b:[animMap(T,2)]},
+    {t:`<b>삽입 › 도형 › 선</b>에서 <b>${esc(T.s6.link)}</b>을 선택해 도형 가장자리 점(회색 점)에서 점으로 정확히 연결`,b:[note('기울어진 도형은 위쪽 <b>회전 핸들(↻)</b>을 살짝 돌리고, 모양 비율은 <b>노란 조절점</b>으로 맞춰요.')]}],
+   tip:'큰 배경부터 작은 도형 순으로! 같은 도형이 2개 있으면 <b>Ctrl+D</b>로 복제해 글자만 바꾸면 빨라요.',
+   help:[['도형 모양이 출력형태와 살짝 달라요','도형을 선택했을 때 보이는 <b>노란색 다이아몬드 점</b>을 끌어서 모서리 각도·두께를 맞춰요.'],['연결선이 도형에 안 붙어요','선 끝을 도형 가장자리 가까이 가져가면 회색 연결점이 나타나요. 그 점 위에서 마우스를 놓아요.']]});
+
+  add({id:'s6anim',w:5,icon:'🎞️',title:'슬라이드 6 · 그룹화 · 애니메이션',sub:'그룹이 먼저! ① 왼쪽(회전) ⇒ ② 오른쪽(날아오기 · 위에서)',imgs:[img('s6')],
+   paths:[['개체 그룹화','Ctrl+G'],['애니메이션','나타내기','회전'],['애니메이션','효과 옵션','위에서']],
+   steps:[
+    {t:`<b>① 왼쪽 전체</b>(왼쪽 배경 + 도형 + SmartArt 2개)를 크게 드래그 선택 → ${K('Ctrl+G')}로 <b>먼저 그룹화</b>!`,b:[bad('<b>순서 절대 주의!</b> 애니메이션을 먼저 넣고 그룹화하면 애니메이션이 사라지거나 번호가 쪼개져요. <b>무조건 Ctrl+G 먼저!</b>')]},
+    {t:`<b>② 오른쪽 전체</b>(점선 배경 + 도형 + 연결선)를 크게 드래그 선택 → ${K('Ctrl+G')}로 그룹화!`,b:[animMap(T,0)]},
+    {t:'① 왼쪽 그룹 클릭 → <b>애니메이션 › 나타내기(초록색) › 회전</b> 적용 (숫자 <b>1</b> 확인!)',b:[D('애니메이션 ① → ②',[['① 왼쪽 그룹','나타내기(초록) › 회전 → 번호 1'],['② 오른쪽 그룹','나타내기(초록) › 날아오기 → 효과 옵션: 위에서 → 번호 2']])]},
+    {t:`② 오른쪽 그룹 클릭 → <b>애니메이션 › 나타내기(초록색) › 날아오기</b> → <b>효과 옵션 › 위에서</b> (숫자 <b>2</b> 확인!) → ${K('Shift+F5')}로 클릭하며 순서 확인`,b:[good('화면 옆에 번호가 딱 <b>1</b>과 <b>2</b> 두 개만 보이면 슬라이드 6 (100점) 대성공!')]}],
+   tip:'개체 옆 번호가 <b>1, 2 딱 두 개</b>만 보이면 완벽해요! 3, 4가 보이면 그룹이 덜 묶인 거예요.',
+   help:[['Ctrl+G(그룹)가 회색으로 안 눌려요','제목 틀이나 내용 개체 틀이 같이 선택된 거예요. '+K('Shift')+'+클릭으로 제목을 빼고, 내용 틀 안에 들어간 SmartArt는 밖으로 빼내요.'],['회전이 여러 개 있어서 헷갈려요','노란색(강조) 회전이 아니라 <b>초록색 [나타내기] 구역의 회전</b>이에요!'],['순서가 2 → 1로 바뀌었어요','애니메이션 창에서 ① 그룹을 클릭하고 <b>타이밍 › 앞으로 이동</b>을 눌러 1번으로 올려요.']],
+   stamp:'6번 완료',next:'슬라이드 6 완성! 최종 점검하러 가기 →'});
+
+  /* w=6 마무리 */
+  add({id:'end',w:6,icon:'🏁',title:'마무리 점검 · 저장 · 전송',sub:'F5 처음부터 슬라이드 쇼 · 6장 · 수험번호-성명.pptx',imgs:[img('s1'),img('s5'),img('s6')],
+   paths:[['슬라이드 쇼','처음부터','F5'],['파일','저장','Ctrl+S']],
+   steps:[
+    {t:`${K('F5')}를 눌러 <b>1번 → 6번</b>까지 슬라이드 쇼로 한 바퀴 점검하기`,b:[slideMap(T,0)]},
+    {t:'점검 ①: <b>1번 표지</b>에 마스터 제목·번호가 안 나오고, <b>2~6번</b>에는 제목·로고·번호(2~6)가 나오는지 확인',b:[]},
+    {t:'점검 ②: <b>2번 목차 4번 글자</b> 클릭 시 6번 이동, <b>3번 동영상</b> 자동 실행·반복 재생 확인',b:[]},
+    {t:'점검 ③: <b>6번 슬라이드</b>에서 클릭할 때 ① 왼쪽 <b>회전</b> → ② 오른쪽 <b>위에서 날아오기</b> 순서 확인',b:[]},
+    {t:`${K('Ctrl+S')} 저장(<b>내 PC\\문서\\ITQ\\수험번호-성명.pptx</b>) → 시험장에서는 <b>답안 전송</b>까지!`,b:[bad('저장 후 한 글자라도 고쳤으면 <b>Ctrl+S 후 다시 전송</b>해야 채점에 반영돼요!')]}],
+   tip:'여기까지 6장을 다 만든 것만으로 정말 대단해요! 마지막 <b>Ctrl+S</b>, 같이 눌러요!',
+   help:[['시간이 모자라면 어떻게 해요?','색 꾸미기보다 <b>빠진 슬라이드·글자·차트·그룹화</b>처럼 배점이 큰 핵심 항목부터 채워요.'],['전송이 안 돼요','파일명이 <b>수험번호-성명.pptx</b>와 정확히 같은지 확인하고 감독 선생님께 말씀드려요.']],
+   extra:'finish',stamp:'완성',next:'🎉 회차 완료!'});
+
+  M.forEach((m,i)=>{if(m.id!=='start'&&m.id!=='end')m.cond=i});
+  return M;
+}
+
+/* ───────── 실전 모의 채점표 (60분 · 500점 = 60+40+60+60+80+100+100) ───────── */
+function examItems(T){
+  return [
+    [1,'A4 용지 · 슬라이드 6장 · 저장','A4(210×297mm) · 6장 순서 작성 · 문서\\ITQ\\수험번호-성명.pptx',10,'setup'],
+    [1,'마스터 제목 도형 · 글꼴',`3번째 레이아웃(2~6번) · 직사각형+${T.master.front}(선 없음) · 돋움 40pt 흰색 가운데`,20,'mtitle'],
+    [1,'마스터 하단 로고','로고1.jpg 삽입 · 회색 배경 투명한 색 설정 · 하단 배치',15,'mlogo'],
+    [1,'슬라이드 번호 (1번 생략)','슬라이드 번호 + 제목 슬라이드에는 표시 안 함 → 모두 적용',15,'mlogo'],
+    [2,'표지 도형 그림 채우기',`${T.s1.shape}${T.s1.flip?'(좌우 대칭)':''} · 그림1.jpg · 투명도 50% · 부드러운 가장자리 5pt`,15,'s1pic'],
+    [2,'워드아트 제목',`${T.s1.art} · 갈매기형 수장 위로 · 굴림 굵게 · 근접 반사 터치 (그림자 없음)`,20,'s1art'],
+    [2,'표지 로고','로고1.jpg 회색 투명 처리 · 오른쪽 위 배치',5,'s1art'],
+    [3,'목차 도형 · 텍스트 4줄',`팔각형 막대 + ${T.s2.numShape} · 선 없음 · 돋움 24pt · 1~4번 입력`,30,'s2list'],
+    [3,'하이퍼링크',`4번 항목(${T.s2.items[3]}) 글자만 드래그 → 슬라이드 6 연결`,15,'s2link'],
+    [3,'그림 자르기',`${T.s2.picName} → ${T.s2.picPart} 부분만 자르기`,15,'s2link'],
+    [4,'영문 글머리 기호 문단',`➤ ${T.s3.enHead} (굴림 24pt 굵게 1.5줄) / ✓ 본문 (굴림 20pt 1.5줄)`,20,'s3txt'],
+    [4,'한글 글머리 기호 문단',`➤ ${T.s3.koHead} (굴림 24pt 굵게 1.5줄) / ✓ 본문 2줄 (굴림 20pt 1.5줄)`,20,'s3txt'],
+    [4,'동영상 삽입 · 재생 설정','동영상.wmv · 자동 실행 · 반복 재생',20,'s3vid'],
+    [5,'표 내용 · 글꼴 · 정렬','2열×3행 · 오타 없이 입력 · 굴림 18pt · 가로·세로 가운데',30,'s4tbl'],
+    [5,'표 스타일','머리글/줄무늬 행 끄기 · 테마 스타일 1 - 강조 6',15,'s4tbl'],
+    [5,'① 상단 2개 도형 조합',`직사각형 + ${T.s4.topFront} (${T.s4.heads.join(' / ')}) · 굴림 18pt`,15,'s4shp'],
+    [5,'② 좌측 도형 그라데이션',`${T.s4.sideShape} · 그라데이션 선형 아래쪽 · 굴림 18pt`,20,'s4shp'],
+    [6,'차트 데이터 · 혼합 · 보조축',`${T.s5.bar[0]}(묶은 세로 막대) + ${T.s5.line[0]}(보조축 꺾은선) · A1:C6`,30,'s5data'],
+    [6,'차트 제목',`${T.s5.chartTitle} · 궁서 24pt 굵게 · 흰색 · 테두리 · 그림자 오프셋 오른쪽`,15,'s5sty'],
+    [6,'글꼴 · 배경색 · 외곽선','차트 전체 돋움 16pt · 외곽선 · 차트영역 노랑 / 그림영역 흰색',15,'s5sty'],
+    [6,'데이터 표 · 눈금선 · 축 서식',`범례 표지 포함 · 눈금선 없음 · 기본 ${T.s5.axes[0][0]}~${T.s5.axes[0][1]}(${T.s5.axes[0][2]}) / 보조 ${T.s5.axes[1][0]}~${T.s5.axes[1][1]}(${T.s5.axes[1][2]})`,20,'s5ax'],
+    [6,'표식 ◆ · 단일 값 표시',`꺾은선 마름모(◆) · ${T.s5.labelWho} ${T.s5.labelVal} 1개만 표시`,10,'s5lbl'],
+    [6,'① 차트 위 도형',`${T.s5.calloutShape}(${T.s5.callout}) · 미세 효과 - 파랑, 강조 1 · 굴림 18pt`,10,'s5lbl'],
+    [7,'배경 · ① 왼쪽 도형',`배경 ${T.s6.bg} 2개(오른쪽 점선) · 왼쪽 도형 · 돋움 18pt`,20,'s6left'],
+    [7,'① SmartArt 2개',`${T.s6.smart[0][0]}(3차원 만화) + ${T.s6.smart[1][0]}(3차원 벽돌) · 돋움 18pt`,30,'s6left'],
+    [7,'② 오른쪽 도형 · 연결선',`오른쪽 도형 전체 · ${T.s6.link} · 돋움 18pt`,30,'s6right'],
+    [7,'그룹화 · 애니메이션 ①⇒②','① 왼쪽 그룹(Ctrl+G) → 회전 / ② 오른쪽 그룹(Ctrl+G) → 날아오기(위에서)',20,'s6anim']
+  ];
+}
+
+/* ───────── 화면 엔진 · 상태 관리 (storage-safe) ───────── */
+const HERE='ppt';
+const ROUNDS=['A','B','C'];
+const MS={A:build(RD.A),B:build(RD.B),C:build(RD.C)};
+const EXAMS={A:examItems(RD.A),B:examItems(RD.B),C:examItems(RD.C)};
+const WNAME=['준비','전체구성 · 마스터','슬라이드 1 · 2','슬라이드 3 · 4','슬라이드 5 차트','슬라이드 6 도형·애니','마무리'];
+const WBADGE=['','마스터','S1·2','S3·4','S5','S6',''];
+const condN=k=>MS[k].filter(m=>m.cond).length;
+const RANKS_BASE=[[0,'인턴','🎒'],[.15,'수습사원','🌱'],[.3,'사원','💼'],[.45,'주임','⭐'],[.6,'대리','🏅'],[.8,'과장','👔'],[1,'팀장','👑']];
+const ranksFor=k=>{const n=condN(k);return RANKS_BASE.map(([f,a,b])=>[Math.round(f*n),a,b])};
+
+const $=s=>document.querySelector(s);
+const store={
+  get(area,key){try{return window[area].getItem(key)}catch{return null}},
+  set(area,key,val){try{window[area].setItem(key,val);return true}catch{return false}},
+  del(area,key){try{window[area].removeItem(key);return true}catch{return false}}
+};
+const LS='localStorage',SS='sessionStorage';
+const KEY='gunsan-ppt-mission-v1:';
+const WHO='gunsan-word-mission-who';
+const WHO_TAB='gunsan-word-mission-who-tab';
+const SUBJ='gunsan-subject-tab';
+const validStudent=id=>typeof id==='string'&&/^1-[1-7]-(0[1-9]|1\d|20)$/.test(id);
+const freshRound=()=>({cur:0,tick:{},done:{}});
+const fresh=()=>({round:null,r:{},fs:16,quizBest:0,exam:null,examLog:[]});
+const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+
+function loadState(id){
+  let s=fresh();
+  try{const p=JSON.parse(store.get(LS,KEY+id)||'null');if(isObj(p))s={...s,...p}}catch{}
+  if(!ROUNDS.includes(s.round))s.round=null;
+  if(!isObj(s.r))s.r={};
+  ROUNDS.forEach(rk=>{const x=s.r[rk];if(!x)return;if(!isObj(x)){delete s.r[rk];return}
+    const M=MS[rk];x.cur=Math.min(M.length-1,Math.max(0,+x.cur||0));
+    if(!isObj(x.tick))x.tick={};if(!isObj(x.done))x.done={};
+    M.forEach((m,i)=>{if(x.done[i])x.tick[i]=m.steps.map(()=>true)})});
+  s.fs=Math.min(20,Math.max(14,+s.fs||16));
+  if(!Array.isArray(s.examLog))s.examLog=[];
+  if(s.exam&&(!isObj(s.exam)||!ROUNDS.includes(s.exam.round)||!Array.isArray(s.exam.c)))s.exam=null;
+  return s;
+}
+let who=null,S=fresh(),saveWarned=false;
+const RK=()=>S.round||'A';
+const R=()=>S.r[RK()]||(S.r[RK()]=freshRound());
+const curM=()=>MS[RK()];
+function save(){
+  if(!who)return;
+  if(!store.set(LS,KEY+who,JSON.stringify(S))&&!saveWarned){saveWarned=true;toast('이 브라우저에서는 진도 저장이 제한되어 있어요')}
+}
+const doneCount=(s=S,rk=RK())=>{const x=s.r&&s.r[rk];return x?MS[rk].reduce((n,m,i)=>n+(m.cond&&x.done[i]?1:0),0):0};
+const whoLabel=id=>{const [g,c,n]=id.split('-');return `${+g}학년 ${+c}반 ${+n}번`};
+const whoShort=id=>{const [g,c,n]=id.split('-');return `${+g}-${+c} · ${+n}번`};
+function savedStudents(){
+  const out=[];
+  try{for(let i=0;i<localStorage.length;i++){const lk=localStorage.key(i);if(lk&&lk.startsWith(KEY))out.push(lk.slice(KEY.length))}}catch{}
+  return out.filter(validStudent).sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));
+}
+const rankOf=(n,rk=RK())=>ranksFor(rk).filter(r=>n>=r[0]).pop();
+const ticks=i=>R().tick[i]||(R().tick[i]=[]);
+
+let peek=null,folded=false;
+const activeStep=(i,m)=>{const t=ticks(i);if(peek!==null&&peek<m.steps.length)return peek;return m.steps.findIndex((_,j)=>!t[j])};
+function stepsHTML(i,m){
+  const t=ticks(i),a=activeStep(i,m),has=j=>(m.steps[j].b||[]).length>0;
+  const body=j=>!has(j)?'':`<li class="stepbody" aria-label="${j+1}번 단계 자세히"><div class="bodyhead"><p class="bodylab">▲ ${j+1}번 단계 · 이렇게 해요</p><button type="button" class="peek" data-hide="${j}" aria-expanded="true">숨기기 ▴</button></div>${m.steps[j].b.join('')}${!t[j]?`<button type="button" class="btn complete" data-complete="${j}">✓ 이 단계 완료</button>`:''}</li>`;
+  return `<ol class="steps">${m.steps.map((s,j)=>`<li class="step ${t[j]?'on':''} ${j===a?'cur':''}" data-step="${j}" role="checkbox" aria-checked="${!!t[j]}" tabindex="0"><span class="box">${t[j]?'✓':j+1}</span><span class="tx">${s.t}</span>${(j!==a||folded)&&has(j)?`<button type="button" class="peek" data-peek="${j}" aria-expanded="false">입력 내용 ▾</button>`:''}</li>${j===a&&!folded?body(j):''}`).join('')}</ol>
+  <p class="stepnote">${m.note||'파워포인트에서 한 동작 하고 → 여기서 한 줄 체크!'}</p>`;
+}
+const YEOM={base:'img/avatar-yeom.webp',cheer:'img/avatar-yeom-cheer.webp',worry:'img/avatar-yeom-worry.webp'};
+const mascot=(tip,face)=>`<div class="mascot"><img src="${YEOM[face||'base']}" alt="" width="256" height="256"><div class="bubble"><small>염 대리의 꿀팁</small>${tip}</div></div>`;
+const ALLDLS=()=>ROUNDS.map(DL_PDF).join('')+DL_ALL_MEDIA;
+
+function extraHTML(x){
+  const T=RD[RK()];
+  if(x==='start')return `<section class="card extra gx"><div class="xhead"><h2>📂 문제지 PDF · 실습 파일</h2></div><div class="dls">${ALLDLS()}</div><p class="stepnote">지금 선택한 회차는 <b>${T.no}회차 ${T.type}</b> (${esc(T.title)} · ${esc(T.en)})예요.</p></section>`;
+  if(x==='finish'){const M=curM(),rk=RK(),n=doneCount(),N=condN(rk),r=rankOf(n);
+    return `<section class="card cert" style="margin-top:14px"><small style="font-weight:800;color:var(--brand-d)">ITQ 한글파워포인트 연습 · ${T.no}회차 ${T.type}</small><h1>연습 결과</h1>
+    <div class="big">${r[2]} ${r[1]}</div><p style="margin:0;color:var(--muted)">${N}단계 중 <b style="color:var(--ink)">${n}단계</b> 완료</p>
+    <div class="stamps">${M.map((m,j)=>m.cond?`<span class="${R().done[j]?'ok':''}" title="${esc(m.title)}" data-gostamp="${j}" role="button" tabindex="0">${R().done[j]?'완료':m.cond}</span>`:'').join('')}</div>
+    <p style="font-size:.85rem;color:var(--muted);margin:8px 0 0">${n===N?'모든 단계를 해냈어요! 다른 회차에도 도전해 보세요. 🎉':'빈 칸 번호를 누르면 그 단계로 돌아가요.'}</p></section>`}
+  return '';
+}
+
+function render(){
+  const rk=RK(),T=RD[rk],M=curM(),i=R().cur,m=M[i],done=!!R().done[i];
+  document.documentElement.style.setProperty('--fs',S.fs+'px');
+  const imgs=(m.imgs||[]).map(n=>`<button type="button" data-goal="${n}" aria-label="${esc(m.title)} 출력형태 크게 보기"><img src="img/ppt/${n}.webp" alt="${esc(m.title)} 출력형태"></button>`).join('');
+  let html='';
+  if(i===0){
+    const n=doneCount(),r=rankOf(n),RK_=ranksFor(rk);
+    html+=`<section class="card hero"><div><small>ITQ 한글파워포인트 · MS 파워포인트 2021 · 60분 · 500점</small><h1>${T.emoji} ${T.no}회차 ${T.type}<br>${esc(T.title)} (${esc(T.en)})</h1><p>한 단계 끝낼 때마다 <b>결재 도장</b>, 단계를 많이 끝낼수록 <b>승진</b>해요.</p>
+      <div class="flowline"><span>마스터 60</span><i>→</i><span>표지·목차 100</span><i>→</i><span>영상·표 140</span><i>→</i><span>차트 100</span><i>→</i><span>도형·애니 100</span></div>
+      <button type="button" class="roundnow" data-openround>📚 회차 바꾸기 (지금 ${T.no}회차 ${T.type})</button></div>
+      <button type="button" class="thumb" data-goal="${T.lc}-s6" aria-label="슬라이드 6 출력형태 크게 보기"><img src="img/ppt/${T.lc}-s6.webp" alt="출력형태 미리 보기"></button></section>
+      <div class="ranks" aria-label="승진 단계">${RK_.map(x=>`<span class="${x[1]===r[1]?'me':''}">${x[2]} ${x[1]}${x[0]?` · ${x[0]}단계`:''}</span>`).join('')}</div>`;
+  }
+  html+=`<section class="card head" style="margin-top:${i===0?14:0}px"><div class="num ${done?'ok':''}">${m.cond?String(m.cond).padStart(2,'0'):m.icon}</div>
+    <div><h1>${m.cond?`${m.icon} `:''}${m.title}</h1><p>${WNAME[m.w]} · ${m.sub}</p></div>${done?'<span class="tag">✔ 결재 완료</span>':''}</section>`;
+  const left=`<div class="card ga">${imgs?`<p class="lab"><i class="l1">🖼</i>완성하면 이렇게! (출력형태)</p><div class="goal ${m.id==='start'||m.id==='end'?'tall':''}">${imgs}</div>`:''}${mascot(m.tip)}
+    ${m.paths&&m.paths.length?`<p class="lab" style="margin-top:16px"><i class="l2">🧭</i>어디서? (파워포인트 2021 메뉴)</p><div class="paths">${m.paths.map(pathHTML).join('')}</div>`:''}</div>`;
+  const all=m.steps.filter(s=>(s.b||[]).length).map(s=>`<p class="lab" style="margin:10px 0 6px"><i class="l3">✎</i>${esc(s.t.replace(/<[^>]+>/g,''))}</p>${s.b.join('')}`).join('');
+  const todo=`<div class="card gb"><p class="lab"><i class="l4">✓</i>지금 할 일 · 한 줄씩 체크 <span class="labn">지금 단계 아래에 입력 내용이 펼쳐져요</span></p>${stepsHTML(i,m)}
+    ${all?`<details class="allvals"><summary>📋 이 단계의 입력 내용 한눈에 보기</summary>${all}</details>`:''}</div>`;
+  const help=m.help&&m.help.length?`<details class="card help gh"><summary>막혔어요</summary>${m.help.map(h=>`<div class="qa"><b>${h[0]}</b><span>${h[1]}</span></div>`).join('')}</details>`:'';
+  html+=`<div class="grid"><div class="col">${left}${m.extra==='start'?extraHTML('start'):''}${help}</div><div class="col">${todo}</div></div>`;
+  if(m.extra==='finish')html+=extraHTML('finish');
+  $('#main').innerHTML=html;
+
+  let w=-1;
+  $('#map').innerHTML=M.map((x,j)=>{let g='';if(x.w!==w){w=x.w;if(WBADGE[w])g=`<span class="mapg" aria-hidden="true">${WBADGE[w]}</span>`}
+    return g+`<button type="button" class="dot ${R().done[j]?'done':''} ${j===i?'cur':''}" data-go="${j}" title="${x.cond?x.cond+'. ':''}${esc(x.title)}" aria-label="${x.cond?x.cond+'번 ':''}${esc(x.title)}${R().done[j]?' 완료':''}">${!x.cond?x.icon:R().done[j]&&j!==i?'✓':x.cond}</button>`}).join('');
+  const cur=$('#map .cur');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
+  const n=doneCount(),r=rankOf(n);
+  $('#rank').innerHTML=`<span class="em">${r[2]}</span>${r[1]} · ${n}/${condN(rk)}`;
+  $('#whoChip').textContent=who?whoShort(who):'학생 선택';
+  $('#roundChip').textContent=S.round?`${T.no}회차 ${T.type}`:'회차';
+  bottom();save();
+}
+function bottom(){
+  const M=curM(),i=R().cur,m=M[i],t=ticks(i),c=m.steps.filter((_,j)=>t[j]).length,all=c===m.steps.length;
+  $('#prev').disabled=i===0;
+  $('#meterText').textContent=`체크 ${c}/${m.steps.length}`;
+  $('#meterBar').style.width=(c/m.steps.length*100)+'%';
+  const nb=$('#next');
+  if(i===M.length-1){nb.textContent=R().done[i]?'🎉 완료!':all?m.next:'체크하고 완료';nb.className='bnext'+(all?' go':'')}
+  else if(R().done[i]){nb.textContent='다음 →';nb.className='bnext go'}
+  else if(all){nb.textContent=m.next||'결재 받기 →';nb.className='bnext go'}
+  else{nb.textContent='건너뛰기 →';nb.className='bnext'}
+}
+function focusStep(j){
+  const cur=$('.step.cur')||(j!=null?$(`.step[data-step="${j}"]`):null);if(!cur)return;
+  cur.focus({preventScroll:true});
+  const body=cur.nextElementSibling&&cur.nextElementSibling.classList.contains('stepbody')?cur.nextElementSibling:null;
+  const top=cur.getBoundingClientRect().top,bot=(body||cur).getBoundingClientRect().bottom,hd=$('.top').offsetHeight+8,ft=$('.bottom').offsetHeight+8;
+  if(top<hd||bot>innerHeight-ft)window.scrollBy({top:top-hd,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+let busy=false,busyT=null;
+function clearBusy(){if(busyT){clearTimeout(busyT);busyT=null}busy=false}
+function go(i){clearBusy();R().cur=Math.min(curM().length-1,Math.max(0,i));peek=null;folded=false;render();window.scrollTo({top:0});$('#main').focus({preventScroll:true})}
+function toast(s){const t=$('#toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),2300)}
+function confetti(n=70){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cols=['#b63d1d','#11713a','#2f5bea','#f97316','#ffd700','#006783'];
+  for(let j=0;j<n;j++){const d=document.createElement('i');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=cols[j%cols.length];d.style.animationDuration=(1.6+Math.random()*1.5)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
+}
+function stamp(text,sub){const s=document.createElement('div');s.className='stamp';s.innerHTML=`<div><span>${text}<small>${sub}</small></span></div>`;document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
+
+/* ───────── 본문 위임 클릭/키보드 ───────── */
+$('#main').addEventListener('click',e=>{
+  const af=e.target.closest('[data-afilter]');
+  if(af){setAnimFilter(af.closest('.animmap'),+af.dataset.afilter);return}
+  const ap=e.target.closest('[data-animplay]');
+  if(ap){playAnim(ap.closest('.animmap'));return}
+  const cp=e.target.closest('[data-copy]');
+  if(cp){copy(cp.dataset.copy,cp,!!cp.dataset.tsv);return}
+  const pk=e.target.closest('[data-peek]');
+  if(pk){peek=+pk.dataset.peek;folded=false;render();focusStep();return}
+  const hd=e.target.closest('[data-hide]');
+  if(hd){const j=+hd.dataset.hide;peek=null;folded=j===activeStep(R().cur,curM()[R().cur]);render();focusStep(j);return}
+  const g=e.target.closest('[data-goal]');
+  if(g){openGoal(g.dataset.goal,g);return}
+  if(e.target.closest('[data-openround]')){openRound();return}
+  const sp=e.target.closest('[data-gostamp]');
+  if(sp){go(+sp.dataset.gostamp);return}
+  const st=e.target.closest('[data-step], [data-complete]');
+  if(st){const t=ticks(R().cur),j=+(st.dataset.step??st.dataset.complete);t[j]=!t[j];peek=null;folded=false;
+    if(!t[j]&&R().done[R().cur]){delete R().done[R().cur];toast('체크를 풀어서 결재가 취소됐어요')}
+    render();focusStep(j);return}
+});
+$('#main').addEventListener('keydown',e=>{
+  const st=e.target.closest('[data-step]');if(st&&e.target===st&&(e.key===' '||e.key==='Enter')){e.preventDefault();st.click()}
+  const sp=e.target.closest('[data-gostamp]');if(sp&&(e.key===' '||e.key==='Enter')){e.preventDefault();sp.click()}
+});
+$('#map').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+$('#prev').onclick=()=>go(R().cur-1);
+$('#next').onclick=()=>{
+  if(busy)return;
+  const rk=RK(),M=curM(),i=R().cur,m=M[i],t=ticks(i),all=m.steps.every((_,j)=>t[j]);
+  if(i===M.length-1){if(all){R().done[i]=true;stamp('완성','축하');confetti(120);render()}else toast('체크를 모두 하면 완료할 수 있어요');return}
+  if(all&&!R().done[i]){
+    const before=rankOf(doneCount());R().done[i]=true;const after=rankOf(doneCount());
+    stamp(m.stamp||'결재','완료');
+    busy=true;busyT=setTimeout(()=>{busy=false;busyT=null;if(RK()!==rk)return;go(i+1);if(after[1]!==before[1])rankUp(after)},650);return;
+  }
+  go(i+1);
+};
+function rankUp(r){
+  $('#upBody').innerHTML=`<img src="${YEOM.cheer}" alt="" width="256" height="256" style="border-radius:50%"><h2>승진을 축하합니다!</h2><div class="r">${r[2]} ${r[1]}</div><p>벌써 ${doneCount()}단계를 해냈어요. 계속 가 볼까요?</p><button class="bnext go" data-close style="margin-top:8px">계속하기 →</button>`;
+  $('#upDlg').showModal();confetti();
+}
+
+/* ───────── 복사 + 수동 복사 폴백 ───────── */
+let copyReturn=null;
+async function copy(key,trigger=document.activeElement,isTsv=false){
+  if(!Object.hasOwn(CP,key))return;
+  const val=CP[key];
+  try{
+    if(!window.isSecureContext||!navigator.clipboard?.writeText)throw new Error('no clip');
+    await navigator.clipboard.writeText(val);
+    toast(isTsv?'차트 데이터 복사 완료! 엑셀 A1 셀에 Ctrl+V':'복사 완료! 파워포인트에서 Ctrl+V');
+  }catch{
+    copyReturn=trigger;
+    const dlg=$('#copyDlg'),area=$('#copyText');
+    area.value=val;if(!dlg.open)dlg.showModal();
+    area.focus();area.select();area.setSelectionRange(0,val.length);
+  }
+}
+$('#copyDlg').addEventListener('close',()=>{const t=copyReturn?.isConnected?copyReturn:$('#main');copyReturn=null;t.focus({preventScroll:true})});
+
+/* ───────── 출력형태 7탭 확대 모달 (s0 전체구성 · s1~s6 슬라이드 1~6) ───────── */
+const GOALS=[['s0','전체구성'],['s1','슬라이드 1'],['s2','슬라이드 2'],['s3','슬라이드 3'],['s4','슬라이드 4'],['s5','슬라이드 5'],['s6','슬라이드 6']];
+let zoom=100,goalReturn=null,goalVer=0;
+function applyZoom(v){
+  zoom=Math.max(50,Math.min(250,v));
+  const im=$('#goalZoom img');if(im)im.style.width=zoom+'%';
+  $('#zoomValue').textContent=zoom+'%';
+}
+function selectGoal(key){
+  const T=RD[RK()],item=GOALS.find(x=>x[0]===key);if(!item)return;
+  const ver=++goalVer,btns=[...$('#goalTabs').querySelectorAll('[role="tab"]')];
+  btns.forEach(b=>{const on=b.dataset.gimg===key;b.tabIndex=on?0:-1;b.setAttribute('aria-selected',String(on))});
+  const act=btns.find(b=>b.dataset.gimg===key);
+  $('#goalPanel').setAttribute('aria-labelledby',act.id);
+  $('#goalTitle').textContent=`${T.no}회차 ${T.type} · ${item[1]}`;
+  $('#goalPdf').href=`files/itq-ppt-${T.lc}.pdf`;
+  $('#goalPdf').download=`ITQ파워포인트_111회_${T.type}_문제지.pdf`;
+  const box=$('#goalZoom'),im=new Image();
+  im.alt=`${T.type} ${item[1]} 출력형태`;
+  $('#goalStatus').textContent='그림을 불러오는 중이에요.';
+  im.onload=()=>{if(ver!==goalVer)return;$('#goalStatus').textContent=`${item[1]} · + / − 버튼으로 확대해 볼 수 있어요.`};
+  im.onerror=()=>{if(ver!==goalVer)return;box.replaceChildren();$('#goalStatus').textContent='그림을 불러오지 못했어요. 아래 문제지 PDF를 열어 보세요.'};
+  box.replaceChildren(im);applyZoom(100);box.scrollTo(0,0);
+  im.src=`img/ppt/${T.lc}-${key}.webp`;
+  act.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function openGoal(part,trigger=document.activeElement){
+  const T=RD[RK()],dlg=$('#goalDlg');
+  const req=part||curM()[R().cur].imgs?.[0]||`${T.lc}-s1`;
+  const key=GOALS.find(([k])=>req===k||req===`${T.lc}-${k}`)?.[0]||'s1';
+  if(!dlg.open){
+    goalReturn=trigger;
+    $('#goalTabs').innerHTML=GOALS.map(([k,l])=>`<button type="button" role="tab" id="goal-tab-${k}" data-gimg="${k}" aria-controls="goalPanel" aria-selected="false" tabindex="-1">${esc(l)}</button>`).join('');
+    dlg.showModal();
+  }
+  selectGoal(key);$('#goalTabs [aria-selected="true"]').focus();
+}
+$('#goalTabs').addEventListener('click',e=>{const b=e.target.closest('[data-gimg]');if(b){selectGoal(b.dataset.gimg);b.focus()}});
+$('#goalTabs').addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  const btns=[...$('#goalTabs').querySelectorAll('[role="tab"]')],i=btns.indexOf(e.target);if(i<0)return;
+  let n;
+  if(e.key==='ArrowRight')n=(i+1)%btns.length;
+  else if(e.key==='ArrowLeft')n=(i-1+btns.length)%btns.length;
+  else if(e.key==='Home')n=0;else if(e.key==='End')n=btns.length-1;else return;
+  e.preventDefault();btns[n].focus();btns[n].scrollIntoView({block:'nearest',inline:'nearest'});
+});
+$('#goalDlg').addEventListener('click',e=>{
+  const z=e.target.closest('[data-z]');if(z)applyZoom(zoom+ +z.dataset.z);
+  if(e.target.closest('[data-fit]')){applyZoom(100);$('#goalZoom').scrollTo(0,0)}
+});
+$('#goalDlg').addEventListener('close',()=>{goalVer++;const t=goalReturn?.isConnected?goalReturn:$('#goalBtn');goalReturn=null;t.focus({preventScroll:true})});
+
+/* ───────── 공통 모달 · 설정 ───────── */
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')){e.target.closest('dialog').close()}});
+let subjectRequired=false;
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{
+  if(e.target!==d)return;
+  if(d.id==='subjDlg'&&subjectRequired)return;
+  if(d.id==='whoDlg'&&!who)return;
+  if(d.id==='roundDlg'&&!S.round)return;
+  d.close();
+}));
+$('#goalBtn').onclick=()=>openGoal();
+$('#helpBtn').onclick=()=>{$('#dlsHelp').innerHTML=ALLDLS();$('#helpDlg').showModal()};
+const setFS=d=>{S.fs=Math.min(20,Math.max(14,S.fs+d));render()};
+$('#fsUp').onclick=$('#fsUp2').onclick=()=>setFS(1);
+$('#fsDown').onclick=$('#fsDown2').onclick=()=>setFS(-1);
+function resetRound(){
+  if(!who)return openWho();
+  const T=RD[RK()];
+  if(!confirm(`${whoLabel(who)}의 ${T.no}회차 ${T.type} 체크 · 결재 기록을 지우고 처음부터 할까요? (다른 회차는 그대로예요)`))return;
+  S.r[RK()]=freshRound();if($('#helpDlg').open)$('#helpDlg').close();go(0);toast(`${T.no}회차를 처음 상태로 돌렸어요`);
+}
+$('#resetBtn').onclick=$('#resetTop').onclick=resetRound;
+$('#wipeBtn').onclick=()=>{
+  const list=savedStudents();
+  if(!confirm(`이 PC에 저장된 ITQ 파워포인트 학생 기록 ${list.length}명분을 모두 지울까요? (워드·한글·엑셀 기록은 그대로예요) 되돌릴 수 없어요.`))return;
+  list.forEach(id=>store.del(LS,KEY+id));
+  who=null;S=fresh();quiz=null;$('#helpDlg').close();render();openWho();toast('이 PC의 ITQ 파워포인트 학생 기록을 모두 지웠어요');
+};
+
+/* ───────── 회차 고르기 ───────── */
+function openRound(){
+  $('#rcards').innerHTML=ROUNDS.map(rk=>{const T=RD[rk],n=doneCount(S,rk),N=condN(rk),st=S.r[rk]&&Object.values(S.r[rk].tick||{}).some(a=>Array.isArray(a)&&a.some(Boolean));
+    return `<button type="button" class="rcard ${S.round===rk?'on':''}" data-round="${rk}"><span class="rn">${T.type}</span><span><b>${T.no}회차 · ${esc(T.title)} (${esc(T.en)})</b><small>표지 ${T.s1.shape} · 목차 ${T.s2.picName} · 차트 값 ${T.s5.labelVal}</small><span class="rbar"><i style="width:${n/N*100}%"></i></span></span><span class="rp">${n}/${N}단계${st&&n<N?' · 이어하기':n===N?' · 🎉':''}</span></button>`}).join('');
+  if(!$('#roundDlg').open)$('#roundDlg').showModal();
+}
+function setRound(rk,quiet){
+  clearBusy();S.round=rk;peek=null;folded=false;R();save();
+  if($('#roundDlg').open)$('#roundDlg').close();
+  go(R().cur);if(!quiet)toast(`${RD[rk].no}회차 ${RD[rk].type} · ${RD[rk].title}`);
+}
+$('#rcards').addEventListener('click',e=>{const b=e.target.closest('[data-round]');if(b)setRound(b.dataset.round)});
+$('#roundDlg').addEventListener('cancel',e=>{if(!S.round)e.preventDefault()});
+$('#roundBtn').onclick=()=>{if(!who)return openWho();openRound()};
+
+/* ───────── 학생 고르기 (워드 · 한글 · 엑셀과 WHO 공유) ───────── */
+const opts=(n,u)=>`<option value="" disabled selected>선택</option>`+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}${u}</option>`).join('');
+$('#wC').innerHTML=opts(7,'반');$('#wN').innerHTML=opts(20,'번');
+const pickId=()=>{const c=$('#wC').value,n=$('#wN').value;return c&&n?`1-${c}-${String(n).padStart(2,'0')}`:null};
+['#wC','#wN'].forEach(q=>$(q).onchange=()=>{const id=pickId();$('#whoGo').disabled=!id;$('#whoGo').textContent=id?`${whoLabel(id)} 시작하기 →`:'시작하기 →'});
+const progLine=s=>ROUNDS.map(rk=>`${RD[rk].type} ${doneCount(s,rk)}/${condN(rk)}`).join(' · ');
+function openWho(){
+  const last=store.get(LS,WHO),list=savedStudents();
+  $('#whoLast').innerHTML=validStudent(last)?`<button type="button" class="whocont" data-who="${last}">▶ ${whoLabel(last)}으로 이어하기<small>${progLine(loadState(last))}</small></button><p style="margin:0 0 10px;font-size:.82rem;color:var(--muted)">내가 아니면 아래에서 반·번호를 골라요.</p>`:'';
+  const others=list.filter(id=>id!==last);
+  $('#whoList').innerHTML=others.length?`<details class="wholist"><summary>이 PC에 저장된 다른 학생 (${others.length}명)</summary><div>${others.map(id=>`<button type="button" data-who="${id}">${whoShort(id)}</button>`).join('')}</div></details>`:'';
+  ['#wC','#wN'].forEach(q=>$(q).selectedIndex=0);$('#whoGo').disabled=true;$('#whoGo').textContent='시작하기 →';
+  if(!$('#whoDlg').open)$('#whoDlg').showModal();
+}
+function useStudent(id,quiet){
+  who=id;S=loadState(id);quiz=null;
+  store.set(LS,WHO,id);store.set(SS,WHO_TAB,id);
+  if($('#whoDlg').open)$('#whoDlg').close();
+  if(S.round){setRound(S.round,true);if(!quiet)toast(`${whoLabel(id)} · ${RD[S.round].no}회차 이어서`)}
+  else{render();openRound();if(!quiet)toast(`${whoLabel(id)} 안녕하세요! 회차를 골라요`)}
+}
+$('#whoDlg').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b)useStudent(b.dataset.who)});
+$('#whoGo').onclick=()=>{const id=pickId();if(id)useStudent(id)};
+$('#whoDlg').addEventListener('cancel',e=>{if(!who)e.preventDefault()});
+$('#whoBtn').onclick=openWho;
+
+/* ───────── 실기 마스터: ① 시험 알기 · ② 단축키 퀴즈 · ③ 실전 모의 60분 ───────── */
+const KEYS=[
+  ['새 슬라이드 추가','Ctrl+M'],['처음부터 슬라이드 쇼','F5'],['현재 슬라이드부터 쇼','Shift+F5'],
+  ['개체 그룹화','Ctrl+G'],['개체 그룹 해제','Ctrl+Shift+G'],['하이퍼링크 삽입','Ctrl+K'],
+  ['개체 복제 (같은 간격 복사)','Ctrl+D'],['저장','Ctrl+S'],['다른 이름으로 저장','F12'],
+  ['실행 취소 (되돌리기)','Ctrl+Z'],['다시 실행','Ctrl+Y'],['모두 선택','Ctrl+A'],
+  ['서식만 복사','Ctrl+Shift+C'],['서식만 붙여넣기','Ctrl+Shift+V'],['글자 굵게','Ctrl+B'],
+  ['가운데 맞춤','Ctrl+E'],['글꼴 크기 크게','Ctrl+Shift+>'],['글꼴 크기 작게','Ctrl+Shift+<'],
+  ['글머리 기호 한 수준 내리기 (➤ → ✓)','Tab'],['글머리 기호 한 수준 올리기 (✓ → ➤)','Shift+Tab']
+];
+const QUIZ_N=10,EXAM_MS=60*60e3;
+const QGROUP=['','전체구성 (60점)','슬라이드 1 표지 (40점)','슬라이드 2 목차 (60점)','슬라이드 3 텍스트·동영상 (60점)','슬라이드 4 표 (80점)','슬라이드 5 차트 (100점)','슬라이드 6 도형·애니 (100점)'];
+let mtab='info',quiz=null,examTimer=null,examPick=null;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mmss=ms=>{const t=Math.max(0,Math.floor(ms/1000));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+
+function infoHTML(){return `<div class="minfo">
+  <section><h3>🕒 시험은 이렇게 나와요</h3><ul><li>ITQ 한글파워포인트 · <b>60분</b> · MS 파워포인트 2021 (2016 호환)</li><li>총 <b>500점</b>: A등급 400점↑ · B등급 300점↑ · C등급 200점↑</li><li>구성: 전체 <b>60</b> + S1 <b>40</b> + S2 <b>60</b> + S3 <b>60</b> + S4 <b>80</b> + S5 <b>100</b> + S6 <b>100</b></li><li>시간 배분: 마스터 8 · S1 5 · S2 7 · S3 6 · S4 10 · S5 11 · S6 11 · 점검 2분</li></ul></section>
+  <section><h3>📁 파일 · 슬라이드 규칙</h3><ul><li><b>수험번호-성명.pptx</b> · 내 PC\\문서\\ITQ (파일이 2개 이상이거나 이름이 다르면 실격!)</li><li>슬라이드 크기 <b>A4 용지(210×297mm)</b> · 총 <b>6장</b> 순서대로 작성</li><li>점선 원(①②③)과 안내 상자는 입력하지 않고, 지시에 없는 그림자·외곽선은 넣지 않아요</li><li>2021은 도형 이름 순서가 다를 수 있으니 <b>모양</b>으로 찾아요</li></ul></section>
+  <section><h3>🧩 회차별 차이 · 핵심 함정</h3><ul><li><b>오각형 2종</b>: A형은 블록 화살표 오각형, C형은 기본 도형 정오각형</li><li><b>C형 차트 기본축</b>: 0이 아니라 <b>14.0</b>부터 시작! B형은 <b>회계 서식(0→-)</b></li><li><b>값 표시 1개</b>: A형만 꺾은선(60대 여자 36.4), B·C형은 2024년 막대</li><li><b>표 스타일</b>: 머리글 행·줄무늬 행 끄고 <b>테마 스타일 1 - 강조 6</b></li></ul></section>
+  <section><h3>⚠️ 감점 잦은 실수 TOP</h3><ul><li>마스터 1번째에 그려 1번 표지에도 제목·번호가 나옴</li><li>목차 4번 하이퍼링크를 글자 말고 도형에 걸어 밑줄 없음</li><li>슬라이드 3 동영상 시작을 <b>자동 실행</b>으로 안 바꿈</li><li>슬라이드 6에서 <b>그룹화(Ctrl+G)</b> 전에 애니메이션을 넣거나 내용 틀을 안 지움</li><li>오른쪽 배경만 점선인데 왼쪽 배경까지 점선으로 바꿈</li><li>저장(${K('Ctrl+S')}) 안 하고 답안 전송</li></ul></section>
+  <section class="wide"><h3>🏆 마스터 순서</h3><ul><li><b>1번째</b>: A형을 청사진·TSV 복사를 보면서 끝까지 완성 (${K('F5')}로 쇼 확인까지!)</li><li><b>2번째</b>: ↺ 초기화 후 복사 없이 <b>직접 입력</b>, 막힐 때만 펼쳐 보기</li><li><b>3번째</b>: ② 단축키 퀴즈 10점 → ③ 실전 모의 <b>60분, 힌트 0개</b> · A형 → B형 → C형</li></ul></section></div>
+  <p class="mnote">영역별 배점(60·40·60·60·80·100·100)은 문제지 기준이며, 세부 항목 점수는 자가 채점용 배분이에요.</p>`}
+
+function quizHTML(){
+  if(!quiz)return `<div class="qcard"><p class="qq">파워포인트 ITQ 단축키 퀴즈 ${QUIZ_N}문제</p><p>기능을 보고 맞는 단축키를 골라요.<br>내 최고 점수: <b>${S.quizBest||0}/${QUIZ_N}</b></p><button class="bnext go" data-quiz="start">시작 →</button></div>`;
+  if(quiz.i>=QUIZ_N)return `<div class="qcard"><p class="qq">${quiz.score}/${QUIZ_N}점 ${quiz.score===QUIZ_N?'🎉 완벽해요!':quiz.score>=7?'👍 거의 다 왔어요':'💪 한 번 더!'}</p>${quiz.miss.length?`<p style="text-align:left"><b>다시 볼 것</b><br>${quiz.miss.map(x=>`${esc(x[0])} → ${K(x[1])}`).join('<br>')}</p>`:''}<p>내 최고 점수: <b>${S.quizBest}/${QUIZ_N}</b></p><button class="bnext go" data-quiz="start">다시 하기 →</button></div>`;
+  const q=quiz.qs[quiz.i];
+  return `<div class="qcard"><p class="qn">${quiz.i+1} / ${QUIZ_N} · 점수 ${quiz.score}</p><p class="qq">${esc(q.f)}</p>
+  <div class="qopts">${q.opts.map(o=>`<button class="qopt ${quiz.picked?(o===q.a?'right':o===quiz.picked?'wrong':''):''}" data-qopt="${esc(o)}" ${quiz.picked?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+  <p class="qfb">${quiz.picked?(quiz.picked===q.a?'⭕ 정답!':`❌ 정답은 ${esc(q.a)}`):''}</p>${quiz.picked?`<button class="bnext go" data-quiz="next">${quiz.i+1===QUIZ_N?'결과 보기 →':'다음 →'}</button>`:''}</div>`;
+}
+function startQuiz(){const pick=shuffle(KEYS).slice(0,QUIZ_N);
+  quiz={i:0,score:0,miss:[],picked:null,qs:pick.map(([f,a])=>({f,a,opts:shuffle([a,...shuffle(KEYS.map(x=>x[1]).filter(x=>x!==a)).slice(0,3)])}))}}
+const examScore=e=>EXAMS[e.round].reduce((s,x,j)=>s+(e.c[j]?x[3]:0),0);
+
+function examHTML(){
+  const e=S.exam;
+  if(!e){const pk=examPick||RK();
+    return `<div class="qcard"><p class="qq">실전 모의 60분 (500점)</p>
+    <div class="exsel" role="group" aria-label="회차 고르기">${ROUNDS.map(rk=>`<button class="${pk===rk?'on':''}" data-expick="${rk}">${RD[rk].no}회차 ${RD[rk].type}</button>`).join('')}</div>
+    <p style="text-align:left">① 파워포인트에서 <b>새 프레젠테이션</b>을 열고 문제지 PDF만 봐요.<br>② 시작을 누르면 <b>조건 목록과 배점</b>만 보여요. 입력 내용·복사 단추는 없어요.<br>③ 끝낸 항목을 체크하면 점수가 더해져요. 막히면 <b>힌트</b>(그 단계 화면)를 볼 수 있지만 기록에 남아요.<br>④ 60분이 지나도 계속할 수 있어요(시계가 빨간색으로 넘은 시간을 보여 줘요).<br>⑤ 목표: <b>60분 안에 500점, 힌트 0개</b></p>
+    ${S.examLog.length?`<p><b>지난 기록</b><br>${S.examLog.slice(-3).map(x=>`${x.d} · ${RD[x.round]?RD[x.round].type:''} · ${x.score}/500점 · ${mmss(x.ms)} · 힌트 ${x.h}개`).join('<br>')}</p>`:''}<button class="bnext go" data-exam="start">시작 →</button></div>`}
+  const items=EXAMS[e.round],sc=examScore(e),h=e.h.filter(Boolean).length,ms=(e.end||Date.now())-e.start,left=EXAM_MS-ms,T=RD[e.round];
+  return `<div class="examhead"><span class="timer ${left<0?'late':''}" id="examClock">${left<0?'+'+mmss(-left):mmss(left)}</span><span><b>${T.no}회차 ${T.type}</b> · <b>${sc}</b>/500점 · 힌트 ${h}개</span>
+    <span style="margin-left:auto">${e.end?'<button class="btn" data-exam="reset">새로 하기</button>':'<button class="btn" data-exam="finish">제출하기</button> <button class="btn" data-exam="reset" style="background:#f1f3f8;color:#475467">그만두기</button>'}</span></div>
+  ${e.end?`<div class="exres"><b>${sc===500&&left>=0&&h===0?'🏆 마스터! 60분 안에 힌트 없이 다 했어요.':sc===500&&left>=0?'👍 시간 안에 완성! 다음엔 힌트 없이 도전해요.':sc===500?'✅ 다 했어요. 다음엔 60분 안에 도전!':'💪 '+(500-sc)+'점이 남았어요. 노란 항목부터 다시 연습해요.'}</b><br>걸린 시간 ${mmss(ms)} · 점수 ${sc}/500 · 힌트 본 항목 ${h}개</div>`:`<p class="mnote">공통: F12 수험번호-성명.pptx 저장 → A4 용지 → Ctrl+M 6장 → 마스터 3번째 레이아웃부터!</p>`}
+  ${[1,2,3,4,5,6,7].map(g=>`<p class="exw">${QGROUP[g]} · 지금 ${items.reduce((s,x,j)=>s+(x[0]===g&&e.c[j]?x[3]:0),0)}점</p><ol class="exlist">${items.map((x,j)=>x[0]!==g?'':`<li class="${e.c[j]?'ok':e.h[j]?'hint':''}"><input type="checkbox" data-ex="${j}" ${e.c[j]?'checked':''} ${e.end?'disabled':''} aria-label="${esc(x[1])} 완료"><span><b class="t">${esc(x[1])}<span class="pt">${x[3]}점</span></b><span class="d">${esc(x[2])}</span></span><button class="peek" data-exhint="${j}">${e.h[j]?'힌트 봄':'힌트'}</button></li>`).join('')}</ol>`).join('')}`;
+}
+function renderMaster(){
+  document.querySelectorAll('[data-mt]').forEach(b=>{b.classList.toggle('on',b.dataset.mt===mtab);b.setAttribute('aria-selected',String(b.dataset.mt===mtab))});
+  $('#masterBody').innerHTML=mtab==='info'?infoHTML():mtab==='quiz'?quizHTML():examHTML();
+  clearInterval(examTimer);
+  if(mtab==='exam'&&S.exam&&!S.exam.end)examTimer=setInterval(()=>{const c=$('#examClock');if(!c||!$('#masterDlg').open)return clearInterval(examTimer);
+    const left=EXAM_MS-(Date.now()-S.exam.start);c.textContent=left<0?'+'+mmss(-left):mmss(left);c.classList.toggle('late',left<0)},1000);
+}
+$('#masterBtn').onclick=()=>{if(!who)return openWho();if(S.exam&&!S.exam.end)mtab='exam';renderMaster();$('#masterDlg').showModal()};
+$('#masterDlg').addEventListener('click',e=>{
+  const t=e.target.closest('[data-mt]');if(t){mtab=t.dataset.mt;renderMaster();return}
+  const q=e.target.closest('[data-quiz]');
+  if(q){if(q.dataset.quiz==='start')startQuiz();else{quiz.i++;quiz.picked=null;if(quiz.i>=QUIZ_N&&quiz.score>(S.quizBest||0)){S.quizBest=quiz.score;save()}}renderMaster();return}
+  const o=e.target.closest('[data-qopt]');
+  if(o&&quiz&&!quiz.picked){const cur=quiz.qs[quiz.i];quiz.picked=cur.opts.find(x=>esc(x)===o.dataset.qopt||x===o.dataset.qopt);if(quiz.picked===cur.a)quiz.score++;else quiz.miss.push([cur.f,cur.a]);renderMaster();return}
+  const pk=e.target.closest('[data-expick]');if(pk){examPick=pk.dataset.expick;renderMaster();return}
+  const x=e.target.closest('[data-exam]');
+  if(x){const a=x.dataset.exam;
+    if(a==='start')S.exam={round:examPick||RK(),start:Date.now(),c:[],h:[],end:0};
+    else if(a==='finish'){const E=S.exam;E.end=Date.now();const sc=examScore(E);S.examLog.push({d:new Date().toLocaleDateString('ko-KR'),round:E.round,score:sc,ms:E.end-E.start,h:E.h.filter(Boolean).length});S.examLog=S.examLog.slice(-10);
+      if(sc===500&&E.end-E.start<=EXAM_MS)confetti(120)}
+    else if(a==='reset'){if(S.exam&&!S.exam.end&&!confirm('진행 중인 실전 모의를 그만둘까요?'))return;S.exam=null}
+    save();renderMaster();return}
+  const c=e.target.closest('[data-ex]');if(c&&S.exam&&!S.exam.end){S.exam.c[+c.dataset.ex]=c.checked;save();renderMaster();return}
+  const hb=e.target.closest('[data-exhint]');
+  if(hb&&S.exam){const j=+hb.dataset.exhint,E=S.exam;if(!E.end)E.h[j]=true;save();$('#masterDlg').close();
+    if(S.round!==E.round)setRound(E.round,true);
+    const idx=curM().findIndex(m=>m.id===EXAMS[E.round][j][4]);go(idx<0?0:idx);toast('힌트: 이 단계를 확인하고 🎓에서 이어 하세요')}
+});
+
+/* ───────── 4과목 전환 네비게이션 (워드 · ITQ 아래한글 · ITQ 엑셀 · ITQ 한글파워포인트) ───────── */
+const destinations={word:'index.html#word',hangul:'hangul.html',excel:'excel.html',ppt:'ppt.html'};
+const allowedSubject=x=>typeof x==='string'&&Object.hasOwn(destinations,x);
+function resolveSubject(here,hash,remembered){
+  const h=hash.slice(1);
+  if(allowedSubject(h))return h;
+  if(here!=='word')return here;
+  return allowedSubject(remembered)?remembered:null;
+}
+function startSubject(){
+  const id=store.get(SS,WHO_TAB);
+  if(validStudent(id)&&id===store.get(LS,WHO))useStudent(id,true);
+  else openWho();
+}
+function openSubjects(required=false){
+  const dlg=$('#subjDlg');subjectRequired=required;$('#subjCancel').hidden=required;
+  dlg.querySelectorAll('[data-subj]').forEach(b=>{
+    if(!required&&b.dataset.subj===HERE)b.setAttribute('aria-current','page');
+    else b.removeAttribute('aria-current');
+  });
+  if(!dlg.open)dlg.showModal();
+  (dlg.querySelector('[aria-current]')||dlg.querySelector('[data-subj]')).focus();
+}
+function chooseSubject(id,automatic=false){
+  if(!allowedSubject(id))return;
+  if(who)save();
+  store.set(SS,SUBJ,id);
+  if(id!==HERE){
+    const url=destinations[id];
+    if(automatic||subjectRequired)location.replace(url);else location.assign(url);
+    return;
+  }
+  if($('#subjDlg').open)$('#subjDlg').close();
+  subjectRequired=false;
+  if(!who)startSubject();else $('#subjBtn').focus();
+}
+$('#subjBtn').onclick=()=>openSubjects();
+$('#subjDlg').addEventListener('click',e=>{const b=e.target.closest('[data-subj]');if(b)chooseSubject(b.dataset.subj)});
+$('#subjDlg').addEventListener('cancel',e=>{if(subjectRequired)e.preventDefault()});
+$('#subjCancel').onclick=()=>{$('#subjDlg').close();$('#subjBtn').focus()};
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(allowedSubject(id))chooseSubject(id,true)});
+
+render();
+const resolved=resolveSubject(HERE,location.hash,store.get(SS,SUBJ));
+if(resolved)chooseSubject(resolved,true);else openSubjects(true);
+</script>
+</body>
+</html>

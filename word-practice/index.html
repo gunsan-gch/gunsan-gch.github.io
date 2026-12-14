@@ -313,13 +313,14 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
 .wholist button:hover{background:#e2e7f1}
 .whonote{margin:14px 0 0;font-size:.78rem;color:var(--muted)}
 .tbtn.whob{background:#fff3b0;color:#7a5b00}
-/* 과목 고르기 (워드 / ITQ 아래한글 / ITQ 엑셀) */
+/* 과목 고르기 (워드 / ITQ 아래한글 / ITQ 엑셀 / ITQ 한글파워포인트) */
 .tbtn.subj{background:#eef2f7;color:#344054}
 #subjDlg{max-width:min(480px,calc(100vw - 24px))}
 .subjs{display:grid;gap:10px;text-align:left}
-.subjc{--subject:#2f5bea;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:3px 13px;width:100%;border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff;text-align:left}
+.subjc{--subject:#2f5bea;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:3px 13px;width:100%;border:2px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;text-align:left}
 .subjc[data-subj="hangul"]{--subject:#006783}
 .subjc[data-subj="excel"]{--subject:#107c41}
+.subjc[data-subj="ppt"]{--subject:#b63d1d}
 .subjc:hover,.subjc[aria-current="page"]{border-color:var(--subject);background:#f8fbfd}
 .subjc[aria-current="page"] b::after{content:" · 현재";color:var(--subject);font-size:.78rem}
 .subjc .ic{grid-row:1/3;display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--subject);color:#fff;font-size:1.45rem;font-weight:900}
@@ -451,7 +452,7 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
     <button class="tbtn reset" id="resetTop" aria-label="처음부터 다시 하기">↺ 초기화</button>
     <button class="tbtn master" id="masterBtn">🎓 실기 마스터</button>
     <button class="tbtn" id="helpBtn" aria-label="도움말">?</button>
-    <button class="tbtn subj" id="subjBtn" aria-haspopup="dialog" aria-controls="subjDlg" aria-label="과목 바꾸기 (워드프로세서 / ITQ 아래한글 / ITQ 엑셀)">⇄<span class="wl"> 과목</span></button>
+    <button class="tbtn subj" id="subjBtn" aria-haspopup="dialog" aria-controls="subjDlg" aria-label="과목 바꾸기 (워드프로세서 / ITQ 아래한글 / ITQ 엑셀 / ITQ 한글파워포인트)">⇄<span class="wl"> 과목</span></button>
   </div>
   <nav class="map" id="map" aria-label="조건 바로 가기"></nav>
 </header>
@@ -522,6 +523,7 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
     <button class="subjc" data-subj="word"><span class="ic" aria-hidden="true">📝</span><b>워드프로세서</b><small>한글 · 신입사원의 첫 업무 보고</small></button>
     <button class="subjc" data-subj="hangul"><span class="ic" aria-hidden="true">한</span><b>ITQ 아래한글</b><small>한글 2022 / 2020 · 1~3회차 (A · B · C형)</small></button>
     <button class="subjc" data-subj="excel"><span class="ic" aria-hidden="true">📊</span><b>ITQ 엑셀</b><small>MS 엑셀 2021 · 1~3회차 (A · B · C형)</small></button>
+    <button class="subjc" data-subj="ppt"><span class="ic" aria-hidden="true">P</span><b>ITQ 한글파워포인트</b><small>MS 파워포인트 2021 · 1~3회차 (A · B · C형)</small></button>
   </div>
   <button class="btn" id="subjCancel" hidden>현재 과목으로 돌아가기</button>
 </div></dialog>
@@ -1206,10 +1208,10 @@ $('#masterDlg').addEventListener('click',e=>{
   if(hbtn&&S.exam){const j=+hbtn.dataset.exhint;if(!S.exam.end)S.exam.h[j]=true;save();$('#masterDlg').close();go(EXAM[j][2]);toast('힌트: 이 조건의 입력 내용을 확인하고 🎓에서 이어 하세요')}
 });
 
-/* 과목 고르기: 워드 / ITQ 아래한글 / ITQ 엑셀 3과목 전환 (#word, #hangul, #excel 지원) */
+/* 과목 고르기: 워드 / ITQ 아래한글 / ITQ 엑셀 / ITQ 한글파워포인트 4과목 전환 (#word, #hangul, #excel, #ppt 지원) */
 const HERE='word';
 const SUBJ='gunsan-subject-tab';
-const destinations={word:'index.html#word',hangul:'hangul.html',excel:'excel.html'};
+const destinations={word:'index.html#word',hangul:'hangul.html',excel:'excel.html',ppt:'ppt.html'};
 const allowedSubject=x=>typeof x==='string'&&Object.prototype.hasOwnProperty.call(destinations,x);
 const safeSSGet=k=>{try{return sessionStorage.getItem(k)}catch(e){return null}};
 const safeSSSet=(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}};
