@@ -350,7 +350,7 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
 /* ── 엑셀판 추가 ── */
 .logo .mark.xl{background:#107c41}
 .tbtn.roundb{background:#e7f6ec;color:#0b5c30}
-.tbtn.subj{background:#eef2ff;color:var(--brand-d);text-decoration:none}
+.tbtn.subj{background:#eef2f7;color:#344054}
 .topin{flex-wrap:wrap;row-gap:6px;gap:8px}
 .hero.xl{background:linear-gradient(135deg,#107c41,#1f9d57 60%,#3fbf74)}
 .hero .roundnow{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#fff;color:#0b5c30;border-radius:12px;padding:8px 14px;font-weight:900}
@@ -409,7 +409,17 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
 .exsel{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 .exsel button{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;background:#fff}
 .exsel button.on{border-color:#107c41;background:#e7f6ec;color:#0b5c30}
-.subjs{display:grid;gap:10px}
+#subjDlg{max-width:min(480px,calc(100vw - 24px))}
+.subjs{display:grid;gap:10px;text-align:left}
+.subjc{--subject:#2f5bea;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:3px 13px;width:100%;border:2px solid var(--line);border-radius:14px;padding:14px;background:#fff;text-align:left}
+.subjc[data-subj="hangul"]{--subject:#006783}
+.subjc[data-subj="excel"]{--subject:#107c41}
+.subjc:hover,.subjc[aria-current="page"]{border-color:var(--subject);background:#f8fbfd}
+.subjc[aria-current="page"] b::after{content:" · 현재";color:var(--subject);font-size:.78rem}
+.subjc .ic{grid-row:1/3;display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--subject);color:#fff;font-size:1.45rem;font-weight:900}
+.subjc b{font-size:1.06rem}
+.subjc small{color:#475467;font-size:.82rem;line-height:1.42}
+#subjCancel{margin-top:14px}
 @media(max-width:760px){
   .rcard{grid-template-columns:auto 1fr}
   .rcard .rp{grid-column:1/-1;text-align:left}
@@ -433,7 +443,7 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
     <button class="tbtn reset" id="resetTop" aria-label="이 회차 처음부터 다시 하기">↺ 초기화</button>
     <button class="tbtn master" id="masterBtn" aria-label="실기 마스터">🎓<span class="wl"> 실기 마스터</span></button>
     <button class="tbtn" id="helpBtn" aria-label="도움말">?</button>
-    <button class="tbtn subj" id="subjBtn" aria-label="과목 바꾸기 (워드프로세서 / ITQ 엑셀)">⇄<span class="wl"> 과목</span></button>
+    <button class="tbtn subj" id="subjBtn" aria-haspopup="dialog" aria-controls="subjDlg" aria-label="과목 바꾸기 (워드프로세서 / ITQ 아래한글 / ITQ 엑셀)">⇄<span class="wl"> 과목</span></button>
   </div>
   <nav class="map" id="map" aria-label="단계 바로 가기"></nav>
 </header>
@@ -502,6 +512,16 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
   <button class="bnext go" id="whoGo" disabled>시작하기 →</button>
   <div id="whoList"></div>
   <p class="whonote">이름은 받지 않아요. 기록은 이 PC에만 남고 다른 PC에서는 이어지지 않아요.</p>
+</div></dialog>
+<dialog id="subjDlg" aria-labelledby="subjTitle"><div class="who">
+  <h2 id="subjTitle">무엇을 연습할까요?</h2>
+  <p>과목마다 진도가 따로 저장돼요.</p>
+  <div class="subjs">
+    <button class="subjc" data-subj="word"><span class="ic" aria-hidden="true">📝</span><b>워드프로세서</b><small>한글 · 신입사원의 첫 업무 보고</small></button>
+    <button class="subjc" data-subj="hangul"><span class="ic" aria-hidden="true">한</span><b>ITQ 아래한글</b><small>한글 2022 / 2020 · 1~3회차 (A · B · C형)</small></button>
+    <button class="subjc" data-subj="excel"><span class="ic" aria-hidden="true">📊</span><b>ITQ 엑셀</b><small>MS 엑셀 2021 · 1~3회차 (A · B · C형)</small></button>
+  </div>
+  <button class="btn" id="subjCancel" hidden>현재 과목으로 돌아가기</button>
 </div></dialog>
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
@@ -1417,7 +1437,34 @@ $('#helpBtn').onclick=()=>{$('#dlsHelp').innerHTML=ALLDLS();$('#helpDlg').showMo
 const fs=d=>{S.fs=Math.min(20,Math.max(14,S.fs+d));render()};
 $('#fsUp').onclick=$('#fsUp2').onclick=()=>fs(1);
 $('#fsDown').onclick=$('#fsDown2').onclick=()=>fs(-1);
-$('#subjBtn').onclick=()=>{store.del(sessionStorage,SUBJ);location.href='index.html'};
+/* 3과목 전환 모달 */
+const HERE='excel';
+const destinations={word:'index.html#word',hangul:'hangul.html',excel:'excel.html'};
+const allowedSubject=x=>typeof x==='string'&&Object.prototype.hasOwnProperty.call(destinations,x);
+function openSubjects(){
+  const dlg=$('#subjDlg');$('#subjCancel').hidden=false;
+  dlg.querySelectorAll('[data-subj]').forEach(b=>{
+    if(b.dataset.subj===HERE)b.setAttribute('aria-current','page');
+    else b.removeAttribute('aria-current');
+  });
+  if(!dlg.open)dlg.showModal();
+  (dlg.querySelector('[aria-current]')||dlg.querySelector('[data-subj]')).focus();
+}
+function chooseSubject(id,automatic=false){
+  if(!allowedSubject(id))return;
+  if(who)save();
+  try{sessionStorage.setItem(SUBJ,id)}catch(e){}
+  if(id!==HERE){
+    if(automatic)location.replace(destinations[id]);else location.assign(destinations[id]);
+    return;
+  }
+  if($('#subjDlg').open)$('#subjDlg').close();
+  $('#subjBtn').focus();
+}
+$('#subjBtn').onclick=openSubjects;
+$('#subjDlg').addEventListener('click',e=>{const b=e.target.closest('[data-subj]');if(b)chooseSubject(b.dataset.subj)});
+$('#subjCancel').onclick=()=>{$('#subjDlg').close();$('#subjBtn').focus()};
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(allowedSubject(id))chooseSubject(id,true)});
 function resetRound(){
   if(!who)return openWho();
   const T=RD[RK()];
@@ -1542,11 +1589,15 @@ $('#masterDlg').addEventListener('click',e=>{
 });
 
 /* 시작 */
-store.set(sessionStorage,SUBJ,'excel');
-render();
-const tabWho=store.get(sessionStorage,WHO_TAB);
-if(tabWho&&/^\d-\d{1,2}-\d{2}$/.test(tabWho)&&tabWho===store.get(localStorage,WHO))useStudent(tabWho,true);   // 같은 탭(새로고침 · 워드에서 넘어옴): 바로 이어서
-else openWho();
+const hSubj=location.hash.slice(1);
+if(allowedSubject(hSubj)&&hSubj!==HERE){chooseSubject(hSubj,true)}
+else{
+  try{sessionStorage.setItem(SUBJ,'excel')}catch(e){}
+  render();
+  const tabWho=store.get(sessionStorage,WHO_TAB);
+  if(tabWho&&/^1-[1-7]-(0[1-9]|1\d|20)$/.test(tabWho)&&tabWho===store.get(localStorage,WHO))useStudent(tabWho,true);
+  else openWho();
+}
 </script>
 </body>
 </html>

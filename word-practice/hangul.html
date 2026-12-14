@@ -1,0 +1,1741 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ITQ 아래한글(한컴오피스 2022 / 2020) 실기를 3개 회차(A · B · C형)로 한 단계씩 따라 하며 연습해요.">
+<title>ITQ 아래한글 연습 · 군산여상</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#f3f5fa;--card:#fff;--ink:#1d2433;--muted:#475467;--line:#dbe3eb;
+  --brand:#006783;--brand-d:#004a62;--brand-l:#e3f6fa;--brand-b:#88c9d9;
+  --ok:#11713a;--ok-l:#e7f7ec;--hi:#fff1a8;--hi-b:#d99a00;--red:#b42318;--orange:#a64b00;--focus:#004a62;
+  --exam-yellow:#ffff00;--exam-blue:#0000ff;--exam-red:#ff0000;
+  --r:16px;--sh:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;line-height:1.55;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:where(button,a,summary,select,input,textarea,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 2px #fff;border-radius:8px}
+img{max-width:100%;height:auto;display:block}
+kbd{display:inline-block;font:inherit;font-size:.82em;font-weight:700;line-height:1.3;padding:1px 7px;margin:0 1px;border:1px solid #b8c6d4;border-bottom-width:3px;border-radius:6px;background:#fff;color:#1d2433;white-space:nowrap}
+.k{white-space:nowrap}
+b{font-weight:800}
+.hidden,[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ── 상단 ── */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:auto;padding:8px 16px 6px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;row-gap:6px}
+.logo{display:flex;align-items:center;gap:8px;min-width:0}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:17px;font-weight:900;flex:none}
+.logo strong{font-size:1rem;letter-spacing:-.03em;white-space:nowrap}
+.rank{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--brand-l);color:var(--brand-d);border-radius:999px;padding:4px 12px 4px 6px;font-size:.85rem;font-weight:800;white-space:nowrap}
+.rank .em{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px}
+.tbtn{padding:7px 11px;border-radius:10px;font-size:.85rem;font-weight:700;background:#f1f3f8;white-space:nowrap}
+.tbtn:hover{background:#e4e9f2}
+.tbtn.whob{background:#fff3b0;color:#7a5b00}
+.tbtn.roundb{background:var(--brand-l);color:var(--brand-d)}
+.tbtn.reset{background:#fdecec;color:var(--red)}
+.tbtn.reset:hover{background:#fbd5d5}
+.tbtn.master{background:#ede9fe;color:#5b21b6}
+.tbtn.subj{background:#eef2f7;color:#344054}
+.map{max-width:980px;margin:auto;padding:2px 16px 10px;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}
+.map::-webkit-scrollbar{display:none}
+.mapg{flex:none;align-self:center;font-size:.68rem;font-weight:900;color:var(--brand-d);background:var(--brand-l);border-radius:7px;padding:4px 6px;white-space:nowrap}
+.dot{flex:1 0 30px;max-width:44px;height:30px;border-radius:9px;background:#eef1f6;color:#475467;font-size:.78rem;font-weight:800;display:grid;place-items:center;position:relative;transition:.15s}
+.dot:hover{background:#dfe7f0}
+.dot.done{background:var(--ok);color:#fff}
+.dot.cur{background:var(--brand);color:#fff;box-shadow:0 0 0 3px var(--brand-b)}
+.dot.done.cur{background:var(--ok);box-shadow:0 0 0 3px #9ddbb2}
+
+/* ── 본문 ── */
+main{max-width:980px;margin:auto;padding:18px 16px 110px}
+main:focus{outline:none}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--line)}
+.head{display:flex;gap:14px;align-items:center;padding:18px 20px}
+.num{flex:none;width:56px;height:56px;border-radius:16px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.55rem;font-weight:900;letter-spacing:-.04em}
+.num.ok{background:var(--ok)}
+.head h1{margin:0;font-size:1.48rem;letter-spacing:-.04em;line-height:1.25}
+.head p{margin:2px 0 0;color:var(--muted);font-size:.94rem}
+.head .tag{margin-left:auto;align-self:flex-start;font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--ok-l);color:var(--ok);white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}
+.col{display:grid;gap:14px;min-width:0}
+.grid .card{padding:16px;min-width:0}
+.grid .extra,.grid .help{margin-top:0}
+.grid .help{padding:6px 16px}
+.grid .dls{grid-template-columns:1fr}
+.lab{display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:900;letter-spacing:.02em;color:var(--muted);margin:0 0 10px}
+.lab i{font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:.75rem;flex:none}
+.lab .l1{background:#7c3aed}.lab .l2{background:var(--orange)}.lab .l3{background:var(--brand)}.lab .l4{background:var(--ok)}.lab .l5{background:var(--red)}
+.labn{font-weight:600;color:var(--brand-d);letter-spacing:0}
+
+/* 완성 모습 */
+.goal{display:grid;gap:8px}
+.goal button{display:block;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff;position:relative}
+.goal button::after{content:"🔍 크게";position:absolute;right:6px;bottom:6px;background:rgba(29,36,51,.78);color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:6px;opacity:0;transition:.15s}
+.goal button:hover::after,.goal button:focus-visible::after{opacity:1}
+.goal img{width:100%;height:auto}
+.goal.tall img{max-height:310px;object-fit:cover;object-position:top}
+
+/* 염 대리 */
+.mascot{display:flex;align-items:flex-end;gap:6px;margin-top:12px}
+.mascot img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 2px 8px rgba(16,24,40,.12)}
+.bubble{position:relative;background:#fff8d6;border:2px solid #ffd84d;border-radius:14px;padding:9px 12px;font-size:.92rem;font-weight:600}
+.bubble::before{content:"";position:absolute;left:-9px;bottom:14px;border:8px solid transparent;border-right-color:#ffd84d;border-left:0}
+.bubble small{display:block;font-size:.72rem;font-weight:900;color:#854d0e;margin-bottom:1px}
+
+/* 메뉴 경로 */
+.paths{display:grid;gap:8px}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:.87rem}
+.path .seg{background:#fff;border:1px solid #cbd7e3;border-radius:8px;padding:4px 9px;font-weight:700}
+.path .seg:first-child{background:var(--brand-l);border-color:var(--brand-b);color:var(--brand-d)}
+.path .arr{color:#667085;font-weight:900}
+.path .or{font-size:.76rem;color:var(--muted);margin-left:3px}
+
+/* 가짜 대화상자 */
+.dlg{border:1px solid #c3d2df;border-radius:10px;overflow:hidden;background:#f7fafc;box-shadow:0 4px 14px rgba(16,24,40,.08);margin-bottom:10px}
+.dlg:last-child{margin-bottom:0}
+.dlg .bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#f3f7fa,#e4edf4);padding:7px 11px;font-size:.85rem;font-weight:800;border-bottom:1px solid #cddae5}
+.dlg .bar span{color:#667085;font-weight:400}
+.dlg .tabs{display:flex;gap:2px;padding:6px 8px 0;border-bottom:1px solid #cddae5;background:#ebf2f7;overflow-x:auto;scrollbar-width:none}
+.dlg .tab{font-size:.75rem;padding:4px 9px;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0;color:#475467;white-space:nowrap}
+.dlg .tab.on{background:#f7fafc;border-color:#cddae5;color:var(--ink);font-weight:800;margin-bottom:-1px}
+.dlg .body{padding:10px 11px;display:grid;gap:6px}
+.dlg .sec{font-size:.73rem;font-weight:900;color:var(--brand-d);margin-top:4px;display:flex;align-items:center;gap:6px}
+.dlg .sec::after{content:"";flex:1;height:1px;background:#d3e0ea}
+.fld{display:grid;grid-template-columns:minmax(78px,38%) 1fr;align-items:center;gap:8px;font-size:.84rem}
+.fld .fl{color:#475467;text-align:right;line-height:1.25;font-weight:600}
+.fld .fv{display:flex;align-items:center;gap:7px;background:var(--hi);border:1.5px solid var(--hi-b);border-radius:6px;padding:4px 8px;font-weight:800;line-height:1.3;min-height:30px}
+.sw{width:18px;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,.3);flex:none}
+.chk{width:16px;height:16px;border-radius:4px;background:var(--brand);color:#fff;display:inline-grid;place-items:center;font-size:11px;flex:none}
+.chk.off{background:#fff;border:1.5px solid #667085}
+.dlg .foot{display:flex;justify-content:flex-end;gap:6px;padding:0 11px 10px}
+.dlg .foot span{font-size:.75rem;padding:4px 14px;border-radius:6px;border:1px solid #c3d2df;background:#fff}
+.dlg .foot span:first-child{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:800}
+
+/* 체크리스트 */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.step{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:.15s;font-size:.96rem;user-select:none}
+.step:hover{border-color:var(--brand-b);background:#f7fcfe}
+.step .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid #9db0c2;display:grid;place-items:center;font-weight:900;font-size:.85rem;color:#667085;background:#fff;transition:.15s}
+.step.on{border-color:#9ddbb2;background:var(--ok-l)}
+.step.on .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.step.on .tx{color:#1f5e39}
+.step .tx{padding-top:1px;min-width:0}
+.step.cur{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-l)}
+.step .peek,.stepbody .peek{margin-left:auto;align-self:center;flex:none;padding:4px 9px;border-radius:8px;background:var(--brand-l);color:var(--brand-d);font-size:.76rem;font-weight:800}
+.step .peek:hover,.stepbody .peek:hover{background:#ccebf2}
+.stepbody{list-style:none;margin:-2px 0 4px;padding:12px;border-radius:12px;background:#f4fbfd;border:1.5px solid #b5dce5;display:grid;gap:10px;animation:open .2s ease-out}
+.stepbody>*{min-width:0}
+.stepbody .dlg,.stepbody .card{margin:0;box-shadow:none}
+.stepbody .bodyhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stepbody .bodylab{flex:1;margin:0;font-size:.78rem;font-weight:900;color:var(--brand-d)}
+.stepbody .complete{justify-content:center}
+@keyframes open{from{opacity:0;transform:translateY(-4px)}}
+.allvals{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.allvals>summary{cursor:pointer;font-size:.85rem;font-weight:800;color:var(--muted);padding:4px 0}
+.allvals[open]>summary{margin-bottom:8px}
+.allvals>*{min-width:0}
+.stepnote{font-size:.8rem;color:var(--muted);margin:8px 2px 0}
+.snote{margin:0;font-size:.86rem;color:#344054;line-height:1.55}
+.snote.warn{background:#fff8d6;border:1.5px solid #f2b705;border-radius:10px;padding:8px 10px}
+.snote.good{background:var(--ok-l);border:1.5px solid #9ddbb2;border-radius:10px;padding:8px 10px}
+.snote.bad{background:#fdecec;border:1.5px solid #f3b1b1;border-radius:10px;padding:8px 10px;color:#7a1c14;font-weight:700}
+
+/* 막혔어요 · 부가 */
+.help{margin-top:14px;padding:6px 16px}
+.help summary{cursor:pointer;font-weight:800;padding:8px 0;list-style:none;display:flex;align-items:center;gap:8px}
+.help summary::-webkit-details-marker{display:none}
+.help summary::before{content:"🆘"}
+.help summary::after{content:"펼치기 ▾";margin-left:auto;font-size:.78rem;color:var(--muted);font-weight:600}
+.help[open] summary::after{content:"접기 ▴"}
+.qa{border-top:1px dashed var(--line);padding:9px 0;font-size:.9rem}
+.qa b{display:block;color:var(--red);font-weight:800}
+.qa b::before{content:"Q. "}
+.qa span::before{content:"→ ";color:var(--ok);font-weight:900}
+.extra{margin-top:14px;padding:16px}
+.xhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.xhead h2,.xhead b{margin:0;font-size:.94rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:10px;font-weight:800;font-size:.85rem;background:var(--brand-l);color:var(--brand-d);text-decoration:none;white-space:nowrap}
+.btn:hover{background:#ccebf2}
+.btn[aria-pressed="true"]{background:var(--brand);color:#fff}
+.cbox .copyzone{background:#f7fafc;border:1px dashed #b8c9d8;border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.68;max-height:220px;overflow:auto;user-select:text}
+.dls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.dl{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;background:#fff;font-weight:800;font-size:.87rem}
+.dl:hover{border-color:var(--brand-b);background:#f5fcfe}
+.dl .ic{font-size:1.35rem;flex:none}
+.dl small{display:block;font-weight:500;color:var(--muted);font-size:.74rem}
+.splitdemo{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:2px solid #1d2433;border-radius:10px;padding:6px;background:#1d2433;max-width:320px}
+.splitdemo div{background:#fff;border-radius:5px;height:70px;display:grid;place-items:center;font-size:.78rem;font-weight:800;text-align:center;line-height:1.3}
+.splitdemo div:last-child{background:var(--brand-l);color:var(--brand-d)}
+
+/* ── 한글 전용 인터랙티브 위젯 ── */
+.pagemap,.hwppanel,.eqbox,.drawmap,.docbox{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.hwppanel,.eqbox,.drawmap,.docbox{display:grid;gap:10px}
+.hwtools{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.hwtools .btn{min-height:38px;white-space:normal}
+.hwscroll{min-width:0;max-width:100%;overflow:auto;padding:3px;overscroll-behavior-inline:contain}
+.hwcaption{margin:0;font-size:.81rem;line-height:1.58;color:var(--muted)}
+.hwtitle{margin:0;font-size:.94rem;font-weight:900;color:var(--brand-d)}
+
+/* A. 3쪽 미니맵 */
+.pagemap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:14px;border-color:#b5dce5}
+.pagemap .paper{display:grid;gap:4px;justify-items:center;position:relative;width:100%;min-height:112px;padding:12px 6px;background:#fff;border:2px solid #9eb2c4;border-radius:6px 14px 6px 6px;box-shadow:0 3px 0 #e4ebf2}
+.pagemap .paper:hover{border-color:var(--brand);background:#f7fcfe}
+.pagemap .paper[aria-current="step"]{border-color:var(--brand);background:var(--brand-l)}
+.pagemap .paper b{font-size:.94rem;color:var(--brand-d)}
+.pagemap .nums{font-size:1.05rem;font-weight:900;line-height:1.3}
+.pagemap small{font-size:.76rem;color:#475467;font-weight:700}
+.pagemap .here{position:absolute;top:-9px;right:6px;padding:2px 7px;border-radius:9px;background:var(--brand);color:#fff;font-size:.68rem;font-weight:800}
+.pagemap .pagebreak{display:grid;justify-items:center;gap:4px;font-size:.72rem;font-weight:800;color:var(--brand-d);text-align:center}
+.pagemap .pagebreak::after{content:"→";font-size:1.15rem;line-height:1}
+
+/* B. 2번 표 미리보기 */
+.hwptbl{width:100%;min-width:340px;border-collapse:collapse;border:3px double #222;background:#fff;color:#111;font-family:'돋움',Dotum,'Malgun Gothic',sans-serif;font-size:.75rem;font-variant-numeric:tabular-nums}
+.hwptbl caption{caption-side:top;text-align:right;padding:0 0 6px;font-size:.83rem;color:#111;font-weight:600}
+.hwptbl th,.hwptbl td{position:relative;border:1px solid #333;padding:5px 3px;text-align:center;white-space:nowrap;font-weight:400}
+.hwptbl thead th{border-bottom:3px double #111}
+.hwptbl tr>:first-child{border-right:3px double #111}
+.hwptbl .range{background:var(--exam-yellow)}
+.hwptbl td.numcell{text-align:right;padding-right:8px}
+.hwptbl td.sumcell{background:#fff;color:var(--brand-d);font-weight:900;outline:2px dashed var(--brand);outline-offset:-3px}
+.hwptbl td.sumcell .answer{display:none}
+.hwppanel.show-sums .sumcell .answer{display:inline}
+.hwppanel.show-sums .sumcell{background:var(--brand-l);outline-style:solid}
+.hwptbl .diag{padding:0;min-width:52px}
+.hwptbl .diag svg{position:absolute;inset:0;width:100%;height:100%}
+.hwlegend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.79rem;color:#344054}
+.hwlegend i{display:inline-block;width:13px;height:13px;border:1px solid #344054;vertical-align:-2px;margin-right:4px}
+.hwlegend .yellow{background:#ff0}
+.hwlegend .calc{border:2px dashed var(--brand)}
+
+/* C. 수식 스크립트 카드 */
+.eqbox{border-color:#9acbd8}
+.eqbox .mathview{display:grid;justify-items:center;align-items:center;min-height:92px;overflow:auto;padding:16px 10px;background:#f8fcfe;border:1px solid #d2e7ed;border-radius:10px}
+.eqbox math{font-family:'Cambria Math','STIX Two Math','Times New Roman',serif;font-size:1.25rem;color:#111}
+.eqbox .eqcode{margin:0;padding:10px 12px;color:#123548;background:#edf6f9;border-left:4px solid var(--brand);border-radius:8px;font:700 .88rem/1.6 Consolas,'D2Coding','Courier New',monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.eqbox summary{cursor:pointer;font-weight:800;color:var(--brand-d);padding:4px 0;font-size:.86rem}
+.eqparts{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:4px}
+.eqparts th,.eqparts td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}
+.eqparts th{width:30%;color:var(--brand-d);font-family:Consolas,'D2Coding',monospace;overflow-wrap:anywhere}
+.eqparts td:nth-child(2){width:20%;font-size:1.02rem;text-align:center}
+
+/* D. 4번 그리기 4층 SVG 청사진 */
+.drawmap{border-color:#b5dce5}
+.drawmap .danger{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;border-radius:9px;background:var(--red);color:#fff;font-size:.84rem;font-weight:900;margin-left:auto}
+.drawmap .layerbar{display:flex;gap:5px;flex-wrap:wrap}
+.drawmap .layerbar button{flex:1 1 58px;min-height:38px;padding:6px 8px;border-radius:9px;background:#edf2f7;color:#344054;font-size:.81rem;font-weight:800;border:1px solid #aab8c7}
+.drawmap .layerbar [aria-pressed="true"]{color:#fff;background:var(--brand);border-color:var(--brand)}
+.drawmap .blueprint{display:block;width:100%;max-width:370px;margin:auto;background:#f8fbfd;border:1px solid var(--line);border-radius:10px}
+.drawmap .blueprint text{font-family:'Malgun Gothic',sans-serif;text-anchor:middle;dominant-baseline:middle}
+.drawmap .blueprint .logoimg{filter:grayscale(1)}
+.drawmap .layernote{padding:8px 11px;background:var(--brand-l);border-radius:9px;color:var(--brand-d);font-size:.84rem;font-weight:800}
+.drawmap .measure{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:0;font-size:.82rem}
+.drawmap .measure dt{color:var(--muted);font-weight:700}
+.drawmap .measure dd{margin:0;font-weight:800}
+
+/* E. 3쪽 문서작성 도우미 + 병합 표 */
+.docbox{border-color:#b5dce5}
+.docbox .docpaper{display:flow-root;padding:14px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;color:#111;font-family:'함초롬바탕','Batang','Malgun Gothic',serif;font-size:.93rem;line-height:1.82;overflow-wrap:anywhere}
+.docbox .docpara{display:flow-root;margin:0 0 11px;text-align:justify;word-break:normal;line-break:strict}
+.docbox .docpara:last-child{margin-bottom:0}
+.docbox .indent{text-indent:1em}
+.docbox .drop{float:left;margin:2px 6px 0 0;padding:1px 4px;font-family:'궁서',Gungsuh,serif;font-size:2.45em;line-height:1.12;background:#ff0;color:#111;font-weight:700}
+.docbox .hanja{padding:1px 3px;border-radius:4px;background:var(--brand-l);color:var(--brand-d);border-bottom:2px solid var(--brand);font-weight:800}
+.docbox .footword{background:#fff0c2;border-bottom:2px dashed #995000;padding:0 2px}
+.docbox .footmark{color:var(--red);font-weight:900;vertical-align:super;font-size:.82em}
+.docbox .subhead{margin:8px 0;line-height:1.65;font-family:'굴림',Gulim,'Malgun Gothic',sans-serif;font-size:1.15rem;font-weight:400}
+.docbox .shade{background:var(--exam-red);color:#fff;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.docbox .italic{font-style:italic}
+.docbox .dots{text-emphasis:open circle;-webkit-text-emphasis:open circle;text-emphasis-position:over right;-webkit-text-emphasis-position:over right}
+.docbox .footpreview{margin-top:4px;padding:8px 10px;background:#f8fafc;border-radius:8px;font-size:.84rem}
+.docbox .footpreview::before{content:"";display:block;width:30%;margin-bottom:6px;border-top:1.5px solid #222}
+.docbox .doclist{line-height:1.8;padding-left:1.5em;margin:6px 0;font-family:'함초롬바탕','Malgun Gothic',serif}
+.docbox .doclist ol{list-style:none;padding-left:1em;margin:2px 0}
+.docbox .doclist ol li::before{content:attr(data-mark);margin-right:.45em}
+.docbox.plain .drop{float:none;margin:0;padding:0;font:inherit;background:none}
+.docbox.plain .hanja,.docbox.plain .footword{color:inherit;padding:0;border:0;background:none;font-weight:inherit}
+.docbox.plain .converted,.docbox.plain .footmark{display:none}
+.docbox.plain .shade{color:inherit;background:none;padding:0}
+.docbox.plain .dots{text-emphasis:none;-webkit-text-emphasis:none}
+.docbox.plain .italic{font-style:normal}
+
+.doctbl{width:100%;min-width:340px;border-collapse:collapse;border-top:3px double #222;border-bottom:3px double #222;background:#fff;font-family:'돋움',Dotum,'Malgun Gothic',sans-serif;font-size:.74rem;color:#111}
+.doctbl th,.doctbl td{border:1px solid #444;padding:6px 4px;text-align:center;line-height:1.42;font-weight:400;word-break:keep-all;cursor:pointer;transition:background .12s}
+.doctbl td:hover{background:#f1f9fb}
+.doctbl th{background:linear-gradient(to bottom,#ff0,#fff);border-bottom:3px double #222}
+.doctbl [data-first]{border-left:0}
+.doctbl [data-last]{border-right:0}
+.doctbl .merged{vertical-align:middle;background:#fff}
+.docbox.show-merge .merged{background:var(--brand-l);outline:2px dashed var(--brand);outline-offset:-3px}
+
+/* 시작 화면 · 히어로 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center;padding:22px;background:linear-gradient(135deg,#004a62,#006783 65%,#0082a3);color:#fff;border:0;overflow:hidden;position:relative}
+.hero small{font-weight:800;letter-spacing:.03em;opacity:.95}
+.hero h1{margin:4px 0 6px;font-size:1.62rem;line-height:1.3;letter-spacing:-.04em}
+.hero p{margin:0;opacity:.96}
+.hero .thumb{background:#fff;border-radius:8px;padding:4px;transform:rotate(2.5deg);box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.hero .roundnow{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#fff;color:var(--brand-d);border-radius:12px;padding:8px 14px;font-weight:900}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.flowline span{background:rgba(0,48,66,.55);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 10px;font-size:.82rem;font-weight:800}
+.flowline i{font-style:normal;opacity:.85}
+.ranks{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ranks span{font-size:.78rem;background:#eef2f7;border-radius:999px;padding:3px 9px;font-weight:700;color:#475467}
+.ranks span.me{background:var(--brand);color:#fff}
+
+/* 수료증 */
+.cert{padding:26px;text-align:center;background:#fffdf5;border:3px double #c9a227;position:relative;overflow:hidden}
+.cert h1{margin:0;font-size:1.58rem;letter-spacing:.08em}
+.cert .big{font-size:2.9rem;font-weight:900;color:var(--brand);line-height:1.1;margin:10px 0 2px}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;max-width:480px;margin:16px auto 6px}
+.stamps span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:.78rem;font-weight:900;border:2px dashed #c8d2dc;color:#667085;cursor:pointer}
+.stamps span.ok{border:2px solid var(--red);color:var(--red);transform:rotate(-12deg);background:#fff5f5}
+
+/* 하단 바 */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);backdrop-filter:blur(6px)}
+.bin{max-width:980px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.bprev{padding:11px 16px;border-radius:12px;background:#eef2f7;font-weight:800}
+.bprev:disabled{opacity:.4;cursor:default}
+.meter{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-size:.85rem;color:var(--muted);font-weight:700}
+.meter .bar{flex:1;height:8px;border-radius:9px;background:#e4ebf2;overflow:hidden;max-width:220px}
+.meter .bar i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .25s}
+.bnext{padding:12px 20px;border-radius:12px;font-weight:900;background:#e4ebf2;color:#344054;white-space:nowrap}
+.bnext.go{background:var(--ok);color:#fff;box-shadow:0 6px 16px rgba(17,113,58,.32);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.035)}}
+
+/* 도장 · 축하 · 모달 */
+.stamp{position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none}
+.stamp div{width:190px;height:190px;border-radius:50%;border:8px solid var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font-size:2.1rem;font-weight:900;line-height:1.1;background:rgba(255,255,255,.9);animation:stamp .55s cubic-bezier(.2,1.6,.4,1) both;transform:rotate(-14deg)}
+.stamp div small{display:block;font-size:.9rem}
+@keyframes stamp{from{transform:scale(2.6) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-14deg);opacity:1}}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(860px,calc(100vw - 24px));width:100%;max-height:92dvh;box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:rgba(17,24,39,.55)}
+.dh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font-size:1.05rem}
+.db{padding:16px}
+#goalDlg{max-width:min(1060px,calc(100vw - 24px));max-height:94dvh}
+#goalTabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px}
+#goalTabs button{flex:none;min-height:40px;padding:7px 11px;border:1px solid #aab8c7;border-radius:9px;background:#fff;color:#344054;font-weight:800;font-size:.83rem}
+#goalTabs [aria-selected="true"]{border-color:var(--brand);color:#fff;background:var(--brand)}
+#goalZoom{max-height:64dvh;min-height:110px;overflow:auto;background:#e8eef3;border-radius:10px;overscroll-behavior:contain}
+#goalZoom img{width:100%;max-width:none;height:auto;margin-inline:auto;transition:width .15s}
+#goalStatus{margin:8px 0}
+#copyDlg{max-width:min(600px,calc(100vw - 24px))}
+#copyText{display:block;width:100%;padding:12px;border:2px solid var(--brand);border-radius:10px;font:inherit;line-height:1.6;white-space:pre;overflow:auto;resize:vertical}
+
+/* 실기 마스터 */
+.mtabsbar{display:flex;gap:6px;padding:10px 16px 0;position:sticky;top:53px;background:#fff;z-index:2;border-bottom:1px solid var(--line)}
+.mtabsbar button{padding:9px 12px;border-radius:10px 10px 0 0;font-weight:800;font-size:.9rem;color:var(--muted)}
+.mtabsbar button.on{background:#ede9fe;color:#5b21b6}
+.minfo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.minfo section{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.minfo h3{margin:0 0 6px;font-size:.98rem}
+.minfo ul{margin:0;padding-left:18px;font-size:.9rem;line-height:1.7}
+.minfo .wide{grid-column:1/-1}
+.mnote{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.qcard{max-width:540px;margin:0 auto;text-align:center}
+.qcard .qn{font-size:.82rem;font-weight:800;color:var(--muted)}
+.qcard .qq{font-size:1.3rem;font-weight:900;margin:8px 0 14px;line-height:1.4}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qopt{padding:14px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:800}
+.qopt:hover:not(:disabled){border-color:var(--brand-b);background:#f7fcfe}
+.qopt.right{background:var(--ok-l);border-color:var(--ok);color:#1f5e39}
+.qopt.wrong{background:#fdecec;border-color:var(--red);color:var(--red)}
+.qfb{min-height:1.6em;margin:12px 0;font-weight:700}
+.examhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:96px;background:#fff;padding:8px 0;z-index:1}
+.timer{font-size:1.68rem;font-weight:900;font-variant-numeric:tabular-nums;color:var(--brand)}
+.timer.late{color:var(--red)}
+.exw{margin:14px 0 4px;font-size:.9rem;font-weight:900;color:var(--brand-d)}
+.exlist{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.exlist li{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start}
+.exlist li.ok{background:var(--ok-l);border-color:#9ddbb2}
+.exlist li.hint{background:#fff8d6;border-color:#ffd84d}
+.exlist input{width:22px;height:22px;margin-top:2px;accent-color:var(--ok)}
+.exlist b.t{display:block}
+.exlist span.d{font-size:.86rem;color:#475467;white-space:pre-line}
+.exlist li .pt{font-size:.74rem;font-weight:900;color:var(--brand-d);background:var(--brand-l);border-radius:999px;padding:1px 7px;margin-left:5px}
+.exres{border:2px solid var(--ok);border-radius:14px;padding:14px;margin-top:12px;background:#f6fef9}
+.exsel{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.exsel button{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:800;background:#fff}
+.exsel button.on{border-color:var(--brand);background:var(--brand-l);color:var(--brand-d)}
+
+/* 승진 · 학생 · 회차 · 3과목 선택 모달 */
+#upDlg{max-width:min(420px,calc(100vw - 24px))}
+.up{text-align:center;padding:26px 22px}
+.up img{width:140px;margin:0 auto 8px}
+.up h2{margin:0;font-size:1.5rem}
+.up .r{font-size:2.3rem;font-weight:900;color:var(--brand);margin:6px 0}
+#whoDlg,#subjDlg{max-width:min(480px,calc(100vw - 24px))}
+#roundDlg{max-width:min(620px,calc(100vw - 24px))}
+.who{padding:24px 22px;text-align:center}
+.who>img{width:96px;height:96px;border-radius:50%;margin:0 auto 8px}
+.who h2{margin:0 0 4px;font-size:1.35rem}
+.who>p{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+.whocont{display:block;width:100%;padding:14px;border-radius:14px;background:var(--brand);color:#fff;font-weight:900;font-size:1.05rem;margin-bottom:14px}
+.whocont small{display:block;font-weight:600;opacity:.9;font-size:.8rem}
+.whosel{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.whosel label{display:grid;gap:4px;font-size:.78rem;font-weight:800;color:var(--muted);text-align:left}
+.whosel select{font:inherit;font-size:1rem;font-weight:800;padding:9px 8px;border:1.5px solid #b8c6d4;border-radius:10px;background:#fff;color:var(--ink)}
+#whoGo{width:100%}
+#whoGo:disabled{opacity:.45;cursor:default;animation:none}
+.wholist{margin-top:14px;text-align:left;font-size:.85rem}
+.wholist summary{cursor:pointer;font-weight:800;color:var(--muted)}
+.wholist div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wholist button{padding:6px 10px;border-radius:999px;background:#f1f3f8;font-weight:700;font-size:.82rem}
+.wholist button:hover{background:#e2e7f1}
+.whonote{margin:14px 0 0;font-size:.78rem;color:var(--muted)}
+.rcards{display:grid;gap:10px;margin-top:12px;text-align:left}
+.rcard{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff;text-align:left}
+.rcard:hover{border-color:var(--brand-b);background:#f5fcfe}
+.rcard.on{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-l)}
+.rcard .rn{width:46px;height:46px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.05rem}
+.rcard b{display:block;font-size:1rem}
+.rcard small{display:block;color:var(--muted);font-size:.78rem;line-height:1.4}
+.rcard .rp{font-size:.8rem;font-weight:900;color:var(--brand-d);text-align:right;white-space:nowrap}
+.rcard .rbar{display:block;height:6px;border-radius:9px;background:#e4ebf2;margin-top:6px;overflow:hidden}
+.rcard .rbar i{display:block;height:100%;background:var(--ok)}
+.subjs{display:grid;gap:10px;text-align:left}
+.subjc{--subject:#2f5bea;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:3px 13px;width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;text-align:left}
+.subjc[data-subj="hangul"]{--subject:#006783}
+.subjc[data-subj="excel"]{--subject:#107c41}
+.subjc .ic{grid-row:1/3;display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--subject);color:#fff;font-size:1.45rem;font-weight:900}
+.subjc b{font-size:1.06rem}
+.subjc small{color:#475467;font-size:.82rem;line-height:1.42}
+.subjc:hover,.subjc[aria-current="page"]{border-color:var(--subject);background:#f8fbfd}
+.subjc[aria-current="page"] b::after{content:" · 현재";color:var(--subject);font-size:.78rem}
+#subjCancel{margin-top:14px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.9rem;align-items:center}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 16px;border-radius:12px;font-size:.88rem;font-weight:700;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 24px);text-align:center}
+
+@media(max-width:760px){
+  .grid{display:flex;flex-direction:column;align-items:stretch}
+  .col{display:contents}
+  .gb{order:1}.ga{order:2}.gx{order:3}.gh{order:4}
+  .hero{grid-template-columns:1fr}
+  .hero .thumb{display:none}
+  .logo strong{display:none}
+  .head h1{font-size:1.3rem}
+  .num{width:48px;height:48px;font-size:1.3rem}
+  .meter .bar{display:none}
+  .rcard{grid-template-columns:auto 1fr}
+  .rcard .rp{grid-column:1/-1;text-align:left}
+}
+@media(max-width:640px){
+  .pagemap{grid-template-columns:1fr;gap:7px;padding:12px}
+  .pagemap .paper{grid-template-columns:auto 1fr auto;align-items:center;min-height:58px;padding:10px 12px}
+  .pagemap .pagebreak{display:flex;justify-content:center;align-items:center}
+  .pagemap .pagebreak::after{content:"↓"}
+}
+@media(max-width:480px){
+  #goalDlg .db,#goalDlg .dh{padding:10px}
+  #goalZoom{max-height:58dvh}
+}
+@media(max-width:420px){
+  main{padding:14px 12px 110px}
+  .topin,.map,.bin{padding-left:12px;padding-right:12px}
+  .bnext{padding:12px 14px}
+  .tbtn.fs,.tbtn .wl{display:none}
+  .tbtn.reset{font-size:0}
+  .tbtn.reset::before{content:"↺";font-size:.95rem}
+  .rank{padding:4px 8px 4px 4px;font-size:.78rem}
+  .minfo,.qopts{grid-template-columns:1fr}
+  .subjc{padding:11px;gap:4px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <div class="logo"><span class="mark" aria-hidden="true">한</span><strong>ITQ 아래한글</strong></div>
+    <button class="tbtn whob" id="whoBtn" aria-label="학생 바꾸기">👤 <span id="whoChip">학생 선택</span></button>
+    <button class="tbtn roundb" id="roundBtn" aria-label="회차 바꾸기">📚 <span id="roundChip">회차</span> ▾</button>
+    <div class="rank" id="rank" title="완료한 단계 수에 따라 승진해요"></div>
+    <button class="tbtn" id="goalBtn" aria-label="출력형태 크게 보기" title="출력형태 크게 보기">🖼</button>
+    <button class="tbtn fs" id="fsDown" aria-label="글자 작게">가−</button>
+    <button class="tbtn fs" id="fsUp" aria-label="글자 크게">가+</button>
+    <button class="tbtn reset" id="resetTop" aria-label="이 회차 처음부터 다시 하기">↺ 초기화</button>
+    <button class="tbtn master" id="masterBtn" aria-label="실기 마스터">🎓<span class="wl"> 실기 마스터</span></button>
+    <button class="tbtn" id="helpBtn" aria-label="도움말">?</button>
+    <button class="tbtn subj" id="subjBtn" aria-haspopup="dialog" aria-controls="subjDlg" aria-label="과목 바꾸기 (워드프로세서 / ITQ 아래한글 / ITQ 엑셀)">⇄<span class="wl"> 과목</span></button>
+  </div>
+  <nav class="map" id="map" aria-label="단계 바로 가기"></nav>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="bottom">
+  <div class="bin">
+    <button class="bprev" id="prev" aria-label="이전 단계">←</button>
+    <div class="meter"><span id="meterText"></span><span class="bar"><i id="meterBar"></i></span></div>
+    <button class="bnext" id="next"></button>
+  </div>
+</footer>
+
+<dialog id="goalDlg" aria-labelledby="goalTitle">
+  <div class="dh">
+    <h2 id="goalTitle">출력형태</h2>
+    <div class="hwtools">
+      <button class="tbtn" data-z="-25" aria-label="25퍼센트 축소">−</button>
+      <button class="tbtn" data-fit id="zoomValue" aria-label="기본 크기로 맞추기">100%</button>
+      <button class="tbtn" data-z="25" aria-label="25퍼센트 확대">+</button>
+      <button class="tbtn" data-close>닫기 ✕</button>
+    </div>
+  </div>
+  <div class="db">
+    <div id="goalTabs" role="tablist" aria-label="출력형태 선택"></div>
+    <div id="goalPanel" role="tabpanel" tabindex="0"><div class="zoom" id="goalZoom"></div></div>
+    <p id="goalStatus" class="hwcaption" role="status"></p>
+    <a class="btn" id="goalPdf" download>📑 문제지 PDF 받기</a>
+  </div>
+</dialog>
+
+<dialog id="copyDlg" aria-labelledby="copyTitle">
+  <div class="dh"><h2 id="copyTitle">직접 복사하기</h2><button class="tbtn" data-close>닫기 ✕</button></div>
+  <div class="db">
+    <p style="margin-top:0">자동 복사가 막혀 있어요. 아래 내용이 선택되어 있으니 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 누른 뒤 한글에서 <kbd>Ctrl</kbd>+<kbd>V</kbd> 해 주세요.</p>
+    <textarea id="copyText" readonly spellcheck="false" aria-label="복사할 원문" rows="7"></textarea>
+  </div>
+</dialog>
+
+<dialog id="masterDlg" aria-labelledby="masterTitle">
+  <div class="dh"><h2 id="masterTitle">🎓 실기 마스터 (ITQ 아래한글)</h2><button class="tbtn" data-close>닫기 ✕</button></div>
+  <div class="mtabsbar" role="tablist"><button data-mt="info" role="tab">① 시험 알기</button><button data-mt="quiz" role="tab">② 단축키 퀴즈</button><button data-mt="exam" role="tab">③ 실전 모의 60분</button></div>
+  <div class="db" id="masterBody"></div>
+</dialog>
+
+<dialog id="helpDlg" aria-labelledby="helpTitle">
+  <div class="dh"><h2 id="helpTitle">도움말</h2><button class="tbtn" data-close>닫기 ✕</button></div>
+  <div class="db">
+    <p style="margin-top:0"><b>한글 창을 한 번 클릭</b>한 다음 단축키를 누르세요.</p>
+    <div class="keys">
+      <span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span><span>되돌리기 (실수했을 때 제일 먼저!)</span>
+      <span><kbd>Ctrl</kbd>+<kbd>S</kbd></span><span>저장 (한 단계 끝날 때마다!)</span>
+      <span><kbd>F7</kbd></span><span>편집 용지 (여백 11 · 10 · 0)</span>
+      <span><kbd>F6</kbd></span><span>스타일 (1번 문항)</span>
+      <span><kbd>Ctrl</kbd>+<kbd>Enter</kbd></span><span>쪽 나누기 (1쪽 → 2쪽)</span>
+      <span><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd></span><span>구역 나누기 (2쪽 → 3쪽)</span>
+      <span><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>T</kbd> / <kbd>M</kbd> / <kbd>I</kbd></span><span>표 만들기 / 수식 / 그림 넣기</span>
+      <span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span><span>표 블록 합계 (셀 블록 상태에서!)</span>
+      <span><kbd>Alt</kbd>+<kbd>L</kbd> / <kbd>Alt</kbd>+<kbd>T</kbd></span><span>글자 모양 / 문단 모양</span>
+      <span><kbd>F9</kbd></span><span>한자로 바꾸기</span>
+      <span><kbd>Shift</kbd>+<kbd>Esc</kbd></span><span>수식 · 머리말 · 각주에서 본문으로 나오기</span>
+    </div>
+    <p style="font-size:.84rem;color:var(--muted)"><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>M</kbd>처럼 쉼표가 있으면 <b>Ctrl+N을 눌렀다 떼고</b> M을 누르세요.</p>
+    <h3 style="margin:18px 0 8px;font-size:1rem">문제지 PDF · 실습 그림</h3>
+    <div class="dls" id="dlsHelp"></div>
+    <h3 style="margin:18px 0 8px;font-size:1rem">글자 크기</h3>
+    <button class="btn" id="fsDown2">가− 작게</button> <button class="btn" id="fsUp2">가+ 크게</button>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:14px">진행 기록은 <b>반·번호별 · 회차별로 이 PC</b>에 저장돼요. 워드·엑셀과 학생 정보는 공유하고, 진도는 과목마다 따로 저장돼요.</p>
+    <button class="btn" id="resetBtn" style="background:#fdecec;color:#b42318">↺ 이 회차 내 기록 처음부터</button>
+    <button class="btn" id="wipeBtn" style="margin-top:8px;background:#f1f3f8;color:#475467">🧹 이 PC의 ITQ 한글 학생 기록 모두 지우기 (선생님용)</button>
+  </div>
+</dialog>
+
+<dialog id="upDlg"><div class="up" id="upBody"></div></dialog>
+
+<dialog id="roundDlg" aria-labelledby="roundTitle"><div class="who">
+  <h2 id="roundTitle">어떤 회차를 연습할까요?</h2>
+  <p>회차마다 진도가 따로 저장돼요. 언제든 위의 <b>📚 회차</b> 버튼으로 바꿀 수 있어요.</p>
+  <div class="rcards" id="rcards"></div>
+</div></dialog>
+
+<dialog id="whoDlg" aria-labelledby="whoTitle"><div class="who">
+  <img src="img/avatar-me.webp" alt="" width="256" height="256">
+  <h2 id="whoTitle">누구의 ITQ 한글 연습인가요?</h2>
+  <p>반과 번호를 고르면 이 PC에 내 진도가 따로 저장돼요.</p>
+  <div id="whoLast"></div>
+  <div class="whosel">
+    <label>반 (1학년)<select id="wC" autofocus></select></label>
+    <label>번호<select id="wN"></select></label>
+  </div>
+  <button class="bnext go" id="whoGo" disabled>시작하기 →</button>
+  <div id="whoList"></div>
+  <p class="whonote">이름은 받지 않아요. 기록은 이 PC에만 남고 다른 PC에서는 이어지지 않아요.</p>
+</div></dialog>
+
+<dialog id="subjDlg" aria-labelledby="subjTitle"><div class="who">
+  <h2 id="subjTitle">무엇을 연습할까요?</h2>
+  <p>과목마다 진도가 따로 저장돼요.</p>
+  <div class="subjs">
+    <button class="subjc" data-subj="word"><span class="ic" aria-hidden="true">📝</span><b>워드프로세서</b><small>한글 · 신입사원의 첫 업무 보고</small></button>
+    <button class="subjc" data-subj="hangul"><span class="ic" aria-hidden="true">한</span><b>ITQ 아래한글</b><small>한글 2022 / 2020 · 1~3회차 (A · B · C형)</small></button>
+    <button class="subjc" data-subj="excel"><span class="ic" aria-hidden="true">📊</span><b>ITQ 엑셀</b><small>MS 엑셀 2021 · 1~3회차 (A · B · C형)</small></button>
+  </div>
+  <button class="btn" id="subjCancel" hidden>현재 과목으로 돌아가기</button>
+</div></dialog>
+
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const k=s=>s.split(',').map(g=>g.trim().split('+').map(x=>`<kbd>${x.trim()}</kbd>`).join('+')).join(', ');
+const K=s=>`<span class="k">${k(s)}</span>`;
+const ON='☑',OFF='☐';
+const SW={yellow:'#ffff00',red:'#ff0000',blue:'#0000ff',white:'#ffffff',black:'#000000'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eq=(script,raw=script)=>({script,raw});
+
+/* ───────── 회차별 문제 데이터 (109회 문제지 PDF · 공식 모범답안 검증 완료) ───────── */
+const RD={
+A:{
+  id:'A',lc:'a',no:1,type:'A형',emoji:'🎓',
+  title:'교육으로 발전하는 우리나라',
+  q1:{
+    name:'student',
+    en:'In Korea, the number of students decreases every year, but the decline in university quota is not significant, so universities are unable to fill more than 100,000 students.',
+    ko:'우리나라는 지속적인 출산율 저하로 해마다 학생수는 줄어드는데 대학 정원은 감소폭이 크지 않아 대학은 약 10만명 이상 정원을 채우지 못하고 있다.'
+  },
+  q2:{
+    title:'연도별 입시생 현황',unit:'(단위 : 천 명)',
+    head:['연도','출생자수','고3학생수','수험생수','대입정원수','합계'],
+    rows:[['2021년',496,437,295,550],['2022년',195,445,299,530],['2023년',476,427,287,510],['2024년',438,391,263,490]],
+    dp:0,axis:[0,600,200],
+    quirk:'2022년 출생자수 <b>195</b>가 이상해 보여도 문제지 그대로 입력해요!'
+  },
+  q3:[
+    eq('Q= lim _{DELTA t rarrow 0} {{DELTA s} over {DELTA t} = {d ^{2} s} over {dt ^{2}}} +1',
+       'Q= lim _{DELTA  t rarrow  0} {{DELTA  s} over {DELTA  t} = {d ^{2} s} over {dt ^{2}}} +1'),
+    eq('bar{AB} = sqrt {(x _{2} -x _{1} ) ^{2} +(y _{2} -y _{1} ) ^{2}}',
+       'bar{AB} = sqrt {(x  _{2} -x  _{1} )  ^{2} +(y  _{2} -y  _{1} )  ^{2}}')
+  ],
+  q4:{
+    outer:'둥근 모양',banner:'대학혁신센터 계획',
+    mid:[90,50,'직각'],art:'교육',
+    rect:[15,15,'중앙'],rectTip:'원이 사각형 중앙에 겹쳐 네 귀퉁이만 보여요.',
+    logoNote:'A형은 중간 사각형이 90mm라 로고가 상자 오른쪽으로 <b>조금 걸쳐 나가는 게 정답</b>이에요!',
+    lines:['최다 전공/교양과목 개설','단계별 교재 완비','자격증 P/F로 조기졸업 가능']
+  },
+  doc:{
+    head:'교육 상담 센터',ruby:'무전공 선발 전형',bookmark:'교육기관',
+    p1:['최근 특정지역의 ',['대학','大學'],' 추가 모집인원이 늘어 무전공 학과에 다수 집중되었다. 올해 대입 추가 모집을 살펴보면 전체적으로 약 10% 정도 늘어난 것을 알 수 있다. 대부분 추가 모집 상당수는 무전공 선발 전형에 ',['집중','集中'],'되어 있다. 올해 추가 모집한 대학은 전체 178개 대학 1만 2,226명으로 작년과 비교하면 170개 대학 1만 3,148명보다 감소하였다.'],
+    p2:['서울 주요 15개 대학 ','무전공',' 선발 전형의 추가 모집 인원은 지난해 4명에 불과했지만 올해는 46명으로 늘었다. 국가의 인구 절감으로 인해 대학 모집 정원이 축소되었지만 전체적으로 대학 추가 모집이 늘어난 것은 무전공 선발 영향으로 볼 수 있다. 무전공은 크게 대학에서 자율전공이나 자유전공 학부(과)를 선발하는 경우를 말한다. 무전공 입학의 경우 대학 내 학과 사이의 벽을 허물고 학생들에게 자율적으로 전공 선택권을 부여하고자 하는 의미로 도입된 것이다. 학생에게도 입학 후 교양 및 기초학문을 이수 후 2학년 때부터 자신의 능력과 적성에 맞는 전공을 선택하여 대학 교육을 이수하여 졸업할 수 있다는 큰 장점이 있다.'],
+    foot:'대학교 입학시 전공 학과를 결정하지 않고 입학 후 전공을 결정하는 것',
+    footTip:'A형은 ‘무전공’이 여러 번 나와요. <b>2문단 첫 줄</b> “15개 대학 무전공” 바로 뒤에만 각주를 넣어요!',
+    hanjaTip:'‘집중’도 두 번 나와요! 첫 줄 “집중되었다”는 그대로 두고, <b>세 번째 줄 “집중(集中)되어”</b>만 바꿔요.',
+    shade:'대학 자율전공 선발유형',
+    list:[
+      ['자유전공학부 입학 유형','자유전공 입학 후 2학년 때 전공 선택','의대, 사범대 등 특수학과를 제외한 모든 전공 선택 가능'],
+      ['계열 및 단과대 입학 유형','계열 및 단과대 단위로 입학 후 2학년 때 전공 선택','해당 계열이나 단과대 내에서만 전공 선택 가능']
+    ],
+    h2:['대학교 ','수시 모집',' 입학전형 ','기준'],dotCount:6,
+    grid:[
+      ['단과대학','모집단위','수능 최저 학력 기준','대학전형','전형방법'],
+      ['인문대학','전모집단위','12등급 이내','일반전형/학생부 우수자','학생부 60 + 면접 40'],
+      ['공과대학',null,null,'일반고','학생부 100'],
+      ['농업환경대학','농업경제학과',null,'학생부 위주/일반고','학생부 80 + 면접 20'],
+      ['본부직할','자율전공학부',null,'학생부 위주/학생부 우수자','학생부 100']
+    ],
+    merge:[[2,2,2],[2,3,4]],
+    org:'대학혁신센터',page:['A, B, C (영문 대문자)','D']
+  }
+},
+B:{
+  id:'B',lc:'b',no:2,type:'B형',emoji:'🌐',
+  title:'안전하고 윤리적인 인터넷 생활',
+  q1:{
+    name:'internet',
+    en:'While the internet and smartphones are key communication and life tools, their misuse due to a lack of proper usage culture causes side effects.',
+    ko:'인터넷과 스마트폰은 핵심적인 소통 및 생활 수단이지만, 과도하게 사용할 때 신체적, 정신적, 사회적 측면에서 다양한 부작용을 초래할 수 있다.'
+  },
+  q2:{
+    title:'연령별 이용하는 플랫폼 현황',unit:'(단위 : %)',
+    head:['구분','유튜브 숏츠','인스타 릴스','틱톡','네이버 클립','합계'],
+    rows:[['유아동',35.2,2.7,12.6,1.1],['청소년',37.5,20.1,28.5,2.4],['성인',46.4,15.4,19.3,3.3],['60대',46.8,4.8,12.9,2.2]],
+    dp:1,axis:[0,60,20],
+    quirk:'소수 첫째 자리까지 정확히 입력해요. 합계도 소수 첫째 자리로 나와요!'
+  },
+  q3:[
+    eq('{h _{1}} over {h _{2}} =( sqrt {a} ) ^{M _{2} -M _{1}} image 2.5 ^{M _{2} -M _{1}}',
+       '{h _{1}} over {h _{2}} =( sqrt {a} ) ^{M _{2} -M _{1}}  image 2.5 ^{M _{2} -M _{1}}'),
+    eq('d^{2} = {x} over {2} sqrt {{V _{2} -V _{1}} over {V _{2} +V _{1}}}',
+       'd^{ 2} = {x} over {2} sqrt {{V  _{2} -V  _{1}} over {V  _{2} +V  _{1}}}')
+  ],
+  q4:{
+    outer:'둥근 모양',banner:'디지털 리터러시',
+    mid:[115,50,'직각'],art:'인터넷',
+    rect:[10,15,'왼쪽'],rectTip:'색 사각형(10×15)이 흰 원의 <b>왼쪽</b>에 보이게 배치해요.',
+    logoNote:'B형은 중간 사각형이 115mm라 로고가 상자 안쪽에 들어와요.',
+    lines:['정보 탐색 및 활용','비판적 사고/콘텐츠 생산','의사소통 및 협업']
+  },
+  doc:{
+    head:'디지털 시민역량',ruby:'디지털 리터러시',bookmark:'인터넷',
+    p1:['디지털 리터러시란 디지털 기술을 ',['활용','活用'],'하여 정보를 이해하고, 비판적으로 평가하며, 소통하고, 문제를 해결하는 종합적인 능력을 의미한다. 단순히 컴퓨터나 스마트폰을 다루는 기술적 능력에 그치지 않고, 디지털 시대에 필요한 사고방식과 ',['태도','態度'],'를 아우르는 개념이다.'],
+    p2:['디지털 리터러시 미래의 방향성은 더 포괄적이고 비판적인 역량 강화에 맞춰져야 한다. 첫째, 정보의 비판적 사고 능력이 중요하다. 가짜 뉴스와 허위 정보가 넘쳐나는 디지털 환경에서 어떤 정보가 신뢰할 만한지 판단하고, 다양한 관점을 수용하는 능력이 필수적이다. 둘째, 디지털 윤리 의식과 시민성을 함양해야 한다. 온라인에서의 책임 있는 행동과 다른 사람을 존중하는 태도를 배우는 것이 중요하며 이는 사이버 폭력이나 개인정보 침해와 같은 디지털 시대의 부작용을 줄이는 데 이바지할 것이다. 셋째, 창의적인 문제 해결 능력을 길러야 한다. ','인공지능','과 같은 첨단 기술을 단순히 소비하는 것을 넘어 새로운 가치를 창출하고 현실의 문제를 해결하는 능력이 필요하다. 디지털 리터러시는 기술 습득을 넘어 디지털 시대의 건강한 시민으로 살아가는 데 필요한 핵심 역량으로 나아가야 한다.'],
+    foot:'인간의 지능, 즉 학습, 추론, 문제 해결, 지각, 언어 이해 능력 등을 컴퓨터나 기계로 구현',
+    footTip:'2문단 “셋째, … <b>인공지능</b>” 바로 뒤에 각주를 넣어요.',
+    hanjaTip:'1문단의 <b>활용(活用)</b>과 <b>태도(態度)</b> 두 단어만 한자로 바꿔요.',
+    shade:'인터넷/스마트폰의 부작용',
+    list:[
+      ['신체적 부작용','수면 장애, 시력 저하 및 안구건조증','거북목 증후군 및 손목터널 증후군, 팝콘 브레인'],
+      ['사회적 부작용','온라인 소통을 선호하면서 사회성이 떨어지고 고립감을 느낌','가짜 뉴스 및 허위 정보 확산, 디지털 격리 증후군']
+    ],
+    h2:['','인터넷윤리',' 교육 과정별 ','운영 현황'],dotCount:9,
+    grid:[
+      ['교육명','대상','주요 내용'],
+      ['바른인터넷유아학교','유아','유아 대상 인형극 공연 및 디지털 교구 활용 교육'],
+      ['한국인터넷드림단','초중고 학생','방과 후 동아리활동 지원, 인터넷윤리 및 건전한 인터넷문화 조성 교육'],
+      ['전문강사 순회강연',null,'전문강사 파견을 통한 건강한 인터넷 이용의식 함양 교육'],
+      ['예술체험형 공연 교육',null,'사이버폭력 사례를 바탕으로 한 찾아가는 뮤지컬 교육'],
+      ['인터넷윤리 교육','학부모, 성인','올바른 부모 자녀 간 소통 및 윤리의식 함양 교육']
+    ],
+    merge:[[3,2,3]],
+    org:'한국지능정보사회진흥원',page:['①, ②, ③ (원 숫자)','④']
+  }
+},
+C:{
+  id:'C',lc:'c',no:3,type:'C형',emoji:'🍱',
+  title:'맛집과 우수 식품기업들이 한자리에',
+  q1:{
+    name:'festival',
+    en:'The 2025 Korea Food Fair offers businesses new sales channels, boosts brand recognition, and gives consumers healthy, delicious food.',
+    ko:'2025 코리아푸드페어는 기업에 새로운 판로를 제공하고 브랜드 인지도를 높일 기회를 주며, 소비자들에게는 건강하고 맛있는 음식을 맛볼 기회를 선사합니다.'
+  },
+  q2:{
+    title:'코리아푸드페어 참관객 현황',unit:'(단위 : 명)',
+    head:['구분','2021년','2022년','2023년','2024년','합계'],
+    rows:[['20대',7140,7400,7560,8120],['30대',8280,8900,8820,9020],['40대',7890,7270,7980,8020],['50대',6540,6780,6990,7100]],
+    dp:0,axis:[0,10000,2000],
+    quirk:'표 숫자는 쉼표가 있어요(7,140). 반면 차트 세로 축은 쉼표 없이 <b>10000</b>으로 보여요!'
+  },
+  q3:[
+    eq('lim _{n-> INF } {P _{n} =1- {9 ^{3}} over {10 ^{3}} = {271} over {1000}}',
+       'lim _{n->  INF } {P  _{n} =1- {9  ^{3}} over {10  ^{3}} = {271} over {1000}}'),
+    eq('sqrt {a+b+2 sqrt {ab}} = sqrt {a} + sqrt {b} (a>0,`b>0)')
+  ],
+  q4:{
+    outer:'직각',banner:'코리아푸드페어 전시품목',
+    mid:[120,60,'둥근 모양'],art:'코리아푸드',
+    rect:[8,17,'오른쪽'],rectTip:'<b>C형 주의!</b> 색 사각형(8×17)이 흰 원의 <b>오른쪽</b>에 있고, 위아래로 1mm씩 살짝 나와요!',
+    logoNote:'C형은 큰 배경이 <b>직각</b>, 중간 상자(120×60)가 <b>둥근 모양</b>이에요! A·B형과 반대예요!',
+    lines:['농/축/수산물, 가공식품','비건/할랄식품, 냉장/냉동식품','키친/테이블웨어, 조리기구']
+  },
+  doc:{
+    head:'건강한 먹거리',ruby:'코리아푸드페어',bookmark:'푸드',
+    p1:['대한민국 명품 특산물 페스티벌이 ‘코리아푸드페어’로 이름을 바꿔 새출발한다. 코리아푸드페어는 대한민국 ',['방방곡곡','坊坊曲曲'],'의 숨겨진 맛집과 우수 식품기업들을 모아 기업에게는 새로운 ',['판로','販路'],' 개척과 브랜드 인지도 향상의 기회를 제공하고, 소비자들에게는 건강하고 맛있는 먹거리를 즐길 수 있는 시간을 선사한다. 코리아푸드페어는 명품 특산물관을 비롯하여 지자체 비즈니스관, 대한민국을 대표하는 명품 특산물 향토기업관, 이벤트 전시관 등으로 구성되어 일반 소비자를 대상으로 하는 현장 판매뿐만 아니라 지역 상품의 판매 마케팅을 위한 비즈니스 박람회로서 기업과 기업 간의 가교 구실을 하는 교류의 장을 펼치게 된다.'],
+    p2:['코리아푸드페어는 우수한 향토 자원을 기반으로 한 각 지역의 대표 농축 수산 특산물 발굴은 물론 전문 마케팅 플랫폼 제공을 통해 명품 특산물의 소비 촉진 및 판로 개척에 크게 이바지할 것으로 기대된다. 10주년을 맞은 이번 페스티벌은 참가업체의 판매 활성화를 위한 프로그램과 부대 ','행사','를 다양하게 마련하여 더욱 많은 참관객이 행사장을 방문할 수 있도록 차별화할 예정이다.'],
+    foot:'지자체 대표 문화 공연, 어린이 그림 대회, 국민 대통합 아리랑 등으로 구성됨',
+    footTip:'2문단 “프로그램과 부대 <b>행사</b>” 바로 뒤에 각주를 넣어요.',
+    hanjaTip:'1문단의 <b>방방곡곡(坊坊曲曲)</b>과 <b>판로(販路)</b> 두 단어만 바꿔요. 2문단의 “판로”는 그대로 둬요!',
+    shade:'2025 코리아푸드페어 개요',
+    list:[
+      ['기간 및 장소','기간 : 2025. 11. 14(금) - 2025. 11. 16(일)','장소 : 수원전시박람회장'],
+      ['주최 및 주관','주최 : 대한민국푸드연합회','주관 : 코리아푸드페어 조직위원회']
+    ],
+    h2:['','코리아푸드페어',' 관련 ','주요 행사'],dotCount:11,
+    grid:[
+      ['구분','전시회','세미나','부대행사 및 이벤트'],
+      ['일정','1일 - 4일차','2일차','1일 - 4일차'],
+      ['주제','전국 지역별 공산품 전시','식품 및 유통 관련 내용으로 진행','참관객 참여 행사'],
+      ['내용','농식품 6차 산업','국내 유통시장의 이해와 판로 개척','TV프로그램 생방송 방영'],
+      [null,'지자체 인증 제품 전시','식품유통을 위한 온라인 시장 이해','온라인 슈퍼특가 이벤트'],
+      [null,'지역별 우수 향토 제품 전시','소셜커머스 판매 촉진 방법','현장 경품 이벤트']
+    ],
+    merge:[[4,1,3]],
+    org:'명품특산물사무국',page:['가, 나, 다','라']
+  }
+}
+};
+
+/* ───────── 공통 조각 · 복사 레지스트리 ───────── */
+const CP=Object.create(null);
+let CPN=0;
+function copyButton(label,value){
+  const key='c'+(++CPN);CP[key]=String(value);
+  return `<button type="button" class="btn" data-copy="${key}" aria-label="${esc(label)} 복사">📋 ${esc(label)} 복사</button>`;
+}
+function cbox(label,text,pre=true){
+  return `<div class="cbox"><div class="xhead"><b>${esc(label)}</b>${copyButton(label,text)}</div>${pre?`<div class="copyzone">${esc(text)}</div>`:''}</div>`;
+}
+const goalButton=(T,key,label)=>`<button type="button" class="btn" data-goal="${T.lc}-${key}">🔍 ${esc(label)}</button>`;
+function pathHTML(p){
+  const keyLike=s=>/^(F\d+|Ctrl.*|Alt.*|Shift.*|[LMP])$/.test(s);
+  const segs=p.filter(s=>!keyLike(s)),key=p.find(keyLike);
+  return `<div class="path">${segs.map(s=>`<span class="seg">${s}</span>`).join('<span class="arr">›</span>')}${key?`<span class="or">또는 ${K(key)}</span>`:''}</div>`;
+}
+const paths=(...ps)=>`<div class="paths">${ps.map(pathHTML).join('')}</div>`;
+function fieldVal(v,sw){
+  let pre='';
+  if(v.startsWith(ON)){pre='<span class="chk">✓</span>';v=v.slice(1).trim()}
+  else if(v.startsWith(OFF)){pre='<span class="chk off"></span>';v=v.slice(1).trim()}
+  if(sw)pre=`<span class="sw" style="background:${sw}"></span>`;
+  return pre+v;
+}
+function dlgHTML(d){
+  const tabs=d.tabs||[],on=d.on||tabs.slice(0,1);
+  return `<div class="dlg" role="img" aria-label="${esc(d.t)} 입력 내용"><div class="bar">${d.t}<span>✕</span></div>
+  ${tabs.length?`<div class="tabs">${tabs.map(t=>`<span class="tab ${on.includes(t)?'on':''}">${t}</span>`).join('')}</div>`:''}
+  <div class="body">${d.rows.map(r=>r[0][0]==='#'?`<div class="sec">${r[0].slice(1)}</div>`:`<div class="fld"><span class="fl">${r[0]}</span><span class="fv">${fieldVal(r[1],r[2])}</span></div>`).join('')}</div>
+  <div class="foot"><span>${d.btn||'설정'}</span><span>취소</span></div></div>`;
+}
+const D=(t,rows,o={})=>dlgHTML({t,rows,...o});
+const note=s=>`<p class="snote">${s}</p>`;
+const warn=s=>`<p class="snote warn">⚠️ ${s}</p>`;
+const good=s=>`<p class="snote good">✅ ${s}</p>`;
+const bad=s=>`<p class="snote bad">🚨 ${s}</p>`;
+const fmtN=(v,dp=0)=>v.toLocaleString('ko-KR',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const blockTotal=(row,dp)=>{const sc=10**dp;return row.slice(1).reduce((s,n)=>s+Math.round(n*sc),0)/sc};
+
+/* ───────── Component A: 3쪽 문서 미니맵 ───────── */
+function pageMap(T,curPage=0){
+  const pages=[['1.　2.','기능평가 I',150],['3.　4.','기능평가 II',150],['문서작성','능력평가',200]];
+  const breaks=[
+    `<span class="pagebreak">${K('Ctrl+Enter')}<small>쪽 나누기</small></span>`,
+    `<span class="pagebreak">${K('Alt+Shift+Enter')}<small>구역 나누기</small></span>`
+  ];
+  return `<nav class="pagemap" aria-label="답안 문서 3쪽 구성">${pages.map(([text,name,pt],i)=>{
+    const p=i+1;
+    const card=`<button type="button" class="paper" data-goal="${T.lc}-p${p}" ${curPage===p?'aria-current="step"':''} aria-label="${p}쪽 ${name} ${pt}점 크게 보기">${curPage===p?'<span class="here">지금</span>':''}<b>${p}쪽</b><span class="nums">${text}</span><small>${name} · ${pt}점</small></button>`;
+    return card+(i<2?breaks[i]:'');
+  }).join('')}</nav>`;
+}
+
+/* ───────── Component B: 2번 표 미리보기 + 합계 토글 ───────── */
+function hwpTable(T,showSumsDefault=false){
+  const q=T.q2;
+  const cross=`<td class="diag"><span class="sr-only">대각선 엑스, 계산 제외</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L100 100M100 0L0 100" stroke="#222" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></td>`;
+  const head=q.head.map((h,i)=>`<th scope="col" class="${i<5?'range':''}">${esc(h)}</th>`).join('');
+  const rows=q.rows.map((row,i)=>{
+    const y=i<3?'range':'';
+    const cells=row.slice(1).map(n=>`<td class="numcell ${y}">${fmtN(n,q.dp)}</td>`).join('');
+    const sum=i<3?`<td class="numcell sumcell"><span class="sr-only">블록 합계</span><span class="answer">${fmtN(blockTotal(row,q.dp),q.dp)}</span></td>`:cross;
+    return `<tr><th scope="row" class="${y}">${esc(row[0])}</th>${cells}${sum}</tr>`;
+  }).join('');
+  return `<section class="hwppanel ${showSumsDefault?'show-sums':''}">
+    <h3 class="hwtitle">표 완성 모습 · 5줄 × 6칸</h3>
+    <div class="hwscroll" tabindex="0" role="region" aria-label="2번 표 미리 보기">
+      <table class="hwptbl"><caption>${esc(q.title+q.unit)}</caption><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>
+    </div>
+    <div class="hwlegend"><span><i class="yellow"></i>노랑 = 차트 범위 20칸</span><span><i class="calc"></i>블록 합계 3칸</span><span>╳ 계산 제외</span></div>
+    <div class="hwtools">
+      <button type="button" class="btn" data-sums aria-pressed="${showSumsDefault}">${showSumsDefault?'합계 결과 숨기기':'합계 결과 보기'}</button>
+      ${copyButton('캡션 글자',q.title+q.unit)}
+      ${goalButton(T,'q2t','원본 표')}
+    </div>
+    <p class="hwcaption">한글 표에 텍스트를 통째로 붙여넣으면 한 칸에 다 들어가요. 표 안에서 ${K('Tab')}으로 칸을 옮기며 직접 입력해요!</p>
+  </section>`;
+}
+
+/* ───────── Component C: 3번 수식 (MathML + 공식 스크립트 + 토큰 분해) ───────── */
+const MATH_VIEWS=(()=>{
+  const tag=(t,s)=>`<${t}>${s}</${t}>`,R=s=>tag('mrow',s),I=s=>tag('mi',esc(s)),N=s=>tag('mn',esc(s)),O=s=>tag('mo',esc(s));
+  const F=(a,b)=>tag('mfrac',R(a)+R(b)),Q=a=>tag('msqrt',R(a)),P=(a,b)=>tag('msup',R(a)+R(b)),S=(a,b)=>tag('msub',I(a)+R(b));
+  const lim=x=>tag('munder',tag('mo','lim')+R(x)),par=x=>O('(')+x+O(')');
+  const plus=O('+'),minus=O('−'),equal=O('='),arrow=O('→');
+  const a=I('a'),b=I('b'),d=I('d');
+  const pair=(x,op=minus)=>S(x,N(2))+op+S(x,N(1));
+  const dist=x=>P(par(pair(x)),N(2));
+  const ds=I('Δ')+I('s'),dt=I('Δ')+I('t');
+  const bar=`<mover accent="true">${R(I('A')+I('B'))}${O('¯')}</mover>`;
+  return {
+    A:[I('Q')+equal+lim(dt+arrow+N(0))+F(ds,dt)+equal+F(P(d,N(2))+I('s'),d+P(I('t'),N(2)))+plus+N(1),
+       bar+equal+Q(dist('x')+plus+dist('y'))],
+    B:[F(S('h',N(1)),S('h',N(2)))+equal+P(par(Q(a)),pair('M'))+O('≒')+P(N('2.5'),pair('M')),
+       P(d,N(2))+equal+F(I('x'),N(2))+Q(F(pair('V'),pair('V',plus)))],
+    C:[lim(I('n')+arrow+O('∞'))+S('P',I('n'))+equal+N(1)+minus+F(P(N(9),N(3)),P(N(10),N(3)))+equal+F(N(271),N(1000)),
+       Q(a+plus+b+plus+N(2)+Q(a+b))+equal+Q(a)+plus+Q(b)+par(a+O('>')+N(0)+O(',')+b+O('>')+N(0))]
+  };
+})();
+const EQ_TOKENS=[
+  ['DELTA','Δ','대문자 델타 (소문자 delta는 δ라 틀려요!)'],
+  ['lim','lim','극한 기호 (아래 첨자 _ 와 함께 사용)'],
+  ['rarrow','→','오른쪽 화살표'],
+  ['->','→','오른쪽 화살표'],
+  ['INF','∞','무한대 (대문자 INF)'],
+  ['over','분수','앞 {분자} over {분모}'],
+  ['sqrt','√','루트 (중괄호 안 전체가 루트 안으로)'],
+  ['bar{AB}','A̅B̅','AB 위에 가로선'],
+  ['image','≒','근사값 기호 (approx는 ≈라 틀려요!)'],
+  ['_','x₂','아래 첨자'],
+  ['^','x²','위 첨자 (거듭제곱)'],
+  ['{','{ }','여러 글자를 한 덩어리로 묶기'],
+  ['`','간격','수식 안의 짧은 띄어쓰기 (백틱)']
+];
+function eqBox(T,index){
+  const E=T.q3[index],no=index+1;
+  const rows=EQ_TOKENS.filter(([tok])=>E.script.includes(tok));
+  return `<section class="eqbox">
+    <h3 class="hwtitle">수식 (${no}) · 20점</h3>
+    <div class="mathview" tabindex="0" role="region" aria-label="수식 ${no} 완성 모양">
+      <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow>${MATH_VIEWS[T.id][index]}</mrow></math>
+    </div>
+    <b style="font-size:.84rem">한글 수식 편집기 스크립트 (아래 칸에 입력)</b>
+    <pre class="eqcode"><code>${esc(E.raw)}</code></pre>
+    <div class="hwtools">${copyButton(`수식 (${no}) 스크립트`,E.raw)}${goalButton(T,'q3','원본 수식')}</div>
+    <details><summary>기호를 하나씩 이해하기</summary>
+      <table class="eqparts"><thead><tr><th>명령어</th><th>모양</th><th>뜻</th></tr></thead>
+      <tbody>${rows.map(([tok,sym,mean])=>`<tr><th>${esc(tok)}</th><td>${esc(sym)}</td><td>${esc(mean)}</td></tr>`).join('')}</tbody></table>
+    </details>
+  </section>`;
+}
+
+/* ───────── Component D: 4번 그리기 4층 SVG 청사진 ───────── */
+const DRAW_POS={
+  A:{middle:[8.7,14.9],bannerX:16.14,art:[20,20],logo:[71.29,22.4],rectX:8.26,ovalX:15.76,firstY:78.87,labelX:26.18,labelW:95.79},
+  B:{middle:[8.7,14.9],bannerX:16.14,art:[20,20],logo:[71.29,22.4],rectX:7.47,ovalX:17.73,firstY:78.87,labelX:29.31,labelW:92.65},
+  C:{middle:[5,8.9],bannerX:15,art:[14.5,18.9],logo:[67.13,21.4],rectX:16.15,ovalX:14.51,firstY:82.03,labelX:28.12,labelW:92.65}
+};
+const LAYER_NOTES=['','1층 · 가장 뒤에 큰 배경 사각형(130×145mm)을 먼저 그려요.','2층 · 중간 사각형과 위쪽 빨강 제목 글상자(반원)를 올려요.','3층 · 파란 글맵시, 작은 색 사각형 3개, 점선 글상자 3개를 올려요.','4층 · 흰색 번호 타원(1·2·3)과 회색조 로고 그림을 맨 앞으로 올려요.'];
+function drawSVG(T){
+  const q=T.q4,p=DRAW_POS[T.id],[mw,mh,mc]=q.mid,[rw,rh]=q.rect,[mx,my]=p.middle,[ax,ay]=p.art,[lx,ly]=p.logo;
+  const cols=['#94ade2','#ffbf97','#ffe883'],yy=[0,23.23,47.35].map(v=>p.firstY+v);
+  const rc=(x,y,w,h,f,rx=0,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="#394453" stroke-width=".25" ${ex}/>`;
+  const tx=(x,y,s,sz,f='#111',ex='')=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${f}" ${ex}>${esc(s)}</text>`;
+  const lower=q.lines.map((line,i)=>{const y=yy[i];return rc(p.rectX,y-rh/2,rw,rh,cols[i])+rc(p.labelX,y-6.56,p.labelW,13.12,'none',0,'stroke-dasharray="1.1 .8"')+tx(p.labelX+p.labelW/2,y,line,4.4,'#111',`textLength="${Math.min(p.labelW-6,Array.from(line).length*4.5)}" lengthAdjust="spacingAndGlyphs"`) }).join('');
+  const ovals=yy.map((y,i)=>`<ellipse cx="${p.ovalX}" cy="${y}" rx="7.5" ry="7.5" fill="#fff" stroke="#333" stroke-width=".25"/>${tx(p.ovalX,y,String(i+1),7,'#111','font-weight="700"')}`).join('');
+  return `<svg class="blueprint" viewBox="-2 -12 134 159" role="img" aria-label="${esc(T.type)} 4번 그리기 겹침 청사진">
+    <g data-layer="1">${rc(0,0,130,145,'#ffcfb0',q.outer==='둥근 모양'?24:0)}</g>
+    <g data-layer="2">${rc(mx,my,mw,mh,'#dac2e8',mc==='둥근 모양'?12:0)}${rc(p.bannerX,-9.5,100,17,'#ff0000',8.5)}${tx(p.bannerX+50,-1,q.banner,6.3,'#fff','font-weight="700" stroke="#7b0000" stroke-width=".3" paint-order="stroke"')}</g>
+    <g data-layer="3"><polygon points="${ax},${ay+20} ${ax+10},${ay} ${ax+30},${ay} ${ax+40},${ay+20} ${ax+30},${ay+40} ${ax+10},${ay+40}" fill="none" stroke="#0000ff" stroke-width=".35" stroke-dasharray="1 .9"/>${tx(ax+20,ay+20,q.art,8.5,'#0000ff','textLength="36" lengthAdjust="spacingAndGlyphs"')}${lower}</g>
+    <g data-layer="4">${ovals}<image class="logoimg" href="files/logo3.jpg" x="${lx}" y="${ly}" width="50" height="35" preserveAspectRatio="none"/></g>
+  </svg>`;
+}
+function drawMap(T,initial=4,withTextBoxes=false){
+  const q=T.q4,[mw,mh,mc]=q.mid,[rw,rh,side]=q.rect;
+  return `<section class="drawmap" data-initial-layer="${initial}">
+    <div class="hwtools"><b class="hwtitle">도형 쌓는 순서 (층별로 눌러 보기)</b><span class="danger">⚠ 묶기 금지(0점!)</span></div>
+    <div class="layerbar" role="group" aria-label="겹쳐 볼 도형 층 선택">${[1,2,3,4].map(n=>`<button type="button" data-showlayer="${n}" aria-pressed="${n===initial}">${n}층${n===4?' 전체':''}</button>`).join('')}</div>
+    ${drawSVG(T)}
+    <div class="layernote" role="status">${LAYER_NOTES[initial]}</div>
+    <dl class="measure">
+      <dt>배경</dt><dd>130 × 145mm · <b>${q.outer}</b></dd>
+      <dt>제목</dt><dd>100 × 17mm · 반원 · 빨강 (${esc(q.banner)})</dd>
+      <dt>중간</dt><dd>${mw} × ${mh}mm · <b>${mc}</b></dd>
+      <dt>글맵시</dt><dd>${esc(q.art)} · 육각형 · 40 × 40mm · 파랑</dd>
+      <dt>로고</dt><dd>50 × 35mm · 회색조 · 책갈피(${esc(T.doc.bookmark)}) 연결</dd>
+      <dt>작은 사각형</dt><dd>${rw} × ${rh}mm · 원의 <b>${side}</b> (색 3개 서로 다르게)</dd>
+      <dt>번호 타원</dt><dd>15 × 15mm · 하양 · 궁서 20pt</dd>
+    </dl>
+    <p class="hwcaption">점선 육각형은 글맵시 모양 안내선이에요. 실제 위치는 ${goalButton(T,'q4','원본 그림')} 과 비교해요.</p>
+    ${withTextBoxes?q.lines.map((s,i)=>cbox(`${i+1}번 점선 글상자`,s)).join(''):''}
+  </section>`;
+}
+function setDrawLayer(panel,n){
+  if(!Number.isInteger(n)||n<1||n>4)return;
+  panel.querySelectorAll('[data-layer]').forEach(g=>{g.style.display=+g.dataset.layer<=n?'':'none'});
+  panel.querySelectorAll('[data-showlayer]').forEach(b=>{b.setAttribute('aria-pressed',String(+b.dataset.showlayer===n))});
+  const ln=panel.querySelector('.layernote');if(ln)ln.textContent=LAYER_NOTES[n];
+}
+
+/* ───────── Component E: 3쪽 문서작성 도우미 + 병합 표 ───────── */
+const plainP1=d=>d.p1.map(x=>Array.isArray(x)?x[0]:x).join('');
+const plainP2=d=>d.p2.join('');
+const hanjaFrag=([w,h])=>`<span class="hanja" title="${esc(w)} 블록 후 F9">${esc(w)}<span class="converted">(${esc(h)})</span></span>`;
+function annotatedP1(d){
+  return d.p1.map((x,i)=>{
+    if(Array.isArray(x))return hanjaFrag(x);
+    if(i===0){const [f,...rest]=Array.from(x);return `<span class="drop">${esc(f)}</span>${esc(rest.join(''))}`}
+    return esc(x);
+  }).join('');
+}
+function annotatedP2(d){const [b,w,a]=d.p2;return `${esc(b)}<span class="footword">${esc(w)}</span><sup class="footmark">㉠</sup>${esc(a)}`}
+const emphasisTitle=d=>d.h2.map((s,i)=>i%2?`<span class="dots">${esc(s)}</span>`:esc(s)).join('');
+
+function docBody(T){
+  const d=T.doc,first=Array.from(d.p1[0])[0];
+  const conv=d.p1.filter(Array.isArray).map(([w,h])=>`<b>${esc(w)}</b> → ${esc(w)}(${esc(h)})`).join(' · ');
+  return `<section class="docbox">
+    <div class="hwtools"><b class="hwtitle">본문 서식 위치 (토글해서 비교)</b><button type="button" class="btn" data-annotations aria-pressed="true">서식 위치 보기</button>${goalButton(T,'p3a','원본 본문')}</div>
+    <div class="docpaper"><p class="docpara">${annotatedP1(d)}</p><p class="docpara indent">${annotatedP2(d)}</p></div>
+    <div class="hwtools">${copyButton('본문 1문단',plainP1(d))}${copyButton('본문 2문단',plainP2(d))}${copyButton('본문 전체',plainP1(d)+'\n'+plainP2(d))}</div>
+    ${note(`첫 글자 장식 <b>${esc(first)}</b> (2줄 · 궁서 · 노랑) · ${K('F9')} 한자: ${conv}`)}
+    ${warn(d.hanjaTip)}
+  </section>`;
+}
+function docSub1(T){
+  const d=T.doc;
+  const list=d.list.map(([p,a,b])=>`<li>${esc(p)}<ol><li data-mark="①">${esc(a)}</li><li data-mark="②">${esc(b)}</li></ol></li>`).join('');
+  return `<section class="docbox">
+    <h3 class="hwtitle">소제목 ① · 문단 번호 미리 보기</h3>
+    <div class="docpaper"><p class="subhead">★ <span class="shade">${esc(d.shade)}</span></p><ol class="doclist">${list}</ol></div>
+    <div class="hwtools">${copyButton('소제목 ①','★ '+d.shade)}${copyButton('문단 번호 6줄 원문',d.list.flat().join('\n'))}</div>
+    ${warn('★와 그 뒤 공백은 빼고 <b>글자만</b> 하양 + 빨강 음영을 넣어요!')}
+  </section>`;
+}
+function docTable(T){
+  const d=T.doc,cols=d.grid[0].length,starts=new Map(d.merge.map(([r,c,n])=>[`${r}:${c}`,n]));
+  const cell=(val,r,c)=>{
+    if(val===null)return '';
+    const sp=starts.get(`${r}:${c}`)||1,tag=r===1?'th':'td',ck='c'+(++CPN);
+    CP[ck]=String(val);
+    return `<${tag} data-copy="${ck}" title="누르면 이 칸 글자만 복사" ${r===1?'scope="col"':''} ${c===1?'data-first':''} ${c===cols?'data-last':''} ${sp>1?`rowspan="${sp}" class="merged"`:''}>${esc(val)}</${tag}>`;
+  };
+  const row=(vals,r)=>`<tr>${vals.map((v,i)=>cell(v,r,i+1)).join('')}</tr>`;
+  const merges=d.merge.map(([r,c,n])=>`${r}~${r+n-1}줄 ${c}칸 → <b>${esc(d.grid[r-1][c-1])}</b>`).join(' · ');
+  return `<section class="docbox">
+    <h3 class="hwtitle">소제목 ② · 문서작성 표 (${d.grid.length}줄 × ${cols}칸)</h3>
+    <div class="docpaper" style="padding:10px 14px"><p class="subhead" style="margin:0">★ <span class="italic">${emphasisTitle(d)}</span></p></div>
+    <div class="hwtools">${copyButton('소제목 ②','★ '+d.h2.join(''))}<button type="button" class="btn" data-merge aria-pressed="false">병합 위치 보기</button>${goalButton(T,'p3b','원본 표')}</div>
+    ${note(`강조점(°) <b>${d.dotCount}글자</b>: <b>${esc(d.h2[1])}</b> / <b>${esc(d.h2[3])}</b> (빈칸에는 점이 찍히면 안 돼요!)`)}
+    <div class="hwscroll" tabindex="0" role="region" aria-label="문서작성 병합 표 미리 보기">
+      <table class="doctbl"><thead>${row(d.grid[0],1)}</thead><tbody>${d.grid.slice(1).map((r,i)=>row(r,i+2)).join('')}</tbody></table>
+    </div>
+    ${note(`셀 합치기(${K('M')}): ${merges}`)}
+    <p class="hwcaption">💡 표 안의 <b>아무 칸이나 누르면 그 칸 글자만 복사</b>돼요! 긴 문장을 편하게 붙여넣을 수 있어요.</p>
+  </section>`;
+}
+
+/* 다운로드 링크 */
+const DL_PDF=r=>`<a class="dl" href="files/itq-hangul-${RD[r].lc}.pdf" download="ITQ한글_109회_${RD[r].type}_문제지.pdf"><span class="ic">📑</span><span>${RD[r].no}회차 ${RD[r].type} 문제지<small>${RD[r].title}</small></span></a>`;
+const DL_PICS=`<a class="dl" href="files/logo3.jpg" download="로고3.jpg"><span class="ic">🏢</span><span>로고3.jpg (4번용)<small>시험장: 문서\\ITQ\\Picture\\로고3.jpg</small></span></a>
+<a class="dl" href="files/pic4.jpg" download="그림4.jpg"><span class="ic">🖼️</span><span>그림4.jpg (3쪽용)<small>시험장: 문서\\ITQ\\Picture\\그림4.jpg</small></span></a>`;
+
+/* ───────── 22개 단계(미션) 빌더 (A·B·C형 공통 엔진) ───────── */
+function build(T){
+  const P=T.lc,M=[],add=o=>M.push(o),img=n=>`${P}-${n}`;
+  const [axMin,axMax,axStep]=T.q2.axis;
+  const [mw,mh,mc]=T.q4.mid,[rw,rh,side]=T.q4.rect;
+  const sums=T.q2.rows.slice(0,3).map(r=>fmtN(blockTotal(r,T.q2.dp),T.q2.dp)).join(' · ');
+  const firstChar=Array.from(T.doc.p1[0])[0];
+  const hanjas=T.doc.p1.filter(Array.isArray);
+
+  /* w=0 준비 */
+  add({id:'start',w:0,icon:'🚀',title:'시작하기',sub:'문제지 · 실습 그림 준비하고 한글 켜기',imgs:[img('p1')],
+   paths:[['파일','새 문서']],
+   steps:[
+    {t:`아래 <b>${T.no}회차 ${T.type} 문제지 PDF</b>를 열어 두기`,b:[`<div class="dls">${DL_PDF(T.id)}</div>`,note('문제지 2쪽 = 1쪽(기능평가 I), 3쪽 = 2쪽(기능평가 II), 4쪽 = 3쪽(문서작성 능력평가)이에요.')]},
+    {t:`이 창 ${K('Win+←')}, 한글 창 ${K('Win+→')} 로 화면 반씩 나누기`,b:[`<div class="splitdemo" aria-hidden="true"><div>📘 이 페이지<br><kbd>Win</kbd>+<kbd>←</kbd></div><div>한 아래한글<br><kbd>Win</kbd>+<kbd>→</kbd></div></div>`]},
+    {t:'연습용 그림 2개(<b>로고3.jpg · 그림4.jpg</b>) 내려받기',b:[`<div class="dls">${DL_PICS}</div>`,note('시험장에는 <b>내 PC\\문서\\ITQ\\Picture</b> 폴더에 미리 들어 있어요. 집이나 실습실에 없으면 여기서 받아 쓰세요.')]},
+    {t:'<b>한컴오피스 한글</b> 실행 → 새 빈 문서 열기',b:[pageMap(T,0)]}],
+   tip:'문제지의 점선 말풍선과 화살표는 <b>지시사항</b>이에요. 문서에 그리지 않아요!',
+   help:[['한글 2020이에요','괜찮아요! 시험도 한글 2022 / 2020 기준이고 메뉴 이름이 거의 같아요.'],['그림 폴더가 없어요','연습 때는 위 버튼으로 내려받은 <b>다운로드</b> 폴더에서 그림을 불러오면 돼요.']],
+   extra:'start',stamp:'시작',next:'준비 완료! 시작 →'});
+
+  add({id:'paper',w:0,icon:'📐',title:'편집 용지 · 저장',sub:'좌·우 11mm, 위·아래·머리말·꼬리말 10mm · 파일 저장',imgs:[],
+   paths:[['쪽','편집 용지','F7'],['파일','다른 이름으로 저장']],
+   steps:[
+    {t:`${K('F7')} 눌러 <b>편집 용지</b> 열기`,b:[paths(['쪽','편집 용지','F7'])]},
+    {t:'용지 여백 7칸을 아래 값대로 입력 → <b>설정</b>',b:[D('편집 용지',[['용지 종류','A4 (210×297mm) · 세로'],['왼쪽 · 오른쪽','11mm'],['위쪽 · 아래쪽','10mm'],['머리말 · 꼬리말','10mm'],['제본','0mm'],['적용 범위','문서 전체']])]},
+    {t:'<b>파일 › 다른 이름으로 저장</b> → <b>수험번호-성명.hwpx</b>로 저장',b:[D('다른 이름으로 저장',[['저장 위치','내 PC\\문서\\ITQ (연습: 선생님 안내 폴더)'],['파일 이름','12345678-홍길동 (연습: 1-1-01-내이름)'],['파일 형식','한글 표준 문서 (*.hwpx)']],{btn:'저장'})]},
+    {t:`기본 글꼴이 <b>함초롬바탕 · 10pt · 검정 · 줄 간격 160% · 양쪽 정렬</b>인지 확인`,b:[note(`이제부터 한 단계가 끝날 때마다 ${K('Ctrl+S')}로 자주 저장해요.`)]}],
+   tip:'위·아래만 10이 아니에요. <b>머리말·꼬리말도 10mm</b>! (기본값 15mm라 꼭 바꿔야 해요)',
+   help:[['파일이 .hwp로 저장돼요','저장 창 아래쪽 <b>파일 형식</b>에서 <b>한글 표준 문서(*.hwpx)</b>를 골라요.'],['여백이 3쪽만 달라졌어요',`${K('F7')} → 아래쪽 적용 범위를 <b>문서 전체</b>로 바꾸고 설정해요.`]]});
+
+  add({id:'pages',w:0,icon:'📄',title:'3쪽으로 미리 나누기',sub:'1쪽(1. 2.) · 2쪽(3. 4.) · 3쪽(문서작성)',imgs:[img('p1'),img('p2')],
+   paths:[['쪽','쪽 나누기','Ctrl+Enter'],['쪽','구역 나누기','Alt+Shift+Enter']],
+   steps:[
+    {t:`1쪽에서 <b>1.</b> 입력 → ${K('Enter')} 4번 → <b>2.</b> 입력 → ${K('Enter')} 4번`,b:[pageMap(T,1),bad('지정된 쪽이 다르면 그 항목은 통째로 <b>0점</b>! 시작할 때 3쪽 뼈대부터 만들어요.')]},
+    {t:`${K('Ctrl+Enter')} (쪽 나누기) → 2쪽으로 넘어가기`,b:[]},
+    {t:`2쪽에서 <b>3.</b> 입력 → ${K('Enter')} 4번 → <b>4.</b> 입력 → ${K('Enter')} 2번`,b:[pageMap(T,2)]},
+    {t:`${K('Alt+Shift+Enter')} (구역 나누기) → 3쪽 만들기`,b:[pageMap(T,3),good('2→3쪽을 <b>구역 나누기</b>로 하면 3쪽의 머리말·쪽 번호가 1·2쪽에 안 겹쳐서 훨씬 편해요!')]},
+    {t:'화면 왼쪽 아래 상태 표시줄에서 <b>3/3쪽</b>이 맞는지 확인',b:[]}],
+   tip:'<b>문제 문장과 ≪조건≫은 입력하지 않고</b> 문제번호(1. 2. 3. 4.)와 답만 써요!',
+   help:[['Enter로 여러 번 눌러 넘기면 안 되나요?','앞쪽에서 한 줄만 늘어도 뒤쪽 전체가 밀려 0점이 될 수 있어요. 꼭 쪽/구역 나누기를 써요.'],['2쪽에서 3쪽을 Ctrl+Enter로 나눠 버렸어요','괜찮아요! 다만 마지막 쪽 번호 단계에서 1·2쪽에 쪽 › 감추기만 해 주면 돼요.']],
+   stamp:'준비'});
+
+  /* w=1 1쪽 기능평가 I (150점) */
+  add({id:'style',w:1,icon:'🎨',title:'1번 스타일 (50점)',sub:`스타일 이름 ${T.q1.name} · 한글 굴림 / 영문 궁서`,imgs:[img('q1')],
+   paths:[['서식','스타일','F6'],['스타일 창 왼쪽 아래 ＋ (스타일 추가)']],
+   steps:[
+    {t:'1쪽 <b>1.</b> 아래 줄에 영문·한글 두 문단 입력 (연습 때는 복사 버튼 OK)',b:[cbox('영문 문단',T.q1.en),cbox('한글 문단',T.q1.ko),note('영문 끝에서 <b>Enter 한 번</b>만 치고 바로 한글 문단을 입력해요. 빈 줄은 넣지 않아요!')]},
+    {t:`두 문단을 드래그(블록) → ${K('F6')} → 왼쪽 아래 <b>＋ (스타일 추가)</b>`,b:[D('스타일 추가하기',[['스타일 이름',T.q1.name],['스타일 종류','문단']],{btn:'추가'})]},
+    {t:'<b>문단 모양</b> 클릭 → 왼쪽 여백 <b>15pt</b>, 문단 아래 간격 <b>10pt</b> → 설정',b:[D('문단 모양',[['왼쪽 여백','15pt'],['문단 아래 간격','10pt']])]},
+    {t:'<b>글자 모양</b> 클릭 → <b>대표</b>(10pt · 95% · 5%) 먼저 → <b>한글</b>(굴림) → <b>영문</b>(궁서) → 설정',b:[D('글자 모양 (순서 중요!)',[['#1단계 · 언어: 대표'],['크기','10pt'],['장평 / 자간','95% / 5%'],['#2단계 · 언어: 한글'],['글꼴','굴림'],['#3단계 · 언어: 영문'],['글꼴','궁서']]),warn('언어를 <b>대표</b>에서 장평 95%·자간 5%를 먼저 넣어야 한글·영문 둘 다 적용돼요!')]},
+    {t:`<b>추가</b> → 스타일 목록에서 <b>${T.q1.name}</b> 선택 → <b>설정</b>`,b:[]}],
+   tip:'<b>대표 먼저, 한글·영문은 나중!</b> 순서를 바꾸면 글꼴이나 장평이 한쪽만 적용돼요.',
+   help:[['한글 문단의 숫자(2025, 10만) 글꼴이 영문 같아요','정상이에요! 한글에서는 숫자가 <b>영문 글꼴(궁서)</b>을 따라가요.'],['아래 2. 까지 들여쓰기가 됐어요','2. 줄을 클릭 → '+K('F6')+' → <b>바탕글</b> → 설정.']]});
+
+  add({id:'tbl',w:1,icon:'📋',title:'2번 표 만들기',sub:'5줄 6칸 · 돋움 10pt · 문자 가운데 / 숫자 오른쪽',imgs:[img('q2t')],
+   paths:[['입력','표','Ctrl+N, T'],['표 전체 블록','F5 세 번']],
+   steps:[
+    {t:`1쪽 <b>2.</b> 아래 줄 클릭 → ${K('Ctrl+N, T')} → <b>5줄 · 6칸 · 글자처럼 취급 ✓</b> → 만들기`,b:[D('표 만들기',[['줄 수','5'],['칸 수','6'],['글자처럼 취급',ON+' 켜기']],{btn:'만들기'})]},
+    {t:`표 안에서 ${K('Tab')}으로 옮기며 내용 입력 (오른쪽 <b>합계 열은 비우기</b>)`,b:[hwpTable(T,false),warn(T.q2.quirk)]},
+    {t:`표 안에서 ${K('F5')} 세 번(전체 선택) → 글꼴 <b>돋움 · 10pt</b> · 가운데 정렬(${K('Ctrl+Shift+C')})`,b:[]},
+    {t:`숫자 칸과 빈 합계 칸만 드래그 → 오른쪽 정렬(${K('Ctrl+Shift+R')})`,b:[note('왼쪽 첫 열(연도/구분)과 1줄 제목은 <b>가운데</b>, 숫자 칸만 <b>오른쪽</b>이에요.')]}],
+   tip:'한글 표에서 이동은 <b>Tab</b>! 마지막 칸에서 Tab을 누르면 줄이 늘어나니 주의해요.',
+   help:[['표가 문단 옆으로 떠 다녀요','표 테두리 우클릭 → 개체 속성 → <b>글자처럼 취급</b>을 켜요.'],['한글 표에 한 번에 붙여넣었더니 한 칸에 다 들어갔어요','한글 표는 엑셀과 달라요. '+K('Ctrl+Z')+' 후 표 안에서 Tab으로 직접 입력해요.']]});
+
+  add({id:'tsum',w:1,icon:'➕',title:'2번 블록 합계 · 캡션',sub:`합계 3줄(${sums}) · 캡션 표 위 오른쪽`,imgs:[img('q2t')],
+   paths:[['셀 블록 우클릭','블록 계산식','블록 합계','Ctrl+Shift+S'],['표 테두리 우클릭','캡션 넣기','Ctrl+N, C']],
+   steps:[
+    {t:`첫 데이터 줄의 <b>첫 숫자 칸부터 빈 합계 칸까지</b> 드래그 → ${K('Ctrl+Shift+S')}`,b:[hwpTable(T,true),note(`올바른 합계: <b>${sums}</b> (합계 결과 보기 버튼으로 바로 비교해 보세요!)`)]},
+    {t:'둘째 줄, 셋째 줄도 같은 방법으로 블록 합계 (<b>마지막 줄은 빼기!</b>)',b:[warn('마지막 줄(4번째 데이터 행) 합계 칸은 합계를 넣지 않고 다음 단계에서 대각선(X)을 그려요.')]},
+    {t:`표 테두리 클릭 → ${K('Ctrl+N, C')} (캡션 넣기) → 표 속성 <b>여백/캡션</b>에서 위치 <b>위</b>`,b:[D('개체 속성 › 여백/캡션',[['캡션 위치','위']])]},
+    {t:`“표 1”을 지우고 <b>${esc(T.q2.title+T.q2.unit)}</b> 입력 → 돋움 10pt · 오른쪽 정렬(${K('Ctrl+Shift+R')}) → ${K('Shift+Esc')}`,b:[cbox('캡션 글자',T.q2.title+T.q2.unit)]}],
+   tip:'합계는 <b>첫 열(연도·구분) 빼고 숫자 칸부터</b> 잡아야 해요! 안 그러면 숫자가 엉뚱하게 커져요.',
+   help:[['Ctrl+Shift+S를 눌렀는데 저장 창이 떠요','셀 블록이 풀린 상태예요. 마우스로 첫 숫자~합계 칸을 다시 회색 블록 잡은 뒤 눌러요.'],['합계에 2021까지 더해졌어요','첫 열(2021년)까지 같이 블록한 거예요. 숫자 칸부터 다시 드래그!']]});
+
+  add({id:'tline',w:1,icon:'🔲',title:'2번 이중선 · 노랑 · 대각선',sub:'바깥·1줄 아래·1열 오른쪽 이중 실선 · 노랑 20칸 · X',imgs:[img('q2t')],
+   paths:[['셀 블록','셀 테두리/배경','L']],
+   steps:[
+    {t:`표 전체(${K('F5')} 세 번) → ${K('L')} → 테두리: <b>이중 실선</b> → <b>바깥쪽 모두</b> → 설정`,b:[D('셀 테두리/배경 › 테두리',[['종류','이중 실선 ═'],['적용 위치','바깥쪽 (네 방향)']],{tabs:['테두리','배경','대각선'],on:['테두리']})]},
+    {t:`1줄(제목 줄)만 블록 → ${K('L')} → <b>이중 실선</b> → <b>아래쪽</b> → 설정`,b:[]},
+    {t:`1열(첫 세로줄)만 블록 → ${K('L')} → <b>이중 실선</b> → <b>오른쪽</b> → 설정`,b:[]},
+    {t:`<b>1~4줄 × 1~5칸(노란 20칸)</b>만 블록 → ${K('L')} → 배경 탭 → 색 채우기 면 색 <b>노랑</b>`,b:[D('셀 테두리/배경 › 배경',[['채우기','색 · 면 색 노랑 (255,255,0)',SW.yellow]],{tabs:['테두리','배경','대각선'],on:['배경']}),note('<b>합계 열과 맨 아래 줄</b>은 흰색 그대로 둬요!')]},
+    {t:`오른쪽 맨 아래 빈 칸 하나만 ${K('F5')} → ${K('L')} → <b>대각선</b> 탭 → 두 방향 대각선 모두 클릭 → 설정`,b:[]}],
+   tip:'선 <b>종류(이중 실선)를 먼저</b> 고르고, 그다음 위치 단추를 눌러야 바뀌어요!',
+   help:[['여러 칸에 X가 생겼어요',`${K('Ctrl+Z')} 후 오른쪽 맨 아래 한 칸만 클릭 → ${K('F5')} 한 번 → ${K('L')}.`],['합계 칸까지 노랑을 칠했어요','합계 칸만 블록 → '+K('L')+' → 배경 → <b>채우기 없음</b>.']]});
+
+  add({id:'ch1',w:1,icon:'📊',title:'2번 차트 · 제목',sub:`노란 20칸 → 묶은 세로 막대형 · ${T.q2.title}`,imgs:[img('q2c')],
+   paths:[['노란 20칸 블록','우클릭','차트 만들기'],['차트 클릭','차트 디자인','차트 구성 추가']],
+   steps:[
+    {t:'표에서 <b>노란 칸(1~4줄 × 1~5칸)만</b> 정확히 블록',b:[note('<b>노란 칸 = 차트 데이터 범위</b>예요. 마지막 줄과 합계 열은 절대 넣지 않아요!')]},
+    {t:'블록 위 우클릭 → <b>차트 만들기</b> (묶은 세로 막대형 확인, 데이터 창은 닫기)',b:[paths(['노란 20칸 블록','우클릭','차트 만들기'])]},
+    {t:'차트를 <b>표 아래</b>로 옮기고, 1쪽 안에 들어오도록 표 너비와 비슷하게 크기 조절',b:[note('차트 속성의 <b>글자처럼 취급</b>을 켜고 표 아래 줄에 두면 위치가 안정적이에요.')]},
+    {t:`차트 제목 클릭 → <b>${esc(T.q2.title)}</b> 입력 → 글꼴 <b>굴림 · 진하게 · 12pt</b>`,b:[cbox('차트 제목',T.q2.title)]},
+    {t:'제목 더블클릭(개체 속성) → 채우기 <b>하양</b> · 선 <b>실선(검정)</b> · 그림자 <b>바깥쪽 대각선 오른쪽 아래</b>',b:[D('차트 제목 속성',[['글꼴','굴림 · 12pt · 진하게'],['채우기','단색 · 밝은 색 하양',SW.white],['선','실선 · 검정',SW.black],['그림자','바깥쪽 · 대각선 오른쪽 아래']])]}],
+   tip:'차트 제목에는 <b>(단위)를 쓰지 않아요!</b> 단위는 다음 단계에서 왼쪽 축 제목에 넣어요.',
+   help:[['막대 아래에 연도/연령 대신 항목 이름이 나와요','차트 클릭 → 차트 디자인 › <b>행/열 전환</b>(줄/칸 전환)을 누르면 바로 바뀌어요!'],['차트가 2쪽으로 넘어갔어요','차트 높이를 살짝 줄여서 반드시 <b>1쪽 안</b>에 넣어요.']]});
+
+  add({id:'ch2',w:1,icon:'📏',title:'2번 차트 축 · 범례',sub:`축 ${axMin}~${axMax} (단위 ${axStep}) · 굴림 10pt`,imgs:[img('q2c')],
+   paths:[['차트 디자인','차트 구성 추가','축 제목','기본 세로'],['요소 더블클릭','개체 속성']],
+   steps:[
+    {t:`차트 디자인 › 차트 구성 추가 › 축 제목 › <b>기본 세로</b> → <b>${esc(T.q2.unit)}</b> 입력`,b:[cbox('세로 축 제목',T.q2.unit)]},
+    {t:'축 제목 더블클릭 → 크기 및 속성 › 글자 방향 <b>가로</b>',b:[D('축 제목 · 축 · 범례 설정',[['세로 축 제목',esc(T.q2.unit)+' · 글자 방향 가로'],['값 축 범위',`${axMin} ~ ${axMax} · 주 눈금선 단위 ${axStep}`],['가로 눈금선',OFF+' 클릭 후 Delete로 지우기'],['범례','오른쪽 · 선 실선(검정)'],['전체 글꼴 (제목 외)','굴림 · 보통 · 10pt']])]},
+    {t:`왼쪽 세로 축 숫자 더블클릭 → 최소 <b>${axMin}</b> · 최대 <b>${axMax}</b> · 주 단위 <b>${axStep}</b>`,b:[note(T.id==='C'?'<b>C형 주의!</b> 축 숫자가 10,000처럼 쉼표가 보이면 축 표시 형식에서 쉼표를 없애 <b>10000</b>으로 맞춰요!':'출력형태와 숫자가 이미 같으면 그대로 둬요.')]},
+    {t:'가로 눈금선 클릭 → <b>Delete</b> (없애기) · 범례 오른쪽 배치 + 테두리 실선',b:[]},
+    {t:'제목 빼고 나머지 요소(가로 축 · 세로 축 · 축 제목 · 범례)를 <b>하나씩</b> 굴림 · 보통 · 10pt로 맞추기',b:[]}],
+   tip:'한글 차트는 글꼴이 한꺼번에 안 바뀔 수 있어요. <b>축 · 축 제목 · 범례를 하나씩</b> 확인해요!',
+   help:[['축 제목이 세로로 누워 있어요','축 제목 더블클릭 → 오른쪽 속성 창 › <b>크기 및 속성</b> › 글자 방향 <b>가로</b>.'],['세로축 선이 안 보여요','세로 축 더블클릭 → 선 탭에서 <b>실선(검정)</b>을 켜요.']],
+   stamp:'1쪽 완료',next:'1쪽 완료! 2쪽으로 →'});
+
+  /* w=2 2쪽 기능평가 II (150점) */
+  add({id:'eq',w:2,icon:'🧮',title:'3번 수식 2개 (40점)',sub:'수식 (1), (2) — 하나에 20점씩!',imgs:[img('q3')],
+   paths:[['입력','수식','Ctrl+N, M'],['넣고 본문으로 나오기','Shift+Esc']],
+   steps:[
+    {t:`2쪽 <b>3.</b> 아래 줄에 본문으로 <b>(1) </b> 입력 → ${K('Ctrl+N, M')} 열기`,b:[note('번호 <b>(1)</b>, <b>(2)</b>는 수식 편집기 안이 아니라 <b>본문</b>에 먼저 쳐요!')]},
+    {t:`수식 편집기 <b>아래쪽 스크립트 칸</b>에 수식 (1) 입력 → 위쪽 미리 보기 확인 → ${K('Shift+Esc')}`,b:[eqBox(T,0)]},
+    {t:`본문에서 ${K('Tab')} 2~3번 띄우고 <b>(2) </b> 입력 → ${K('Ctrl+N, M')}`,b:[]},
+    {t:`수식 (2) 입력 → 미리 보기와 문제지 비교 → ${K('Shift+Esc')}`,b:[eqBox(T,1)]}],
+   tip:'수식을 고칠 때는 수식을 <b>더블클릭</b>! 다 쓰고 나올 때는 <b>Shift+Esc</b>!',
+   help:[['B형 ≒ 기호가 어디 있어요?','명령어가 <b>image</b>예요! approx는 ≈(물결 두 개)라 달라요.'],['A형 Δ가 소문자 δ로 나와요','<b>DELTA</b>를 모두 대문자로 써야 세모 Δ가 나와요.'],['분모가 이상하게 묶였어요','중괄호 <b>{ }</b> 짝을 확인해요. {분자} over {분모} 형식이에요.']]});
+
+  add({id:'shape',w:2,icon:'🟥',title:'4번 큰 도형 3개',sub:`배경(${T.q4.outer}) → 빨강 제목(반원) → 중간(${mw}×${mh} ${mc})`,imgs:[img('q4')],
+   paths:[['입력','도형','직사각형'],['입력','글상자'],['도형 테두리 더블클릭','개체 속성']],
+   steps:[
+    {t:`2쪽 <b>4.</b> 아래에 <b>큰 배경 사각형</b>: 130×145mm · 모서리 <b>${T.q4.outer}</b> · 임의 면 색`,b:[drawMap(T,2,false),warn(T.q4.logoNote)]},
+    {t:`위쪽 <b>빨강 글상자</b>: 100×17mm · 모서리 <b>반원</b> · 면 색 <b>빨강</b>`,b:[D('제목 글상자 개체 속성',[['#기본'],['너비 × 높이','100mm × 17mm (크기 고정 ✓)'],['#선'],['사각형 모서리 곡률','반원'],['#채우기'],['면 색','빨강 (255,0,0)',SW.red],['#글상자'],['세로 정렬','가운데']]),cbox('제목 글상자 글자',T.q4.banner)]},
+    {t:`글자 입력 → <b>궁서 · 22pt · 하양</b> · 수평 가운데(${K('Ctrl+Shift+C')})`,b:[]},
+    {t:`<b>중간 사각형</b>: <b>${mw}×${mh}mm</b> · 모서리 <b>${mc}</b> · 배경과 다른 임의 면 색`,b:[D('중간 사각형 개체 속성',[['너비 × 높이',`${mw}mm × ${mh}mm`],['모서리 곡률',mc],['면 색','배경·빨강과 다른 임의 색']])]}],
+   tip:'<b>가장 뒤에 있는 큰 배경부터</b> 순서대로 그리면 도형이 가려지지 않아 편해요!',
+   help:[['둥근 모양/반원이 어디 있어요?','도형 테두리 더블클릭 → <b>선</b> 탭 → 사각형 모서리 곡률.'],['글상자 세로 가운데 정렬이 안 돼요','개체 속성 → <b>글상자</b> 탭 → 세로 정렬 <b>가운데</b>.']]});
+
+  add({id:'deco',w:2,icon:'✨',title:'4번 글맵시 · 로고 그림',sub:`글맵시(${T.q4.art}) + 로고3.jpg (회색조)`,imgs:[img('q4')],
+   paths:[['입력','글맵시'],['입력','그림','Ctrl+N, I'],['개체 속성','P']],
+   steps:[
+    {t:`<b>입력 › 글맵시</b> → 내용 <b>${esc(T.q4.art)}</b> · 글꼴 <b>굴림</b> · 모양 <b>육각형</b> → 설정`,b:[D('글맵시 만들기',[['내용',esc(T.q4.art)],['글꼴','굴림'],['글맵시 모양','육각형']])]},
+    {t:`글맵시 더블클릭 → <b>40×40mm</b> · 배치 <b>글 앞으로</b> · 채우기 면 색 <b>파랑</b>`,b:[D('글맵시 개체 속성',[['너비 × 높이','40mm × 40mm'],['본문과의 배치','글 앞으로'],['면 색','파랑 (0,0,255)',SW.blue]])]},
+    {t:`${K('Ctrl+N, I')} → <b>로고3.jpg</b> 선택 · <b>문서에 포함 ✓</b> → 넣기`,b:[`<div class="dls">${DL_PICS.split('\n')[0]}</div>`,warn('<b>문서에 포함</b> 체크가 빠지면 채점 PC에서 그림이 안 보여 감점돼요!')]},
+    {t:'로고 더블클릭 → <b>50×35mm</b> · 배치 <b>글 앞으로</b> · 그림 탭 <b>회색조</b>',b:[D('그림 개체 속성',[['너비 × 높이','50mm × 35mm'],['본문과의 배치','글 앞으로'],['그림 효과','회색조']])]},
+    {t:'글맵시와 로고를 출력형태 위치에 배치 (하이퍼링크는 3쪽 책갈피 만든 뒤 연결해요!)',b:[note(T.q4.logoNote)]}],
+   tip:'글맵시나 그림이 안 보인다고 또 넣지 마세요! 배치를 <b>글 앞으로</b> 바꾸면 바로 나타나요.',
+   help:[['글맵시가 도형 뒤에 숨었어요','도형 위가 아니라 빈 곳에서 클릭하거나, 배치를 <b>글 앞으로</b> + 순서 <b>맨 앞으로</b>.'],['하이퍼링크는 지금 안 해요?','연결할 <b>책갈피</b>가 3쪽 제목에 있어서 3쪽 제목을 만든 직후 바로 돌아와 연결해요!']]});
+
+  add({id:'rows',w:2,icon:'🔢',title:'4번 번호 3줄 · 점선 글상자',sub:`사각형(${rw}×${rh} ${side}) + 원(15×15) + 글상자 3개`,imgs:[img('q4')],
+   paths:[['입력','도형','직사각형 / 타원'],['타원 우클릭','도형 안에 글자 넣기'],['복사','Ctrl+드래그']],
+   steps:[
+    {t:`1번 줄 <b>작은 직사각형</b> 그리기: <b>${rw}×${rh}mm</b> · 하양 제외한 임의 면 색`,b:[drawMap(T,4,true),bad('<b>4번 문제는 절대 묶기 금지!</b> 도형을 묶으면 110점 전체가 0점 처리돼요!'),note(T.q4.rectTip)]},
+    {t:'<b>타원</b> 그리기: <b>15×15mm</b> · 면 색 <b>하양</b> → 우클릭 <b>도형 안에 글자 넣기</b> → <b>1</b> (궁서 · 20pt · 가운데)',b:[D('번호 타원',[['크기','15mm × 15mm · 면 색 하양',SW.white],['글꼴 · 정렬','궁서 · 20pt · 수평/수직 가운데']])]},
+    {t:'오른쪽 <b>점선 글상자</b>: 선 종류 <b>점선 또는 파선</b> · 면 색 <b>색 없음</b> · 돋움 18pt · 수평/수직 가운데',b:[D('점선 글상자',[['선 종류','점선 또는 파선'],['면 색','색 없음 (투명)'],['글꼴 · 정렬','돋움 · 18pt · 수평/수직 가운데']])]},
+    {t:`${K('Shift')}로 1번 줄 3개(사각형·타원·글상자)를 함께 선택 → ${K('Ctrl+Shift')}+아래로 드래그해 2번·3번 줄 복사`,b:[]},
+    {t:'2번·3번 줄의 <b>숫자(2, 3) · 글상자 문구 · 작은 사각형 색(3개 모두 다르게!)</b> 수정',b:[warn('복사하면 작은 사각형 색이 똑같아요! 조건이 “서로 다르게”이므로 3개 색을 꼭 다르게 바꿔요.')]}],
+   tip:'<b>묶지 않고도 Shift 클릭</b>으로 여러 개를 한꺼번에 복사·이동할 수 있어요!',
+   help:[['실수로 개체 묶기를 눌렀어요','묶인 도형 우클릭 → <b>개체 풀기</b>를 꼭 눌러 풀어 주세요.'],['원이 사각형 뒤에 가렸어요','타원 우클릭 → 순서 → <b>맨 앞으로</b>.']],
+   stamp:'2쪽 완료',next:'2쪽 완료! 3쪽으로 →'});
+
+  /* w=3 3쪽 문서작성 능력평가 (200점) */
+  add({id:'head',w:3,icon:'📰',title:'3쪽 머리말 · 제목 · 책갈피',sub:`머리말(${T.doc.head}) · 덧말(${T.doc.ruby}) · 책갈피(${T.doc.bookmark})`,imgs:[img('p3a')],
+   paths:[['쪽','머리말/꼬리말','Ctrl+N, H'],['입력','덧말 넣기'],['입력','책갈피','Ctrl+K, B']],
+   steps:[
+    {t:`3쪽 클릭 → ${K('Ctrl+N, H')} → 머리말 · 양 쪽 → <b>${esc(T.doc.head)}</b> 입력 → 돋움 10pt 오른쪽 정렬 → ${K('Shift+Esc')}`,b:[cbox('머리말',T.doc.head),D('머리말',[['종류 / 위치','머리말 · 양 쪽'],['글꼴 · 정렬','돋움 · 10pt · 오른쪽 정렬']])]},
+    {t:`3쪽 첫 줄에 제목 <b>${esc(T.title)}</b> 입력 → 굴림 · 18pt · 진하게 · 가운데 정렬`,b:[cbox('문서 제목',T.title)]},
+    {t:`제목 전체 블록 → <b>입력 › 덧말 넣기</b> → 덧말 <b>${esc(T.doc.ruby)}</b> · 위치 <b>위</b> → 넣기`,b:[cbox('덧말',T.doc.ruby),D('덧말 넣기',[['본말',esc(T.title)],['덧말',esc(T.doc.ruby)],['위치','위']],{btn:'넣기'})]},
+    {t:`제목 <b>맨 앞</b>에 커서 클릭 → ${K('Ctrl+K, B')} → 책갈피 이름 <b>${esc(T.doc.bookmark)}</b> → 넣기`,b:[D('책갈피',[['책갈피 이름',esc(T.doc.bookmark)]],{btn:'넣기'}),warn(`책갈피 이름은 긴 제목이 아니라 지시선의 짧은 이름 <b>${esc(T.doc.bookmark)}</b>이에요!`)]}],
+   tip:'머리말 편집이 끝나면 꼭 <b>Shift+Esc</b>로 본문으로 나와요!',
+   help:[['1·2쪽에도 머리말이 보여요','2→3쪽을 구역 나누기가 아니라 쪽 나누기로 나눈 경우예요. 1·2쪽에서 쪽 › 감추기 › 머리말을 켜거나, 3쪽 앞에서 구역 나누기를 해요.'],['책갈피 창에 제목이 자동으로 들어가 있어요','그걸 지우고 <b>'+esc(T.doc.bookmark)+'</b>을 직접 쳐요.']]});
+
+  add({id:'link',w:3,icon:'🔗',title:'2쪽 로고에 하이퍼링크',sub:`로고3 클릭 → 3쪽 책갈피(${T.doc.bookmark})로 이동`,imgs:[img('q4')],
+   paths:[['2쪽 로고 클릭','입력','하이퍼링크','Ctrl+K, H']],
+   steps:[
+    {t:'잠깐 <b>2쪽</b>으로 올라가서 4번의 <b>로고3 그림</b> 클릭',b:[]},
+    {t:`${K('Ctrl+K, H')} → 연결 대상 <b>한글 문서 › 현재 문서 › ${esc(T.doc.bookmark)}</b> 선택 → 넣기`,b:[D('하이퍼링크',[['연결 대상','한글 문서 (현재 문서)'],['책갈피',esc(T.doc.bookmark)]],{btn:'넣기'})]},
+    {t:'로고를 한 번 클릭했을 때 3쪽 제목으로 점프하면 성공! (다시 3쪽으로 이동)',b:[good('책갈피를 먼저 만들고 하이퍼링크를 걸어야 목록에 이름이 딱 떠요!')]}],
+   tip:'하이퍼링크를 건 뒤 로고를 수정하려면 클릭 말고 <b>우클릭</b>해야 선택돼요.',
+   help:[['책갈피 목록이 비어 있어요','바로 앞 단계(머리말·제목·책갈피)의 ④번에서 책갈피를 먼저 만들어야 해요.']]});
+
+  add({id:'body',w:3,icon:'⌨️',title:'3쪽 본문 · 첫 글자 장식 · 한자',sub:`첫 글자 ‘${firstChar}’ 크게 · 한자 2개(${hanjas.map(x=>x[0]).join(', ')})`,imgs:[img('p3a')],
+   paths:[['서식','문단 첫 글자 장식'],['입력','한자 입력','한자로 바꾸기','F9']],
+   steps:[
+    {t:'3쪽 제목 아래 빈 줄 하나 두고 본문 1문단·2문단 입력 (연습 때는 아래 원문 복사 가능)',b:[docBody(T)]},
+    {t:`1문단 아무 곳이나 클릭(블록 X) → <b>서식 › 문단 첫 글자 장식</b> → <b>2줄 · 궁서 · 면 색 노랑</b>`,b:[D('문단 첫 글자 장식',[['모양','2줄'],['글꼴','궁서'],['면 색','노랑 (255,255,0)',SW.yellow]])]},
+    {t:`첫 번째 단어 <b>${esc(hanjas[0][0])}</b> 블록 → ${K('F9')} → <b>${esc(hanjas[0][1])}</b> 선택 · 형식 <b>한글(漢字)</b> → 바꾸기`,b:[D('한자로 바꾸기',[['바꿀 한자',`${esc(hanjas[0][0])}(${esc(hanjas[0][1])})`],['입력 형식','한글(漢字)']],{btn:'바꾸기'})]},
+    {t:`두 번째 단어 <b>${esc(hanjas[1][0])}</b> 블록 → ${K('F9')} → <b>${esc(hanjas[1][1])}</b> · 형식 <b>한글(漢字)</b> → 바꾸기`,b:[]},
+    {t:'2문단 맨 앞에 스페이스 2칸(또는 문단 모양 첫 줄 들여쓰기 10pt)',b:[]}],
+   tip:'줄 끝에서 절대 <b>Enter 치지 마세요!</b> 문단이 끝날 때만 Enter 한 번!',
+   help:[['한글이 사라지고 한자만 남았어요',`${K('Ctrl+Z')} 후 ${K('F9')} 창 아래 입력 형식을 <b>한글(漢字)</b>로 바꿔요.`],['첫 글자 장식이 안 눌려요','글자를 드래그하지 말고 1문단 안에 커서만 클릭한 상태에서 열어요.']]});
+
+  add({id:'note',w:3,icon:'📝',title:'3쪽 각주 넣기',sub:`‘${T.doc.p2[1]}’ 뒤에 ㉠ · 구분선 5cm`,imgs:[img('p3a'),img('p3b')],
+   paths:[['입력','주석','각주','Ctrl+N, N'],['주석 탭','각주/미주 모양']],
+   steps:[
+    {t:`2문단에서 <b>${esc(T.doc.p2[1])}</b> 단어 바로 뒤에 커서 클릭`,b:[warn(T.doc.footTip)]},
+    {t:`${K('Ctrl+N, N')} (각주 넣기) → 위쪽 <b>주석</b> 탭 › <b>각주/미주 모양</b> 클릭`,b:[D('각주/미주 모양',[['번호 모양','㉠, ㉡, ㉢, …'],['뒤 장식 문자','비우기 (괄호 ) 지우기)'],['구분선 길이','5cm']])]},
+    {t:`아래 각주 칸에 내용 입력 → ${K('Shift+Esc')}로 본문 복귀`,b:[cbox('각주 내용',T.doc.foot),`<div class="docbox"><div class="footpreview">㉠ ${esc(T.doc.foot)}</div></div>`]}],
+   tip:'㉠은 직접 문자표로 치지 않고 꼭 <b>각주 기능 + 번호 모양</b>으로 만들어요!',
+   help:[['㉠) 처럼 뒤에 괄호가 붙어요','각주/미주 모양 → <b>뒤 장식 문자</b> 칸의 <b>)</b>를 지우고 설정해요.'],['㉮가 나왔어요','번호 모양 목록에서 <b>㉠, ㉡, ㉢</b> 줄을 골라요.']]});
+
+  add({id:'pic',w:3,icon:'🖼️',title:'3쪽 그림 자르기 · 배치',sub:'그림4.jpg 오른쪽 위만 자르기 · 40×40mm · 왼쪽 여백 2mm',imgs:[img('p3a')],
+   paths:[['입력','그림','Ctrl+N, I'],['그림 탭','자르기'],['개체 속성','P']],
+   steps:[
+    {t:`1문단 옆에 ${K('Ctrl+N, I')} → <b>그림4.jpg</b> · <b>문서에 포함 ✓</b> → 넣기`,b:[`<div class="dls">${DL_PICS.split('\n')[1]}</div>`]},
+    {t:'그림 클릭 → 위쪽 <b>그림</b> 탭 › <b>자르기</b> → 검은 테두리를 끌어 <b>오른쪽 위 그림(길과 사람들)</b>만 남기기',b:[warn('<b>자르기를 먼저, 크기 40×40은 나중!</b> 크기를 먼저 바꾸고 자르면 크기가 줄어들어요.')]},
+    {t:`그림 더블클릭(${K('P')}) → <b>40×40mm</b> · 크기 고정 ✓ · 배치 <b>어울림</b> · 바깥 여백 <b>왼쪽만 2mm</b>`,b:[D('그림 개체 속성',[['#기본'],['너비 × 높이','40mm × 40mm (크기 고정 ✓)'],['본문과의 배치','어울림'],['#여백/캡션'],['바깥 여백 왼쪽','2mm (나머지 0mm)']])]},
+    {t:'그림을 1문단 오른쪽 끝으로 끌어 출력형태처럼 글자가 감싸게 배치',b:[]}],
+   tip:'그림4.jpg는 원래 6개 그림이 한 장에 들어 있어요. <b>오른쪽 위 1개만</b> 잘라 써요!',
+   help:[['글자가 그림 뒤로 가려져요','개체 속성 → 본문과의 배치가 <b>어울림</b>인지 확인해요.'],['여백을 네 군데 다 2mm로 했어요','<b>왼쪽만 2mm</b>, 나머지 위·아래·오른쪽은 0mm예요.']]});
+
+  add({id:'num',w:3,icon:'🔖',title:'3쪽 소제목 ① · 문단 번호',sub:`★ 빨강 음영 · 1수준 20pt / 2수준 30pt · 180%`,imgs:[img('p3a')],
+   paths:[['입력','문자표','Ctrl+F10'],['서식','문단 번호 모양'],['한 수준 감소','Ctrl+Num＋']],
+   steps:[
+    {t:`본문 아래 빈 줄 두고 ${K('Ctrl+F10')}으로 <b>★</b> 넣고 소제목 입력 → 전체 굴림 18pt`,b:[docSub1(T)]},
+    {t:`<b>★와 띄어쓰기 빼고 글자만</b> 블록 → ${K('Alt+L')} → 글자 색 <b>하양</b> · 음영 색 <b>빨강</b>`,b:[D('글자 모양 (소제목 ① 글자만)',[['글꼴 · 크기','굴림 · 18pt'],['글자 색','하양',SW.white],['음영 색','빨강 (255,0,0)',SW.red]])]},
+    {t:'아래 6줄(번호 없이 내용만) 입력 → 6줄 전체 블록 → <b>서식 › 문단 번호 모양</b> → 비슷한 모양 고르고 <b>사용자 정의</b>',b:[D('문단 번호 사용자 정의',[['#1수준'],['번호 모양 / 서식','1, 2, 3 · ^1.'],['너비 · 정렬','20pt · 오른쪽'],['#2수준'],['번호 모양 / 서식','①, ②, ③ · ^2 (점 . 지우기!)'],['너비 · 정렬','30pt · 오른쪽']])]},
+    {t:`① ②가 될 줄들(2·3번째, 5·6번째 줄)을 각각 블록 → 서식 › <b>한 수준 감소</b> (또는 ${K('Ctrl+Num＋')})`,b:[]},
+    {t:'6줄 전체 블록 → <b>줄 간격 180%</b> 적용 (다음 줄로 내려가면 문단 번호 끄기!)',b:[]}],
+   tip:'2수준 번호 서식의 <b>점(.)을 꼭 지워요!</b> 안 지우면 <b>①.</b> 처럼 점이 붙어요.',
+   help:[['노트북이라 숫자 키패드 +가 없어요','상단 <b>서식</b> 도구 상자나 메뉴의 <b>한 수준 감소</b> 단추를 누르면 똑같이 돼요.'],['다음 줄에도 3. 이 자동으로 붙어요','그 줄에서 서식 도구 상자의 <b>문단 번호</b> 단추를 한 번 눌러 꺼요.']]});
+
+  add({id:'tbl3',w:3,icon:'🌈',title:'3쪽 소제목 ② · 표',sub:`기울임 · 강조점 ${T.doc.dotCount}글자 · 병합 표 · 그러데이션`,imgs:[img('p3b')],
+   paths:[['글자 모양','확장 탭','강조점','Alt+L'],['셀 합치기','M'],['셀 테두리/배경','L']],
+   steps:[
+    {t:`★ 소제목 ② 입력 → 굴림 18pt, <b>★ 빼고 글자만</b> 기울임`,b:[docTable(T)]},
+    {t:`강조점 단어(<b>${esc(T.doc.h2[1])}</b>, <b>${esc(T.doc.h2[3])}</b>)를 <b>띄어쓰기 빼고 단어마다</b> 블록 → ${K('Alt+L')} › 확장 탭 › 강조점 <b>빈 동그라미(°)</b>`,b:[D('글자 모양 › 확장',[['강조점','빈 동그라미 (°)'],['확인','점 개수가 정확히 '+T.doc.dotCount+'개인지 세기!']],{tabs:['기본','확장','테두리/배경'],on:['확장']})]},
+    {t:`${K('Ctrl+N, T')} → <b>${T.doc.grid.length}줄 · ${T.doc.grid[0].length}칸</b> 표 만들기 → 셀 합치기(${K('M')}) → 내용 입력 (위 미리 보기 칸을 누르면 복사돼요!)`,b:[]},
+    {t:`표 전체(${K('F5')} 세 번) → 돋움 10pt · 가운데 정렬 → ${K('L')}에서 <b>왼쪽·오른쪽 바깥 선 없음</b>, <b>위·아래 바깥과 1줄 아래 이중 실선</b>`,b:[D('3쪽 표 테두리',[['바깥 왼쪽 · 오른쪽','선 없음'],['바깥 위 · 아래','이중 실선 ═'],['1줄 아래','이중 실선 ═']],{tabs:['테두리','배경'],on:['테두리']})]},
+    {t:`1줄만 블록 → ${K('L')} › 배경 › <b>그러데이션</b>: 유형 <b>가로</b> · 시작 색 <b>노랑</b> · 끝 색 <b>하양</b>`,b:[D('1줄 셀 배경 › 그러데이션',[['유형','가로'],['시작 색','노랑 (255,255,0)',SW.yellow],['끝 색','하양 (255,255,255)',SW.white]],{tabs:['테두리','배경'],on:['배경']})]}],
+   tip:`강조점은 <b>빈칸 위에 찍히면 감점!</b> 점 개수가 딱 <b>${T.doc.dotCount}개</b>인지 세어 봐요.`,
+   help:[['그러데이션이 좌우로 흐려져요','유형이 세로예요. <b>가로</b>로 바꾸면 위가 노랑, 아래가 하양이 돼요.'],['표가 4쪽으로 밀려 내려갔어요','표 전체를 블록하고 '+K('Ctrl+↑')+'로 행 높이를 살짝 줄여요.']]});
+
+  add({id:'foot',w:3,icon:'🔢',title:'3쪽 기관명 · 쪽 번호',sub:`${T.doc.org} · 쪽 번호 4로 시작 → ${T.doc.page[1]}`,imgs:[img('p3b')],
+   paths:[['쪽','쪽 번호 매기기','Ctrl+N, P'],['쪽','새 번호로 시작'],['쪽','감추기']],
+   steps:[
+    {t:`표 아래 빈 줄 두고 기관명 <b>${esc(T.doc.org)}</b> 입력`,b:[cbox('기관명',T.doc.org)]},
+    {t:`기관명 블록 → ${K('Alt+L')}: <b>굴림 · 24pt · 진하게 · 장평 105%</b> · 오른쪽 정렬(${K('Ctrl+Shift+R')})`,b:[D('기관명 글자 모양',[['글꼴 · 크기 · 속성','굴림 · 24pt · 진하게'],['장평','105%'],['정렬','오른쪽 정렬']])]},
+    {t:`3쪽에서 ${K('Ctrl+N, P')} → 번호 위치 <b>오른쪽 아래</b> · 번호 모양 <b>${T.doc.page[0]}</b> · <b>줄표 넣기 ☐ 끄기</b> → 넣기`,b:[D('쪽 번호 매기기',[['번호 위치','오른쪽 아래'],['번호 모양',T.doc.page[0]],['줄표 넣기',OFF+' 끄기']],{btn:'넣기'})]},
+    {t:`<b>쪽 › 새 번호로 시작</b> → 번호 종류 <b>쪽 번호</b> · 시작 번호 <b>4</b> → 넣기 → 오른쪽 아래 <b>${T.doc.page[1]}</b> 확인!`,b:[D('새 번호로 시작',[['번호 종류','쪽 번호'],['시작 번호','4 (결과: '+T.doc.page[1]+')']],{btn:'넣기'}),good(`<b>${T.doc.page[1]}</b>는 직접 치지 않고, <b>${T.doc.page[0]}</b> 모양의 4번째 글자로 자동으로 나와야 정답이에요!`)]},
+    {t:'1쪽과 2쪽에 쪽 번호가 안 나오는지 확인 (보이면 각 쪽에서 <b>쪽 › 감추기 › 쪽 번호 ✓</b>)',b:[]}],
+   tip:`결과가 <b>${T.doc.page[1]}</b>인지 꼭 확인! C / ③ / 다가 나오면 시작 번호 4를 안 넣은 거예요.`,
+   help:[['- '+T.doc.page[1]+' - 처럼 양옆에 줄이 생겼어요',`${K('Ctrl+N, P')}에서 <b>줄표 넣기</b> 체크를 꺼요.`],['1쪽과 2쪽에도 쪽 번호가 생겼어요','1쪽 클릭 → <b>쪽 › 감추기 › 쪽 번호 ✓</b> → 설정. 2쪽에서도 한 번 더!']],
+   stamp:'3쪽 완료',next:'3쪽 완료! 최종 점검 →'});
+
+  /* w=4 마무리 */
+  add({id:'end',w:4,icon:'🏁',title:'마무리 점검',sub:'3쪽 · 묶기 금지 · 하이퍼링크 · 저장 · 전송',imgs:[img('p1'),img('p2'),img('p3')],
+   paths:[['파일','미리 보기'],['파일','저장','Ctrl+S']],
+   steps:[
+    {t:'문서 전체가 딱 <b>3쪽</b>인지 확인 (4쪽이 생겼으면 3쪽 빈 줄·표 높이 줄이기)',b:[pageMap(T,0)]},
+    {t:'2쪽 4번 도형 중 원 하나를 눌렀을 때 <b>원 하나만 선택</b>되는지 확인 (묶여 있으면 0점!)',b:[bad('묶여 있으면 반드시 우클릭 → <b>개체 풀기</b>!')]},
+    {t:`2쪽 로고를 눌렀을 때 3쪽 제목(<b>${esc(T.title)}</b>)으로 이동하는지 확인`,b:[]},
+    {t:'로고3.jpg, 그림4.jpg 모두 <b>문서에 포함</b>으로 넣었는지 떠올려 점검',b:[]},
+    {t:`${K('Ctrl+S')} 저장(<b>수험번호-성명.hwpx</b>) → 시험장에서는 <b>답안 전송</b>까지!`,b:[]}],
+   tip:'마지막 1분은 <b>저장 → 답안 전송</b>! 저장 안 하고 전송하면 예전 파일이 가요.',
+   help:[['4쪽이 빈 페이지로 생겼어요','3쪽 기관명 뒤 빈 줄을 지우거나, 3쪽 표의 높이를 조금 줄여요.'],['전송이 안 돼요','파일명이 <b>수험번호-성명.hwpx</b>와 정확히 같은지 확인하고 감독 선생님께 말씀드려요.']],
+   extra:'finish',stamp:'완성',next:'🎉 회차 완료!'});
+
+  M.forEach((m,i)=>{if(m.id!=='start'&&m.id!=='end')m.cond=i});
+  return M;
+}
+
+/* ───────── 실전 모의 채점표 (60분 · 500점 = 50+100+40+110+200) ───────── */
+function examItems(T){
+  const [mw,mh,mc]=T.q4.mid,[rw,rh,side]=T.q4.rect,[axMin,axMax,axStep]=T.q2.axis;
+  return [
+    [1,'스타일 이름 · 문단 모양',`이름 ${T.q1.name} · 왼쪽 여백 15pt · 문단 아래 간격 10pt`,20,'style'],
+    [1,'글자 모양','한글 굴림 / 영문 궁서 · 10pt · 장평 95% · 자간 5%',20,'style'],
+    [1,'영문 · 한글 입력 및 적용','두 문단 모두 오타 없이 입력 · 스타일 적용',10,'style'],
+    [2,'표 입력 · 정렬','5×6 · 돋움 10pt · 문자 가운데 · 숫자 오른쪽',15,'tbl'],
+    [2,'블록 합계',`합계 3줄 한글 계산 기능 (${T.q2.rows.slice(0,3).map(r=>fmtN(blockTotal(r,T.q2.dp),T.q2.dp)).join(', ')})`,10,'tsum'],
+    [2,'캡션',`${T.q2.title+T.q2.unit} · 표 위 · 오른쪽 · 돋움 10pt`,10,'tsum'],
+    [2,'선 · 노랑 · 대각선','바깥/1줄 아래/1열 오른쪽 이중선 · 노랑 20칸 · 우하단 X',15,'tline'],
+    [2,'차트 종류 · 범위','묶은 세로 막대형 · 노란 20칸만 사용',15,'ch1'],
+    [2,'차트 제목',`${T.q2.title} · 굴림 진하게 12pt · 하양 · 테두리 · 그림자`,15,'ch1'],
+    [2,'축 · 범례',`세로 축 제목 ${T.q2.unit} 가로 · ${axMin}~${axMax}(${axStep}) · 범례 테두리 · 굴림 10pt`,20,'ch2'],
+    [3,'수식 (1)','수식 편집기로 출력형태와 똑같이 입력',20,'eq'],
+    [3,'수식 (2)','수식 편집기로 출력형태와 똑같이 입력',20,'eq'],
+    [4,'배경 · 중간 사각형',`배경 130×145(${T.q4.outer}) · 중간 ${mw}×${mh}(${mc}) · 서로 다른 색`,20,'shape'],
+    [4,'빨강 제목 글상자',`100×17 · 반원 · 빨강 · 궁서 22pt 하양 (${T.q4.banner})`,15,'shape'],
+    [4,'글맵시',`${T.q4.art} · 육각형 · 40×40 · 굴림 · 파랑 · 글 앞으로`,20,'deco'],
+    [4,'로고 그림','로고3.jpg · 50×35 · 회색조 · 문서에 포함 · 글 앞으로',15,'deco'],
+    [4,'하이퍼링크',`로고3 → 3쪽 책갈피(${T.doc.bookmark}) 이동`,10,'link'],
+    [4,'작은 사각형 + 번호 타원 3줄',`사각형 ${rw}×${rh}(${side}, 색 다르게) · 타원 15×15 하양 궁서 20pt`,15,'rows'],
+    [4,'점선 글상자 3개','점선/파선 · 색 없음 · 돋움 18pt · 수평/수직 가운데 (묶기 금지!)',15,'rows'],
+    [5,'머리말',`${T.doc.head} · 돋움 10pt · 오른쪽 정렬`,10,'head'],
+    [5,'제목 · 덧말 · 책갈피',`${T.title} · 굴림 18pt 진하게 가운데 · 덧말(${T.doc.ruby}) · 책갈피(${T.doc.bookmark})`,25,'head'],
+    [5,'본문 2문단 입력','오타 없이 입력 · 2문단 들여쓰기',30,'body'],
+    [5,'문단 첫 글자 장식 · 한자',`첫 글자 2줄 궁서 노랑 · 한자 2개 한글(漢字)`,15,'body'],
+    [5,'각주',`${T.doc.p2[1]} 뒤 ㉠ · 구분선 5cm`,15,'note'],
+    [5,'그림 자르기','그림4.jpg 오른쪽 위 자르기 · 40×40 · 어울림 · 왼쪽 여백 2mm · 포함',15,'pic'],
+    [5,'소제목 ①',`★ 제외 글자만 굴림 18pt 하양 · 빨강 음영`,10,'num'],
+    [5,'문단 번호','1수준 20pt / 2수준 30pt 오른쪽 정렬 · 줄 간격 180%',20,'num'],
+    [5,'소제목 ②',`★ 제외 굴림 18pt 기울임 · 강조점 ${T.doc.dotCount}글자 (빈칸 제외)`,10,'tbl3'],
+    [5,'문서작성 표',`${T.doc.grid.length}×${T.doc.grid[0].length} · 돋움 10pt 가운데 · 병합 · 좌우 선 없음 · 1줄 가로 그러데이션`,30,'tbl3'],
+    [5,'기관명',`${T.doc.org} · 굴림 24pt 진하게 · 장평 105% · 오른쪽 정렬`,10,'foot'],
+    [5,'쪽 번호',`오른쪽 아래 · 줄표 없음 · ${T.doc.page[0]} · 4로 시작 → ${T.doc.page[1]}`,10,'foot']
+  ];
+}
+
+/* ───────── 화면 엔진 · 상태 관리 (storage-safe) ───────── */
+const HERE='hangul';
+const ROUNDS=['A','B','C'];
+const MS={A:build(RD.A),B:build(RD.B),C:build(RD.C)};
+const EXAMS={A:examItems(RD.A),B:examItems(RD.B),C:examItems(RD.C)};
+const WNAME=['준비','1쪽 기능평가 I','2쪽 기능평가 II','3쪽 문서작성','마무리'];
+const WBADGE=['','1쪽','2쪽','3쪽',''];
+const condN=k=>MS[k].filter(m=>m.cond).length;
+const RANKS_BASE=[[0,'인턴','🎒'],[.15,'수습사원','🌱'],[.3,'사원','💼'],[.45,'주임','⭐'],[.6,'대리','🏅'],[.8,'과장','👔'],[1,'팀장','👑']];
+const ranksFor=k=>{const n=condN(k);return RANKS_BASE.map(([f,a,b])=>[Math.round(f*n),a,b])};
+
+const $=s=>document.querySelector(s);
+const store={
+  get(area,key){try{return window[area].getItem(key)}catch{return null}},
+  set(area,key,val){try{window[area].setItem(key,val);return true}catch{return false}},
+  del(area,key){try{window[area].removeItem(key);return true}catch{return false}}
+};
+const LS='localStorage',SS='sessionStorage';
+const KEY='gunsan-hangul-mission-v1:';
+const WHO='gunsan-word-mission-who';
+const WHO_TAB='gunsan-word-mission-who-tab';
+const SUBJ='gunsan-subject-tab';
+const validStudent=id=>typeof id==='string'&&/^1-[1-7]-(0[1-9]|1\d|20)$/.test(id);
+const freshRound=()=>({cur:0,tick:{},done:{}});
+const fresh=()=>({round:null,r:{},fs:16,quizBest:0,exam:null,examLog:[]});
+const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+
+function loadState(id){
+  let s=fresh();
+  try{const p=JSON.parse(store.get(LS,KEY+id)||'null');if(isObj(p))s={...s,...p}}catch{}
+  if(!ROUNDS.includes(s.round))s.round=null;
+  if(!isObj(s.r))s.r={};
+  ROUNDS.forEach(rk=>{const x=s.r[rk];if(!x)return;if(!isObj(x)){delete s.r[rk];return}
+    const M=MS[rk];x.cur=Math.min(M.length-1,Math.max(0,+x.cur||0));
+    if(!isObj(x.tick))x.tick={};if(!isObj(x.done))x.done={};
+    M.forEach((m,i)=>{if(x.done[i])x.tick[i]=m.steps.map(()=>true)})});
+  s.fs=Math.min(20,Math.max(14,+s.fs||16));
+  if(!Array.isArray(s.examLog))s.examLog=[];
+  if(s.exam&&(!isObj(s.exam)||!ROUNDS.includes(s.exam.round)||!Array.isArray(s.exam.c)))s.exam=null;
+  return s;
+}
+let who=null,S=fresh(),saveWarned=false;
+const RK=()=>S.round||'A';
+const R=()=>S.r[RK()]||(S.r[RK()]=freshRound());
+const curM=()=>MS[RK()];
+function save(){
+  if(!who)return;
+  if(!store.set(LS,KEY+who,JSON.stringify(S))&&!saveWarned){saveWarned=true;toast('이 브라우저에서는 진도 저장이 제한되어 있어요')}
+}
+const doneCount=(s=S,rk=RK())=>{const x=s.r&&s.r[rk];return x?MS[rk].reduce((n,m,i)=>n+(m.cond&&x.done[i]?1:0),0):0};
+const whoLabel=id=>{const [g,c,n]=id.split('-');return `${+g}학년 ${+c}반 ${+n}번`};
+const whoShort=id=>{const [g,c,n]=id.split('-');return `${+g}-${+c} · ${+n}번`};
+function savedStudents(){
+  const out=[];
+  try{for(let i=0;i<localStorage.length;i++){const lk=localStorage.key(i);if(lk&&lk.startsWith(KEY))out.push(lk.slice(KEY.length))}}catch{}
+  return out.filter(validStudent).sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));
+}
+const rankOf=(n,rk=RK())=>ranksFor(rk).filter(r=>n>=r[0]).pop();
+const ticks=i=>R().tick[i]||(R().tick[i]=[]);
+
+let peek=null,folded=false;
+const activeStep=(i,m)=>{const t=ticks(i);if(peek!==null&&peek<m.steps.length)return peek;return m.steps.findIndex((_,j)=>!t[j])};
+function stepsHTML(i,m){
+  const t=ticks(i),a=activeStep(i,m),has=j=>(m.steps[j].b||[]).length>0;
+  const body=j=>!has(j)?'':`<li class="stepbody" aria-label="${j+1}번 단계 자세히"><div class="bodyhead"><p class="bodylab">▲ ${j+1}번 단계 · 이렇게 해요</p><button type="button" class="peek" data-hide="${j}" aria-expanded="true">숨기기 ▴</button></div>${m.steps[j].b.join('')}${!t[j]?`<button type="button" class="btn complete" data-complete="${j}">✓ 이 단계 완료</button>`:''}</li>`;
+  return `<ol class="steps">${m.steps.map((s,j)=>`<li class="step ${t[j]?'on':''} ${j===a?'cur':''}" data-step="${j}" role="checkbox" aria-checked="${!!t[j]}" tabindex="0"><span class="box">${t[j]?'✓':j+1}</span><span class="tx">${s.t}</span>${(j!==a||folded)&&has(j)?`<button type="button" class="peek" data-peek="${j}" aria-expanded="false">입력 내용 ▾</button>`:''}</li>${j===a&&!folded?body(j):''}`).join('')}</ol>
+  <p class="stepnote">${m.note||'한글에서 한 동작 하고 → 여기서 한 줄 체크!'}</p>`;
+}
+const YEOM={base:'img/avatar-yeom.webp',cheer:'img/avatar-yeom-cheer.webp',worry:'img/avatar-yeom-worry.webp'};
+const mascot=(tip,face)=>`<div class="mascot"><img src="${YEOM[face||'base']}" alt="" width="256" height="256"><div class="bubble"><small>염 대리의 꿀팁</small>${tip}</div></div>`;
+const ALLDLS=()=>ROUNDS.map(DL_PDF).join('')+DL_PICS;
+
+function extraHTML(x){
+  const T=RD[RK()];
+  if(x==='start')return `<section class="card extra gx"><div class="xhead"><h2>📂 문제지 PDF · 실습 그림</h2></div><div class="dls">${ALLDLS()}</div><p class="stepnote">지금 선택한 회차는 <b>${T.no}회차 ${T.type}</b> (${esc(T.title)})예요.</p></section>`;
+  if(x==='finish'){const M=curM(),rk=RK(),n=doneCount(),N=condN(rk),r=rankOf(n);
+    return `<section class="card cert" style="margin-top:14px"><small style="font-weight:800;color:var(--brand-d)">ITQ 아래한글 연습 · ${T.no}회차 ${T.type}</small><h1>연습 결과</h1>
+    <div class="big">${r[2]} ${r[1]}</div><p style="margin:0;color:var(--muted)">${N}단계 중 <b style="color:var(--ink)">${n}단계</b> 완료</p>
+    <div class="stamps">${M.map((m,j)=>m.cond?`<span class="${R().done[j]?'ok':''}" title="${esc(m.title)}" data-gostamp="${j}" role="button" tabindex="0">${R().done[j]?'완료':m.cond}</span>`:'').join('')}</div>
+    <p style="font-size:.85rem;color:var(--muted);margin:8px 0 0">${n===N?'모든 단계를 해냈어요! 다른 회차에도 도전해 보세요. 🎉':'빈 칸 번호를 누르면 그 단계로 돌아가요.'}</p></section>`}
+  return '';
+}
+
+function render(){
+  const rk=RK(),T=RD[rk],M=curM(),i=R().cur,m=M[i],done=!!R().done[i];
+  document.documentElement.style.setProperty('--fs',S.fs+'px');
+  const imgs=(m.imgs||[]).map(n=>`<button type="button" data-goal="${n}" aria-label="${esc(m.title)} 출력형태 크게 보기"><img src="img/hangul/${n}.webp" alt="${esc(m.title)} 출력형태"></button>`).join('');
+  let html='';
+  if(i===0){
+    const n=doneCount(),r=rankOf(n),RK_=ranksFor(rk);
+    html+=`<section class="card hero hw"><div><small>ITQ 아래한글 · 한컴오피스 2022 / 2020 · 60분 · 500점</small><h1>${T.emoji} ${T.no}회차 ${T.type}<br>${esc(T.title)}</h1><p>한 단계 끝낼 때마다 <b>결재 도장</b>, 단계를 많이 끝낼수록 <b>승진</b>해요.</p>
+      <div class="flowline"><span>1쪽 스타일·표·차트</span><i>→</i><span>2쪽 수식·그리기</span><i>→</i><span>3쪽 문서작성</span></div>
+      <button type="button" class="roundnow" data-openround>📚 회차 바꾸기 (지금 ${T.no}회차 ${T.type})</button></div>
+      <button type="button" class="thumb" data-goal="${T.lc}-p3" aria-label="3쪽 문서작성 출력형태 크게 보기"><img src="img/hangul/${T.lc}-p3a.webp" alt="출력형태 미리 보기"></button></section>
+      <div class="ranks" aria-label="승진 단계">${RK_.map(x=>`<span class="${x[1]===r[1]?'me':''}">${x[2]} ${x[1]}${x[0]?` · ${x[0]}단계`:''}</span>`).join('')}</div>`;
+  }
+  html+=`<section class="card head" style="margin-top:${i===0?14:0}px"><div class="num ${done?'ok':''}">${m.cond?String(m.cond).padStart(2,'0'):m.icon}</div>
+    <div><h1>${m.cond?`${m.icon} `:''}${m.title}</h1><p>${WNAME[m.w]} · ${m.sub}</p></div>${done?'<span class="tag">✔ 결재 완료</span>':''}</section>`;
+  const left=`<div class="card ga">${imgs?`<p class="lab"><i class="l1">🖼</i>완성하면 이렇게! (출력형태)</p><div class="goal ${m.id==='start'||m.id==='end'?'tall':''}">${imgs}</div>`:''}${mascot(m.tip)}
+    ${m.paths&&m.paths.length?`<p class="lab" style="margin-top:16px"><i class="l2">🧭</i>어디서? (한글 2022 / 2020 메뉴)</p><div class="paths">${m.paths.map(pathHTML).join('')}</div>`:''}</div>`;
+  const all=m.steps.filter(s=>(s.b||[]).length).map(s=>`<p class="lab" style="margin:10px 0 6px"><i class="l3">✎</i>${esc(s.t.replace(/<[^>]+>/g,''))}</p>${s.b.join('')}`).join('');
+  const todo=`<div class="card gb"><p class="lab"><i class="l4">✓</i>지금 할 일 · 한 줄씩 체크 <span class="labn">지금 단계 아래에 입력 내용이 펼쳐져요</span></p>${stepsHTML(i,m)}
+    ${all?`<details class="allvals"><summary>📋 이 단계의 입력 내용 한눈에 보기</summary>${all}</details>`:''}</div>`;
+  const help=m.help&&m.help.length?`<details class="card help gh"><summary>막혔어요</summary>${m.help.map(h=>`<div class="qa"><b>${h[0]}</b><span>${h[1]}</span></div>`).join('')}</details>`:'';
+  html+=`<div class="grid"><div class="col">${left}${m.extra==='start'?extraHTML('start'):''}${help}</div><div class="col">${todo}</div></div>`;
+  if(m.extra==='finish')html+=extraHTML('finish');
+  $('#main').innerHTML=html;
+  $('#main').querySelectorAll('.drawmap').forEach(p=>setDrawLayer(p,+p.dataset.initialLayer||4));
+
+  let w=-1;
+  $('#map').innerHTML=M.map((x,j)=>{let g='';if(x.w!==w){w=x.w;if(WBADGE[w])g=`<span class="mapg" aria-hidden="true">${WBADGE[w]}</span>`}
+    return g+`<button type="button" class="dot ${R().done[j]?'done':''} ${j===i?'cur':''}" data-go="${j}" title="${x.cond?x.cond+'. ':''}${esc(x.title)}" aria-label="${x.cond?x.cond+'번 ':''}${esc(x.title)}${R().done[j]?' 완료':''}">${!x.cond?x.icon:R().done[j]&&j!==i?'✓':x.cond}</button>`}).join('');
+  const cur=$('#map .cur');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
+  const n=doneCount(),r=rankOf(n);
+  $('#rank').innerHTML=`<span class="em">${r[2]}</span>${r[1]} · ${n}/${condN(rk)}`;
+  $('#whoChip').textContent=who?whoShort(who):'학생 선택';
+  $('#roundChip').textContent=S.round?`${T.no}회차 ${T.type}`:'회차';
+  bottom();save();
+}
+function bottom(){
+  const M=curM(),i=R().cur,m=M[i],t=ticks(i),c=m.steps.filter((_,j)=>t[j]).length,all=c===m.steps.length;
+  $('#prev').disabled=i===0;
+  $('#meterText').textContent=`체크 ${c}/${m.steps.length}`;
+  $('#meterBar').style.width=(c/m.steps.length*100)+'%';
+  const nb=$('#next');
+  if(i===M.length-1){nb.textContent=R().done[i]?'🎉 완료!':all?m.next:'체크하고 완료';nb.className='bnext'+(all?' go':'')}
+  else if(R().done[i]){nb.textContent='다음 →';nb.className='bnext go'}
+  else if(all){nb.textContent=m.next||'결재 받기 →';nb.className='bnext go'}
+  else{nb.textContent='건너뛰기 →';nb.className='bnext'}
+}
+function focusStep(j){
+  const cur=$('.step.cur')||(j!=null?$(`.step[data-step="${j}"]`):null);if(!cur)return;
+  cur.focus({preventScroll:true});
+  const body=cur.nextElementSibling&&cur.nextElementSibling.classList.contains('stepbody')?cur.nextElementSibling:null;
+  const top=cur.getBoundingClientRect().top,bot=(body||cur).getBoundingClientRect().bottom,hd=$('.top').offsetHeight+8,ft=$('.bottom').offsetHeight+8;
+  if(top<hd||bot>innerHeight-ft)window.scrollBy({top:top-hd,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+let busy=false,busyT=null;
+function clearBusy(){if(busyT){clearTimeout(busyT);busyT=null}busy=false}
+function go(i){clearBusy();R().cur=Math.min(curM().length-1,Math.max(0,i));peek=null;folded=false;render();window.scrollTo({top:0});$('#main').focus({preventScroll:true})}
+function toast(s){const t=$('#toast');t.textContent=s;t.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hidden'),2300)}
+function confetti(n=70){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cols=['#006783','#11713a','#2f5bea','#f97316','#ffd700','#b42318'];
+  for(let j=0;j<n;j++){const d=document.createElement('i');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=cols[j%cols.length];d.style.animationDuration=(1.6+Math.random()*1.5)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
+}
+function stamp(text,sub){const s=document.createElement('div');s.className='stamp';s.innerHTML=`<div><span>${text}<small>${sub}</small></span></div>`;document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
+
+/* ───────── 본문 위임 클릭/키보드 ───────── */
+$('#main').addEventListener('click',e=>{
+  const sums=e.target.closest('[data-sums]');
+  if(sums){const p=sums.closest('.hwppanel'),v=p.classList.toggle('show-sums');sums.setAttribute('aria-pressed',String(v));sums.textContent=v?'합계 결과 숨기기':'합계 결과 보기';return}
+  const layer=e.target.closest('[data-showlayer]');
+  if(layer){setDrawLayer(layer.closest('.drawmap'),+layer.dataset.showlayer);return}
+  const ann=e.target.closest('[data-annotations]');
+  if(ann){const p=ann.closest('.docbox'),pl=p.classList.toggle('plain');ann.setAttribute('aria-pressed',String(!pl));ann.textContent=pl?'입력 원문 보기':'서식 위치 보기';return}
+  const mrg=e.target.closest('[data-merge]');
+  if(mrg){const p=mrg.closest('.docbox'),on=p.classList.toggle('show-merge');mrg.setAttribute('aria-pressed',String(on));mrg.textContent=on?'병합 위치 숨기기':'병합 위치 보기';return}
+  const cp=e.target.closest('[data-copy]');
+  if(cp){copy(cp.dataset.copy,cp);return}
+  const pk=e.target.closest('[data-peek]');
+  if(pk){peek=+pk.dataset.peek;folded=false;render();focusStep();return}
+  const hd=e.target.closest('[data-hide]');
+  if(hd){const j=+hd.dataset.hide;peek=null;folded=j===activeStep(R().cur,curM()[R().cur]);render();focusStep(j);return}
+  const g=e.target.closest('[data-goal]');
+  if(g){openGoal(g.dataset.goal,g);return}
+  if(e.target.closest('[data-openround]')){openRound();return}
+  const sp=e.target.closest('[data-gostamp]');
+  if(sp){go(+sp.dataset.gostamp);return}
+  const st=e.target.closest('[data-step], [data-complete]');
+  if(st){const t=ticks(R().cur),j=+(st.dataset.step??st.dataset.complete);t[j]=!t[j];peek=null;folded=false;
+    if(!t[j]&&R().done[R().cur]){delete R().done[R().cur];toast('체크를 풀어서 결재가 취소됐어요')}
+    render();focusStep(j);return}
+});
+$('#main').addEventListener('keydown',e=>{
+  const st=e.target.closest('[data-step]');if(st&&e.target===st&&(e.key===' '||e.key==='Enter')){e.preventDefault();st.click()}
+  const sp=e.target.closest('[data-gostamp]');if(sp&&(e.key===' '||e.key==='Enter')){e.preventDefault();sp.click()}
+});
+$('#map').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+$('#prev').onclick=()=>go(R().cur-1);
+$('#next').onclick=()=>{
+  if(busy)return;
+  const rk=RK(),M=curM(),i=R().cur,m=M[i],t=ticks(i),all=m.steps.every((_,j)=>t[j]);
+  if(i===M.length-1){if(all){R().done[i]=true;stamp('완성','축하');confetti(120);render()}else toast('체크를 모두 하면 완료할 수 있어요');return}
+  if(all&&!R().done[i]){
+    const before=rankOf(doneCount());R().done[i]=true;const after=rankOf(doneCount());
+    stamp(m.stamp||'결재','완료');
+    busy=true;busyT=setTimeout(()=>{busy=false;busyT=null;if(RK()!==rk)return;go(i+1);if(after[1]!==before[1])rankUp(after)},650);return;
+  }
+  go(i+1);
+};
+function rankUp(r){
+  $('#upBody').innerHTML=`<img src="${YEOM.cheer}" alt="" width="256" height="256" style="border-radius:50%"><h2>승진을 축하합니다!</h2><div class="r">${r[2]} ${r[1]}</div><p>벌써 ${doneCount()}단계를 해냈어요. 계속 가 볼까요?</p><button class="bnext go" data-close style="margin-top:8px">계속하기 →</button>`;
+  $('#upDlg').showModal();confetti();
+}
+
+/* ───────── 복사 + 수동 복사 폴백 ───────── */
+let copyReturn=null;
+async function copy(key,trigger=document.activeElement){
+  if(!Object.hasOwn(CP,key))return;
+  const val=CP[key];
+  try{
+    if(!window.isSecureContext||!navigator.clipboard?.writeText)throw new Error('no clip');
+    await navigator.clipboard.writeText(val);
+    toast('복사 완료! 한글에서 Ctrl+V');
+  }catch{
+    copyReturn=trigger;
+    const dlg=$('#copyDlg'),area=$('#copyText');
+    area.value=val;if(!dlg.open)dlg.showModal();
+    area.focus();area.select();area.setSelectionRange(0,val.length);
+  }
+}
+$('#copyDlg').addEventListener('close',()=>{const t=copyReturn?.isConnected?copyReturn:$('#main');copyReturn=null;t.focus({preventScroll:true})});
+
+/* ───────── 출력형태 10탭 확대 모달 ───────── */
+const GOALS=[['q1','1번 스타일'],['q2t','2번 표'],['q2c','2번 차트'],['q3','3번 수식'],['q4','4번 그리기'],['p3a','문서작성 상단'],['p3b','문서작성 하단'],['p1','1쪽 전체'],['p2','2쪽 전체'],['p3','3쪽 전체']];
+let zoom=100,goalReturn=null,goalVer=0;
+function applyZoom(v){
+  zoom=Math.max(50,Math.min(250,v));
+  const im=$('#goalZoom img');if(im)im.style.width=zoom+'%';
+  $('#zoomValue').textContent=zoom+'%';
+}
+function selectGoal(key){
+  const T=RD[RK()],item=GOALS.find(x=>x[0]===key);if(!item)return;
+  const ver=++goalVer,btns=[...$('#goalTabs').querySelectorAll('[role="tab"]')];
+  btns.forEach(b=>{const on=b.dataset.gimg===key;b.tabIndex=on?0:-1;b.setAttribute('aria-selected',String(on))});
+  const act=btns.find(b=>b.dataset.gimg===key);
+  $('#goalPanel').setAttribute('aria-labelledby',act.id);
+  $('#goalTitle').textContent=`${T.no}회차 ${T.type} · ${item[1]}`;
+  $('#goalPdf').href=`files/itq-hangul-${T.lc}.pdf`;
+  $('#goalPdf').download=`ITQ한글_109회_${T.type}_문제지.pdf`;
+  const box=$('#goalZoom'),im=new Image();
+  im.alt=`${T.type} ${item[1]} 출력형태`;
+  $('#goalStatus').textContent='그림을 불러오는 중이에요.';
+  im.onload=()=>{if(ver!==goalVer)return;$('#goalStatus').textContent=`${item[1]} · + / − 버튼으로 확대해 볼 수 있어요.`};
+  im.onerror=()=>{if(ver!==goalVer)return;box.replaceChildren();$('#goalStatus').textContent='그림을 불러오지 못했어요. 아래 문제지 PDF를 열어 보세요.'};
+  box.replaceChildren(im);applyZoom(100);box.scrollTo(0,0);
+  im.src=`img/hangul/${T.lc}-${key}.webp`;
+  act.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function openGoal(part,trigger=document.activeElement){
+  const T=RD[RK()],dlg=$('#goalDlg');
+  const req=part||curM()[R().cur].imgs?.[0]||`${T.lc}-p1`;
+  const key=GOALS.find(([k])=>req===k||req===`${T.lc}-${k}`)?.[0]||'p1';
+  if(!dlg.open){
+    goalReturn=trigger;
+    $('#goalTabs').innerHTML=GOALS.map(([k,l])=>`<button type="button" role="tab" id="goal-tab-${k}" data-gimg="${k}" aria-controls="goalPanel" aria-selected="false" tabindex="-1">${esc(l)}</button>`).join('');
+    dlg.showModal();
+  }
+  selectGoal(key);$('#goalTabs [aria-selected="true"]').focus();
+}
+$('#goalTabs').addEventListener('click',e=>{const b=e.target.closest('[data-gimg]');if(b){selectGoal(b.dataset.gimg);b.focus()}});
+$('#goalTabs').addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  const btns=[...$('#goalTabs').querySelectorAll('[role="tab"]')],i=btns.indexOf(e.target);if(i<0)return;
+  let n;
+  if(e.key==='ArrowRight')n=(i+1)%btns.length;
+  else if(e.key==='ArrowLeft')n=(i-1+btns.length)%btns.length;
+  else if(e.key==='Home')n=0;else if(e.key==='End')n=btns.length-1;else return;
+  e.preventDefault();btns[n].focus();btns[n].scrollIntoView({block:'nearest',inline:'nearest'});
+});
+$('#goalDlg').addEventListener('click',e=>{
+  const z=e.target.closest('[data-z]');if(z)applyZoom(zoom+ +z.dataset.z);
+  if(e.target.closest('[data-fit]')){applyZoom(100);$('#goalZoom').scrollTo(0,0)}
+});
+$('#goalDlg').addEventListener('close',()=>{goalVer++;const t=goalReturn?.isConnected?goalReturn:$('#goalBtn');goalReturn=null;t.focus({preventScroll:true})});
+
+/* ───────── 공통 모달 · 설정 ───────── */
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')){e.target.closest('dialog').close()}});
+let subjectRequired=false;
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{
+  if(e.target!==d)return;
+  if(d.id==='subjDlg'&&subjectRequired)return;
+  if(d.id==='whoDlg'&&!who)return;
+  if(d.id==='roundDlg'&&!S.round)return;
+  d.close();
+}));
+$('#goalBtn').onclick=()=>openGoal();
+$('#helpBtn').onclick=()=>{$('#dlsHelp').innerHTML=ALLDLS();$('#helpDlg').showModal()};
+const setFS=d=>{S.fs=Math.min(20,Math.max(14,S.fs+d));render()};
+$('#fsUp').onclick=$('#fsUp2').onclick=()=>setFS(1);
+$('#fsDown').onclick=$('#fsDown2').onclick=()=>setFS(-1);
+function resetRound(){
+  if(!who)return openWho();
+  const T=RD[RK()];
+  if(!confirm(`${whoLabel(who)}의 ${T.no}회차 ${T.type} 체크 · 결재 기록을 지우고 처음부터 할까요? (다른 회차는 그대로예요)`))return;
+  S.r[RK()]=freshRound();if($('#helpDlg').open)$('#helpDlg').close();go(0);toast(`${T.no}회차를 처음 상태로 돌렸어요`);
+}
+$('#resetBtn').onclick=$('#resetTop').onclick=resetRound;
+$('#wipeBtn').onclick=()=>{
+  const list=savedStudents();
+  if(!confirm(`이 PC에 저장된 ITQ 아래한글 학생 기록 ${list.length}명분을 모두 지울까요? (워드·엑셀 기록은 그대로예요) 되돌릴 수 없어요.`))return;
+  list.forEach(id=>store.del(LS,KEY+id));
+  who=null;S=fresh();quiz=null;$('#helpDlg').close();render();openWho();toast('이 PC의 ITQ 아래한글 학생 기록을 모두 지웠어요');
+};
+
+/* ───────── 회차 고르기 ───────── */
+function openRound(){
+  $('#rcards').innerHTML=ROUNDS.map(rk=>{const T=RD[rk],n=doneCount(S,rk),N=condN(rk),st=S.r[rk]&&Object.values(S.r[rk].tick||{}).some(a=>Array.isArray(a)&&a.some(Boolean));
+    return `<button type="button" class="rcard ${S.round===rk?'on':''}" data-round="${rk}"><span class="rn">${T.type}</span><span><b>${T.no}회차 · ${esc(T.title)}</b><small>스타일 ${T.q1.name} · 4번 ${T.q4.outer}/${T.q4.mid[2]} · 쪽 번호 ${T.doc.page[1]}</small><span class="rbar"><i style="width:${n/N*100}%"></i></span></span><span class="rp">${n}/${N}단계${st&&n<N?' · 이어하기':n===N?' · 🎉':''}</span></button>`}).join('');
+  if(!$('#roundDlg').open)$('#roundDlg').showModal();
+}
+function setRound(rk,quiet){
+  clearBusy();S.round=rk;peek=null;folded=false;R();save();
+  if($('#roundDlg').open)$('#roundDlg').close();
+  go(R().cur);if(!quiet)toast(`${RD[rk].no}회차 ${RD[rk].type} · ${RD[rk].title}`);
+}
+$('#rcards').addEventListener('click',e=>{const b=e.target.closest('[data-round]');if(b)setRound(b.dataset.round)});
+$('#roundDlg').addEventListener('cancel',e=>{if(!S.round)e.preventDefault()});
+$('#roundBtn').onclick=()=>{if(!who)return openWho();openRound()};
+
+/* ───────── 학생 고르기 (워드 · 엑셀과 WHO 공유) ───────── */
+const opts=(n,u)=>`<option value="" disabled selected>선택</option>`+Array.from({length:n},(_,i)=>`<option value="${i+1}">${i+1}${u}</option>`).join('');
+$('#wC').innerHTML=opts(7,'반');$('#wN').innerHTML=opts(20,'번');
+const pickId=()=>{const c=$('#wC').value,n=$('#wN').value;return c&&n?`1-${c}-${String(n).padStart(2,'0')}`:null};
+['#wC','#wN'].forEach(q=>$(q).onchange=()=>{const id=pickId();$('#whoGo').disabled=!id;$('#whoGo').textContent=id?`${whoLabel(id)} 시작하기 →`:'시작하기 →'});
+const progLine=s=>ROUNDS.map(rk=>`${RD[rk].type} ${doneCount(s,rk)}/${condN(rk)}`).join(' · ');
+function openWho(){
+  const last=store.get(LS,WHO),list=savedStudents();
+  $('#whoLast').innerHTML=validStudent(last)?`<button type="button" class="whocont" data-who="${last}">▶ ${whoLabel(last)}으로 이어하기<small>${progLine(loadState(last))}</small></button><p style="margin:0 0 10px;font-size:.82rem;color:var(--muted)">내가 아니면 아래에서 반·번호를 골라요.</p>`:'';
+  const others=list.filter(id=>id!==last);
+  $('#whoList').innerHTML=others.length?`<details class="wholist"><summary>이 PC에 저장된 다른 학생 (${others.length}명)</summary><div>${others.map(id=>`<button type="button" data-who="${id}">${whoShort(id)}</button>`).join('')}</div></details>`:'';
+  ['#wC','#wN'].forEach(q=>$(q).selectedIndex=0);$('#whoGo').disabled=true;$('#whoGo').textContent='시작하기 →';
+  if(!$('#whoDlg').open)$('#whoDlg').showModal();
+}
+function useStudent(id,quiet){
+  who=id;S=loadState(id);quiz=null;
+  store.set(LS,WHO,id);store.set(SS,WHO_TAB,id);
+  if($('#whoDlg').open)$('#whoDlg').close();
+  if(S.round){setRound(S.round,true);if(!quiet)toast(`${whoLabel(id)} · ${RD[S.round].no}회차 이어서`)}
+  else{render();openRound();if(!quiet)toast(`${whoLabel(id)} 안녕하세요! 회차를 골라요`)}
+}
+$('#whoDlg').addEventListener('click',e=>{const b=e.target.closest('[data-who]');if(b)useStudent(b.dataset.who)});
+$('#whoGo').onclick=()=>{const id=pickId();if(id)useStudent(id)};
+$('#whoDlg').addEventListener('cancel',e=>{if(!who)e.preventDefault()});
+$('#whoBtn').onclick=openWho;
+
+/* ───────── 실기 마스터: ① 시험 알기 · ② 단축키 퀴즈 · ③ 실전 모의 60분 ───────── */
+const KEYS=[
+  ['스타일 (1번 문항)','F6'],['편집 용지 (여백 설정)','F7'],['글자 모양','Alt+L'],['문단 모양','Alt+T'],
+  ['표 만들기','Ctrl+N, T'],['수식 편집기 열기','Ctrl+N, M'],['그림 넣기','Ctrl+N, I'],['캡션 넣기','Ctrl+N, C'],
+  ['각주 넣기','Ctrl+N, N'],['머리말/꼬리말 넣기','Ctrl+N, H'],['쪽 번호 매기기','Ctrl+N, P'],['책갈피 넣기','Ctrl+K, B'],
+  ['하이퍼링크 넣기','Ctrl+K, H'],['표 블록 합계','Ctrl+Shift+S'],['쪽 나누기 (1쪽 → 2쪽)','Ctrl+Enter'],['구역 나누기 (2쪽 → 3쪽)','Alt+Shift+Enter'],
+  ['수식 · 머리말 · 각주에서 나오기','Shift+Esc'],['문자표 (★ 넣기)','Ctrl+F10'],['한자로 바꾸기','F9'],['문단 번호 한 수준 감소 (1. → ①)','Ctrl+Num＋']
+];
+const QUIZ_N=10,EXAM_MS=60*60e3;
+const QGROUP=['','1번 스타일 (50점)','2번 표 · 차트 (100점)','3번 수식 (40점)','4번 그리기 (110점)','5번 문서작성 능력평가 (200점)'];
+let mtab='info',quiz=null,examTimer=null,examPick=null;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mmss=ms=>{const t=Math.max(0,Math.floor(ms/1000));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+
+function infoHTML(){return `<div class="minfo">
+  <section><h3>🕒 시험은 이렇게 나와요</h3><ul><li>ITQ 아래한글 · <b>60분</b> · 한컴오피스 2022 / 2020</li><li>총 <b>500점</b>: 기능평가 I <b>150</b> · 기능평가 II <b>150</b> · 문서작성 <b>200</b></li><li>≪조건≫에 없는 것은 <b>≪출력형태≫ 그림대로</b> 작성</li><li>시간 배분 목표: 1쪽 20분 → 2쪽 17분 → 3쪽 20분 → 점검 3분</li></ul></section>
+  <section><h3>📁 파일 · 쪽 규칙</h3><ul><li><b>수험번호-성명.hwpx</b> · 내 PC\\문서\\ITQ (이름이 다르면 전송이 안 되어 미제출 실격!)</li><li>1쪽 <b>1. 2.</b> / 2쪽 <b>3. 4.</b> / 3쪽 <b>문서작성</b> — 다른 쪽에 쓰면 그 항목 <b>0점</b></li><li>여백: 좌·우 <b>11</b>, 위·아래·머리말·꼬리말 <b>10</b>, 제본 <b>0</b></li><li>기본 글꼴 함초롬바탕 10pt · 줄 간격 160% · 양쪽 정렬</li></ul></section>
+  <section><h3>🔷 4번 도형 · 3쪽 핵심</h3><ul><li><b>4번은 묶으면 0점!</b> 여러 개는 ${K('Shift')}로 선택해 이동·복사</li><li>모서리 3종(직각·둥근 모양·반원)이 A·B·C형마다 달라요</li><li>글맵시와 로고는 배치 <b>글 앞으로</b>, 그림은 꼭 <b>문서에 포함 ✓</b></li><li><b>책갈피(3쪽) → 하이퍼링크(2쪽)</b> 순서로 연결</li></ul></section>
+  <section><h3>⚠️ 감점 잦은 실수 TOP</h3><ul><li>스타일에서 언어 <b>대표 / 한글 / 영문</b>을 안 나눔</li><li>표 합계를 직접 계산해 타이핑 · 차트에 합계/마지막 줄 포함</li><li>그림 <b>문서에 포함</b> 체크 빠짐</li><li>강조점을 띄어쓰기까지 찍거나 ★에 음영/기울임 적용</li><li>쪽 번호를 직접 치거나 시작 번호 <b>4</b>를 빼먹음</li><li>저장(${K('Ctrl+S')}) 안 하고 답안 전송</li></ul></section>
+  <section class="wide"><h3>🏆 마스터 순서</h3><ul><li><b>1번째</b>: A형을 입력 내용·청사진을 보면서 끝까지 따라 하기</li><li><b>2번째</b>: ↺ 초기화 후 본문·수식을 <b>직접 입력</b>, 막힐 때만 펼쳐 보기</li><li><b>3번째</b>: ② 단축키 퀴즈 10점 → ③ 실전 모의 <b>60분, 힌트 0번</b> · A형 → B형 → C형</li></ul></section></div>
+  <p class="mnote">문항별 배점(50·100·40·110·200)은 문제지 기준이며, 세부 항목 점수는 연습용 배분이라 실제 채점과 다를 수 있어요.</p>`}
+
+function quizHTML(){
+  if(!quiz)return `<div class="qcard"><p class="qq">한글 ITQ 단축키 퀴즈 ${QUIZ_N}문제</p><p>기능을 보고 맞는 단축키를 골라요.<br>내 최고 점수: <b>${S.quizBest||0}/${QUIZ_N}</b></p><button class="bnext go" data-quiz="start">시작 →</button></div>`;
+  if(quiz.i>=QUIZ_N)return `<div class="qcard"><p class="qq">${quiz.score}/${QUIZ_N}점 ${quiz.score===QUIZ_N?'🎉 완벽해요!':quiz.score>=7?'👍 거의 다 왔어요':'💪 한 번 더!'}</p>${quiz.miss.length?`<p style="text-align:left"><b>다시 볼 것</b><br>${quiz.miss.map(x=>`${esc(x[0])} → ${K(x[1])}`).join('<br>')}</p>`:''}<p>내 최고 점수: <b>${S.quizBest}/${QUIZ_N}</b></p><button class="bnext go" data-quiz="start">다시 하기 →</button></div>`;
+  const q=quiz.qs[quiz.i];
+  return `<div class="qcard"><p class="qn">${quiz.i+1} / ${QUIZ_N} · 점수 ${quiz.score}</p><p class="qq">${esc(q.f)}</p>
+  <div class="qopts">${q.opts.map(o=>`<button class="qopt ${quiz.picked?(o===q.a?'right':o===quiz.picked?'wrong':''):''}" data-qopt="${esc(o)}" ${quiz.picked?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+  <p class="qfb">${quiz.picked?(quiz.picked===q.a?'⭕ 정답!':`❌ 정답은 ${esc(q.a)}`):''}</p>${quiz.picked?`<button class="bnext go" data-quiz="next">${quiz.i+1===QUIZ_N?'결과 보기 →':'다음 →'}</button>`:''}</div>`;
+}
+function startQuiz(){const pick=shuffle(KEYS).slice(0,QUIZ_N);
+  quiz={i:0,score:0,miss:[],picked:null,qs:pick.map(([f,a])=>({f,a,opts:shuffle([a,...shuffle(KEYS.map(x=>x[1]).filter(x=>x!==a)).slice(0,3)])}))}}
+const examScore=e=>EXAMS[e.round].reduce((s,x,j)=>s+(e.c[j]?x[3]:0),0);
+
+function examHTML(){
+  const e=S.exam;
+  if(!e){const pk=examPick||RK();
+    return `<div class="qcard"><p class="qq">실전 모의 60분 (500점)</p>
+    <div class="exsel" role="group" aria-label="회차 고르기">${ROUNDS.map(rk=>`<button class="${pk===rk?'on':''}" data-expick="${rk}">${RD[rk].no}회차 ${RD[rk].type}</button>`).join('')}</div>
+    <p style="text-align:left">① 한글에서 <b>빈 새 문서</b>를 열고 문제지 PDF만 봐요.<br>② 시작을 누르면 <b>조건 목록과 배점</b>만 보여요. 입력 내용·복사 단추는 없어요.<br>③ 끝낸 항목을 체크하면 점수가 더해져요. 막히면 <b>힌트</b>(그 단계 화면)를 볼 수 있지만 기록에 남아요.<br>④ 60분이 지나도 계속할 수 있어요(시계가 빨간색으로 넘은 시간을 보여 줘요).<br>⑤ 목표: <b>60분 안에 500점, 힌트 0개</b></p>
+    ${S.examLog.length?`<p><b>지난 기록</b><br>${S.examLog.slice(-3).map(x=>`${x.d} · ${RD[x.round]?RD[x.round].type:''} · ${x.score}/500점 · ${mmss(x.ms)} · 힌트 ${x.h}개`).join('<br>')}</p>`:''}<button class="bnext go" data-exam="start">시작 →</button></div>`}
+  const items=EXAMS[e.round],sc=examScore(e),h=e.h.filter(Boolean).length,ms=(e.end||Date.now())-e.start,left=EXAM_MS-ms,T=RD[e.round];
+  return `<div class="examhead"><span class="timer ${left<0?'late':''}" id="examClock">${left<0?'+'+mmss(-left):mmss(left)}</span><span><b>${T.no}회차 ${T.type}</b> · <b>${sc}</b>/500점 · 힌트 ${h}개</span>
+    <span style="margin-left:auto">${e.end?'<button class="btn" data-exam="reset">새로 하기</button>':'<button class="btn" data-exam="finish">제출하기</button> <button class="btn" data-exam="reset" style="background:#f1f3f8;color:#475467">그만두기</button>'}</span></div>
+  ${e.end?`<div class="exres"><b>${sc===500&&left>=0&&h===0?'🏆 마스터! 60분 안에 힌트 없이 다 했어요.':sc===500&&left>=0?'👍 시간 안에 완성! 다음엔 힌트 없이 도전해요.':sc===500?'✅ 다 했어요. 다음엔 60분 안에 도전!':'💪 '+(500-sc)+'점이 남았어요. 노란 항목부터 다시 연습해요.'}</b><br>걸린 시간 ${mmss(ms)} · 점수 ${sc}/500 · 힌트 본 항목 ${h}개</div>`:`<p class="mnote">공통: F7 여백(11·10·0) · 3쪽 나누기(1.2. / 3.4. / 문서작성) · 수험번호-성명.hwpx 저장부터!</p>`}
+  ${[1,2,3,4,5].map(g=>`<p class="exw">${QGROUP[g]} · 지금 ${items.reduce((s,x,j)=>s+(x[0]===g&&e.c[j]?x[3]:0),0)}점</p><ol class="exlist">${items.map((x,j)=>x[0]!==g?'':`<li class="${e.c[j]?'ok':e.h[j]?'hint':''}"><input type="checkbox" data-ex="${j}" ${e.c[j]?'checked':''} ${e.end?'disabled':''} aria-label="${esc(x[1])} 완료"><span><b class="t">${esc(x[1])}<span class="pt">${x[3]}점</span></b><span class="d">${esc(x[2])}</span></span><button class="peek" data-exhint="${j}">${e.h[j]?'힌트 봄':'힌트'}</button></li>`).join('')}</ol>`).join('')}`;
+}
+function renderMaster(){
+  document.querySelectorAll('[data-mt]').forEach(b=>{b.classList.toggle('on',b.dataset.mt===mtab);b.setAttribute('aria-selected',String(b.dataset.mt===mtab))});
+  $('#masterBody').innerHTML=mtab==='info'?infoHTML():mtab==='quiz'?quizHTML():examHTML();
+  clearInterval(examTimer);
+  if(mtab==='exam'&&S.exam&&!S.exam.end)examTimer=setInterval(()=>{const c=$('#examClock');if(!c||!$('#masterDlg').open)return clearInterval(examTimer);
+    const left=EXAM_MS-(Date.now()-S.exam.start);c.textContent=left<0?'+'+mmss(-left):mmss(left);c.classList.toggle('late',left<0)},1000);
+}
+$('#masterBtn').onclick=()=>{if(!who)return openWho();if(S.exam&&!S.exam.end)mtab='exam';renderMaster();$('#masterDlg').showModal()};
+$('#masterDlg').addEventListener('click',e=>{
+  const t=e.target.closest('[data-mt]');if(t){mtab=t.dataset.mt;renderMaster();return}
+  const q=e.target.closest('[data-quiz]');
+  if(q){if(q.dataset.quiz==='start')startQuiz();else{quiz.i++;quiz.picked=null;if(quiz.i>=QUIZ_N&&quiz.score>(S.quizBest||0)){S.quizBest=quiz.score;save()}}renderMaster();return}
+  const o=e.target.closest('[data-qopt]');
+  if(o&&quiz&&!quiz.picked){const cur=quiz.qs[quiz.i];quiz.picked=cur.opts.find(x=>esc(x)===o.dataset.qopt||x===o.dataset.qopt);if(quiz.picked===cur.a)quiz.score++;else quiz.miss.push([cur.f,cur.a]);renderMaster();return}
+  const pk=e.target.closest('[data-expick]');if(pk){examPick=pk.dataset.expick;renderMaster();return}
+  const x=e.target.closest('[data-exam]');
+  if(x){const a=x.dataset.exam;
+    if(a==='start')S.exam={round:examPick||RK(),start:Date.now(),c:[],h:[],end:0};
+    else if(a==='finish'){const E=S.exam;E.end=Date.now();const sc=examScore(E);S.examLog.push({d:new Date().toLocaleDateString('ko-KR'),round:E.round,score:sc,ms:E.end-E.start,h:E.h.filter(Boolean).length});S.examLog=S.examLog.slice(-10);
+      if(sc===500&&E.end-E.start<=EXAM_MS)confetti(120)}
+    else if(a==='reset'){if(S.exam&&!S.exam.end&&!confirm('진행 중인 실전 모의를 그만둘까요?'))return;S.exam=null}
+    save();renderMaster();return}
+  const c=e.target.closest('[data-ex]');if(c&&S.exam&&!S.exam.end){S.exam.c[+c.dataset.ex]=c.checked;save();renderMaster();return}
+  const hb=e.target.closest('[data-exhint]');
+  if(hb&&S.exam){const j=+hb.dataset.exhint,E=S.exam;if(!E.end)E.h[j]=true;save();$('#masterDlg').close();
+    if(S.round!==E.round)setRound(E.round,true);
+    const idx=curM().findIndex(m=>m.id===EXAMS[E.round][j][4]);go(idx<0?0:idx);toast('힌트: 이 단계를 확인하고 🎓에서 이어 하세요')}
+});
+
+/* ───────── 3과목 전환 네비게이션 (워드 · ITQ 아래한글 · ITQ 엑셀) ───────── */
+const destinations={word:'index.html#word',hangul:'hangul.html',excel:'excel.html'};
+const allowedSubject=x=>typeof x==='string'&&Object.hasOwn(destinations,x);
+function resolveSubject(here,hash,remembered){
+  const h=hash.slice(1);
+  if(allowedSubject(h))return h;
+  if(here!=='word')return here;
+  return allowedSubject(remembered)?remembered:null;
+}
+function startSubject(){
+  const id=store.get(SS,WHO_TAB);
+  if(validStudent(id)&&id===store.get(LS,WHO))useStudent(id,true);
+  else openWho();
+}
+function openSubjects(required=false){
+  const dlg=$('#subjDlg');subjectRequired=required;$('#subjCancel').hidden=required;
+  dlg.querySelectorAll('[data-subj]').forEach(b=>{
+    if(!required&&b.dataset.subj===HERE)b.setAttribute('aria-current','page');
+    else b.removeAttribute('aria-current');
+  });
+  if(!dlg.open)dlg.showModal();
+  (dlg.querySelector('[aria-current]')||dlg.querySelector('[data-subj]')).focus();
+}
+function chooseSubject(id,automatic=false){
+  if(!allowedSubject(id))return;
+  if(who)save();
+  store.set(SS,SUBJ,id);
+  if(id!==HERE){
+    const url=destinations[id];
+    if(automatic||subjectRequired)location.replace(url);else location.assign(url);
+    return;
+  }
+  if($('#subjDlg').open)$('#subjDlg').close();
+  subjectRequired=false;
+  if(!who)startSubject();else $('#subjBtn').focus();
+}
+$('#subjBtn').onclick=()=>openSubjects();
+$('#subjDlg').addEventListener('click',e=>{const b=e.target.closest('[data-subj]');if(b)chooseSubject(b.dataset.subj)});
+$('#subjDlg').addEventListener('cancel',e=>{if(subjectRequired)e.preventDefault()});
+$('#subjCancel').onclick=()=>{$('#subjDlg').close();$('#subjBtn').focus()};
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(allowedSubject(id))chooseSubject(id,true)});
+
+render();
+const resolved=resolveSubject(HERE,location.hash,store.get(SS,SUBJ));
+if(resolved)chooseSubject(resolved,true);else openSubjects(true);
+</script>
+</body>
+</html>
