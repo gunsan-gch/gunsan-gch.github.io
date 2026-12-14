@@ -491,14 +491,14 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
       <span><kbd>F7</kbd></span><span>편집 용지</span>
       <span><kbd>F5</kbd></span><span>표 안에서 셀 블록 선택</span>
       <span><kbd>Shift</kbd>+<kbd>Esc</kbd></span><span>머리말·각주 편집에서 본문으로 나오기</span>
-      <span><kbd>F5</kbd> (PowerPoint)</span><span>슬라이드 쇼 시작 · 한글에서는 셀 블록이니 주의!</span>
+      <span><kbd>F5</kbd> (파워포인트)</span><span>슬라이드 쇼 시작 · 한글에서는 셀 블록이니 주의!</span>
     </div>
-    <p style="font-size:.85rem;color:var(--muted)"><kbd>Ctrl</kbd>+<kbd>N</kbd>,<kbd>P</kbd> 처럼 쉼표가 있으면 <b>Ctrl+N을 눌렀다 떼고</b> P를 누르세요.</p>
+    <p style="font-size:.85rem;color:var(--muted)"><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>P</kbd>처럼 쉼표가 있으면 <b>Ctrl+N을 눌렀다 떼고</b> P를 누르세요.</p>
     <h3 style="margin:18px 0 8px;font-size:1rem">실습 파일</h3>
     <div class="dls" id="dlsHelp"></div>
-    <p style="font-size:.82rem;color:var(--muted);margin-top:14px">진행 기록은 <b>반·번호별로 이 PC</b>에 저장돼요. 다른 PC에서는 이어지지 않아요. 다음 시간에 같은 PC에서 내 반·번호를 고르면 이어서 할 수 있어요.</p>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:14px">진행 기록은 <b>반·번호별로 이 PC</b>에 저장돼요. 다른 과목과 반·번호는 공유하고, 진도는 과목마다 따로 저장돼요.</p>
     <button class="btn" id="resetBtn" style="background:#fdecec;color:#b42318">↺ 내 기록 처음부터</button>
-    <button class="btn" id="wipeBtn" style="margin-top:8px;background:#f1f3f8;color:#475467">🧹 이 PC의 학생 기록 모두 지우기 (선생님용)</button>
+    <button class="btn" id="wipeBtn" style="margin-top:8px;background:#f1f3f8;color:#475467">🧹 이 PC의 워드 학생 기록 모두 지우기 (선생님용)</button>
   </div>
 </dialog>
 
@@ -561,7 +561,7 @@ const M=[
 {icon:'🔲',title:'쪽 테두리',sub:'문서 바깥에 이중선 테두리 두르기',imgs:['c1'],
  paths:[['쪽','쪽 테두리/배경','테두리 탭']],
  dlg:[{t:'쪽 테두리/배경',tabs:['테두리','배경'],on:['테두리'],rows:[['종류','이중 실선 ═'],['굵기','0.5mm'],['적용','모두 (네 방향)'],['위치','쪽 기준'],['간격','왼·오른·위·아래 모두 5mm']]}],
- steps:['본문 아무 곳이나 클릭',`<b>쪽 → 쪽 테두리/배경</b> 열기`,'이중 실선 · 0.5mm 고르고 <b>[모두]</b> 버튼 누르기','<b>쪽 기준</b> 선택, 간격 네 칸 모두 <b>5mm</b> → 설정'],
+ steps:['본문 아무 곳이나 클릭',`<b>쪽 → 쪽 테두리/배경</b> 열기`,'이중 실선 · 0.5mm 고르고 <b>[모두]</b> 누르기','<b>쪽 기준</b> · 간격 네 칸 모두 <b>5mm</b> → 설정'],
  tip:'선만 고르고 <b>[모두]</b>를 안 누르면 테두리가 안 생겨요!',
  help:[['글자 주변에만 네모가 생겼어요','문단 테두리를 넣은 거예요. '+K('Ctrl+Z')+' 후 <b>쪽</b> 메뉴에서 다시!']]},
 
@@ -640,7 +640,7 @@ const M=[
    ['#배경 · 글자'],['제목 행','보라 25% 어둡게 + 한컴 윤고딕 760 하양',C.purple25],['합계 행','하양 15% 어둡게 + 진하게',C.white15]]}],
  steps:['표가 없으면 4칸×6줄 만들고 <b>아래 데이터 복사</b>',`표 전체 선택(${K('F5')} 3번) → ${K('P')} 크기 · 글자처럼 취급 · 안 여백`,`${K('H')} 셀 높이 같게 → 정렬: <b>숫자 두 열은 오른쪽</b>, 나머지 가운데`,`${K('L')} 테두리 → <b>합계 행 위 이중선은 마지막에</b>`,'제목 행 · 합계 행 배경색과 글자 꾸미기','표 밖 문단에 커서 → 표 가운데 정렬'],
  tip:'합계 위 이중선을 먼저 하면 덮어써져요. <b>맨 마지막</b>에!',
- help:[['정렬 규칙이 헷갈려요','<b>길이가 같으면 가운데</b>(연도, 비중) · <b>길이가 다른 숫자는 오른쪽</b>(사용자, 가입자 — 합계까지 포함하면 길이가 달라요) · 제목 행과 “합계” 칸은 가운데.'],['숫자가 두 줄로 나뉘어요','표 너비 78~80mm 안에서 <b>열 너비</b>를 넓혀 보세요.'],['표 가운데 정렬했는데 숫자만 움직여요','커서가 셀 안에 있어서 그래요. 표 <b>바깥</b> 문단에서 정렬하세요.']],
+ help:[['정렬 규칙이 헷갈려요','제목 행·‘합계’와 <b>자릿수가 같은 열</b>(연도·비중)은 가운데, <b>자릿수가 다른 숫자</b>(사용자·가입자)는 오른쪽이에요.'],['숫자가 두 줄로 나뉘어요','표 너비 78~80mm 안에서 <b>열 너비</b>를 넓혀 보세요.'],['표 가운데 정렬했는데 숫자만 움직여요','커서가 셀 안에 있어서 그래요. 표 <b>바깥</b> 문단에서 정렬하세요.']],
  extra:'table'},
 
 {icon:'➕',title:'블록 계산식',sub:'합계는 계산기 말고 한글이!',imgs:['c11'],
@@ -662,7 +662,7 @@ const M=[
  paths:[['표에서 영역 블록','차트 만들기'],['비중 계열 우클릭','차트 종류 변경'],['비중 계열 우클릭','계열 속성','보조 축'],['제목 · 축 · 범례 클릭','글자 크기']],
  dlg:[{t:'차트 설정',tabs:['계열'],rows:[['데이터','제목 행 + 2021~2023년 (2020 · 합계 ✕)'],['자급제 사용자','묶은 세로 막대'],['전체 가입자','묶은 세로 막대'],['비중','표식 있는 꺾은선 + 보조 축'],['차트 제목','자급제 이용 현황'],['값 축 · 항목 축 · 보조 값 축 · 범례','9pt · 범례 아래']]},
       {t:'개체 속성 (차트 바깥 테두리)',tabs:['기본','여백/캡션'],on:['기본','여백/캡션'],rows:[['너비 × 높이','80mm × 75mm · 크기 고정'],['본문과의 배치','자리 차지'],['가로','단 · 가운데 · 0mm'],['세로','문단 · 위 · 0mm'],['바깥 여백','위 5mm · 아래 8mm']]}],
- steps:['캡션 밖으로 나와서, 표에서 <b>제목 행 + 2021~2023년</b> 블록 (2020 · 합계 빼기)','블록 그대로 <b>차트 만들기</b> → 묶은 세로 막대형','<b>비중</b>만 꺾은선으로 바꾸고 <b>보조 축</b> 연결','차트 제목에 <b>자급제 이용 현황</b> 입력 → 글자 크기 조절','값 축 · 항목 축 · 보조 값 축 · 범례를 하나씩 → <b>9pt</b> · 범례 아래','차트를 <b>표 아래 줄</b>에 두고 <b>바깥 테두리</b> → 개체 속성 크기 · 위치'],
+ steps:['표에서 <b>제목 행 + 2021~2023년</b>만 블록 (2020·합계 제외)','블록 그대로 <b>차트 만들기</b> → 묶은 세로 막대형','<b>비중</b>만 꺾은선으로 바꾸고 <b>보조 축</b> 연결','차트 제목 <b>자급제 이용 현황</b> 입력 · 글자 크기 조절','값 축 · 항목 축 · 보조 값 축 · 범례를 하나씩 <b>9pt</b> · 범례 아래','차트를 <b>표 아래 줄</b>에 두고 <b>바깥 테두리</b> → 개체 속성'],
  tip:'차트 <b>안쪽</b> = 계열·축 / <b>바깥 테두리</b> = 크기·위치!',
  help:[['2020년이나 합계가 차트에 들어갔어요',K('Ctrl+Z')+' 후 블록을 다시! <b>2020년 행과 합계 행은 빼고</b> 선택해요.'],['떨어진 행을 같이 고르고 싶어요','제목 행을 블록한 뒤 '+K('Ctrl')+'을 누른 채 2021~2023년 행을 드래그해요.'],['차트 데이터 편집에 붙여넣기가 안 돼요','붙여넣기 대신 <b>표에서 영역을 블록</b>하고 차트 만들기로 해요.'],['막대까지 다 꺾은선이 됐어요',K('Ctrl+Z')+' 후 <b>비중 계열 하나만</b> 클릭하고 바꾸세요.'],['선이 바닥에 붙어 있어요','비중을 <b>보조 축</b>에 연결하지 않았어요.'],['글자 크기가 한꺼번에 안 바뀌어요','값 축 → 항목 축 → 보조 값 축 → 범례 <b>하나씩</b> 클릭해서 바꿔요.']],
  extra:'chart'},
@@ -685,16 +685,16 @@ const M=[
 {icon:'⬇️',title:'꼬리말',sub:'아래 가운데에 파란 글씨',imgs:['c16'],
  paths:[['쪽','머리말/꼬리말','Ctrl+N,H']],
  dlg:[{t:'머리말/꼬리말',tabs:[],rows:[['종류','꼬리말'],['위치','양 쪽']],btn:'만들기'},{t:'글자 모양 · 정렬',tabs:[],rows:[['내용','상공일보'],['글꼴','한컴산뜻돋움'],['크기 · 속성','10pt · 진하게'],['글자 색','하늘색 25% 어둡게',C.sky25],['정렬','가운데']]}],
- steps:[`${K('Ctrl+N,H')} → 종류를 <b>꼬리말</b>로 바꾸고 · 위치 <b>양 쪽</b> → <b>만들기</b>`,`<b>상공일보</b> 입력 → 그 글자 블록 → ${K('Alt+L')}`,`가운데 정렬 → ${K('Shift+Esc')} → ${K('Ctrl+S')} 저장`],
+ steps:[`${K('Ctrl+N,H')} → 종류 <b>꼬리말</b> · 위치 <b>양 쪽</b> → <b>만들기</b>`,`<b>상공일보</b> 입력 → 그 글자 블록 → ${K('Alt+L')}`,`가운데 정렬 → ${K('Shift+Esc')} → ${K('Ctrl+S')} 저장`],
  tip:'제목은 50%, 꼬리말은 <b>25%</b> 어둡게! 헷갈리지 마세요.',
  help:[['머리말이 만들어졌어요','창에서 종류를 <b>꼬리말</b>로 바꿨는지 확인! '+K('Ctrl+Z')+' 후 다시 해요.'],['쪽 번호가 가운데로 갔어요','쪽 번호 위치를 다시 <b>오른쪽 아래</b>로 지정하세요.']]},
 
-{icon:'📢',title:'업무 보고',sub:'PPT 1장으로 결론부터 보고하기',imgs:['slide-done'],goalLabel:'이렇게 보고하면 돼요',app:'한글 · PowerPoint',
- paths:[['한글','파일','미리 보기'],['한글 차트 바깥 테두리 클릭','Ctrl+C'],['PowerPoint 점선 칸 클릭','Ctrl+V'],['PowerPoint','슬라이드 쇼','F5']],dlg:[],
- steps:[`한글: 미리 보기로 <b>A4 1쪽</b> 확인 → ${K('Ctrl+S')}`,'<b>보고 템플릿.pptx</b> 받아서 PowerPoint로 열기','제목 아래에 <b>내 반 · 번호 · 이름</b> 쓰기',`한글 차트 클릭 → ${K('Ctrl+C')} → PPT 점선 칸에 ${K('Ctrl+V')}`,'아래에서 <b>숫자 3줄 + 결론</b> 완성 → PPT에 옮기기',`${K('F5')} 슬라이드 쇼 → <b>30초 보고</b> → ${K('Ctrl+S')}`],
+{icon:'📢',title:'업무 보고',sub:'PPT 1장으로 결론부터 보고하기',imgs:['slide-done'],goalLabel:'이렇게 보고하면 돼요',app:'한글 · 파워포인트',
+ paths:[['한글','파일','미리 보기'],['한글 차트 바깥 테두리 클릭','Ctrl+C'],['파워포인트 점선 칸 클릭','Ctrl+V'],['파워포인트','슬라이드 쇼','F5']],dlg:[],
+ steps:[`한글: 미리 보기로 <b>A4 1쪽</b> 확인 → ${K('Ctrl+S')}`,'<b>보고 템플릿.pptx</b> 받아서 파워포인트로 열기','제목 아래에 <b>내 반 · 번호 · 이름</b> 쓰기',`한글 차트 클릭 → ${K('Ctrl+C')} → PPT 점선 칸에 ${K('Ctrl+V')}`,'아래에서 <b>숫자 3줄 + 결론</b> 완성 → PPT에 옮기기',`${K('F5')} 슬라이드 쇼 → <b>30초 보고</b> → ${K('Ctrl+S')}`],
  note:'한 동작 하고 → 여기서 한 줄 체크!',
  tip:'보고는 <b>결론 먼저!</b> “결론부터 말씀드리면…”으로 시작해요.',
- help:[['차트가 안 붙어요','차트 <b>바깥 테두리</b>를 한 번 클릭하고 복사하세요. 그래도 안 되면 <b>차트 그림</b>을 받아 PPT에서 <b>삽입 → 그림</b>.'],['한글을 다 못 끝냈어요','괜찮아요! <b>된 데까지</b> 보고하는 것도 업무예요. 차트가 없으면 표를 붙이세요.'],['템플릿이 안 열려요','PowerPoint에서 <b>새 프레젠테이션</b> → 제목과 차트, 숫자 3줄을 직접 넣어도 돼요.']],
+ help:[['차트가 안 붙어요','차트 <b>바깥 테두리</b>를 한 번 클릭하고 복사하세요. 그래도 안 되면 <b>차트 그림</b>을 받아 파워포인트에서 <b>삽입 → 그림</b>.'],['한글을 다 못 끝냈어요','괜찮아요! <b>된 데까지</b> 보고하는 것도 업무예요. 차트가 없으면 표를 붙이세요.'],['템플릿이 안 열려요','파워포인트에서 <b>새 프레젠테이션</b> → 제목과 차트, 숫자 3줄을 직접 넣어도 돼요.']],
  extra:'report',stamp:'보고',next:'📢 보고 완료!'}
 ];
 
@@ -758,7 +758,7 @@ const FLOW={
   <div class="mw"><div class="mt">스타일 편집하기</div><div class="mb mcol">
     <div class="mrow">스타일 이름 <span class="minp">개요 1</span></div>
     <div class="mrow"><span class="mbtn tgt" data-p="3">문단 모양…</span>&nbsp;<span class="mbtn tgt" data-p="4">글자 모양…</span>&nbsp;<span class="mbtn pri tgt" data-p="5">설정</span></div></div></div>
-  <p>③ 문단 모양: 왼쪽 여백 <b>0pt</b> → ④ 글자 모양: <b>한컴 윤고딕 740 · 11pt · 진하게</b> → ⑤ 설정<br>개요 2는 <b>③ 왼쪽 여백 15pt만</b> 바꾸고 글자 모양은 건드리지 않아요 (15pt만 바꾸기)</p></div>
+  <p>③ 문단 모양: 왼쪽 여백 <b>0pt</b> → ④ 글자 모양: <b>한컴 윤고딕 740 · 11pt · 진하게</b> → ⑤ 설정<br>개요 2는 <b>③ 왼쪽 여백 15pt만</b> 바꾸고 글자 모양은 건드리지 않아요.</p></div>
 ${styleAddHTML()}
 <div class="fp"><h4><b>C</b>문단에 적용하기</h4>
   <div class="mrow">적용할 문단 클릭 → ${k('F6')} → 목록에서 스타일 클릭 → <span class="mbtn pri">설정</span></div>
@@ -933,7 +933,7 @@ function extraHTML(x){
   case 'report':{
     const f=(k,w)=>`<input class="ri ${repOk(k)}" data-r="${k}" value="${esc(S.rep[k])}" inputmode="decimal" aria-label="숫자 칸" style="${w?`width:${w}px`:''}">`;
     return `<section class="card extra gx"><div class="xhead"><h2>📂 보고 준비물</h2></div>
-    <div class="dls"><a class="dl" href="files/report-template.pptx" download="보고_템플릿.pptx"><span class="ic">📊</span><span>보고 템플릿.pptx<small>PowerPoint 1장짜리</small></span></a>
+    <div class="dls"><a class="dl" href="files/report-template.pptx" download="보고_템플릿.pptx"><span class="ic">📊</span><span>보고 템플릿.pptx<small>파워포인트 1장짜리</small></span></a>
     <a class="dl" href="img/chart.png" download="차트.png"><span class="ic">🖼</span><span>차트 그림<small>한글 차트가 안 붙을 때만</small></span></a></div>
     <button class="slideprev" data-goal="slide-empty" aria-label="템플릿 크게 보기">${slideHTML(false)}</button></section>
     <section class="card extra gx"><div class="xhead"><h2>🔢 숫자 3줄 + 결론</h2><button class="btn" data-copy="rep">📋 복사</button></div>
@@ -1101,7 +1101,7 @@ function resetAll(){
 $('#resetBtn').onclick=$('#resetTop').onclick=resetAll;
 $('#wipeBtn').onclick=()=>{
   const list=savedStudents();
-  if(!confirm(`이 PC에 저장된 학생 기록 ${list.length}명분을 모두 지울까요? 되돌릴 수 없어요.`))return;
+  if(!confirm(`이 PC에 저장된 워드 학생 기록 ${list.length}명분을 모두 지울까요? (다른 과목 기록은 그대로예요) 되돌릴 수 없어요.`))return;
   list.forEach(id=>store.del(localStorage,KEY+id));store.del(localStorage,WHO);store.del(sessionStorage,WHO_TAB);
   who=null;S=fresh();quiz=null;$('#helpDlg').close();go(0);openWho();toast('이 PC의 학생 기록을 모두 지웠어요');
 };
@@ -1162,7 +1162,7 @@ function infoHTML(){return `<div class="minfo">
   <section><h3>📐 문제지 첫 장 · 공통 지시</h3><ul><li>용지 A4 세로 · 왼쪽·오른쪽 20mm · 위·아래·머리말·꼬리말 10mm · 기타 0mm</li><li>본문 <b>2단</b> · 간격 8mm · 구분선 실선 0.12mm</li><li>색은 <b>‘기본’ 테마</b> 색상표에서</li><li>지시가 없는 것은 <b>기본값 그대로</b> (마음대로 꾸미지 않기)</li></ul></section>
   <section><h3>🔢 표 정렬 규칙 (외우기!)</h3><ul><li>제목 행 · ‘합계’ 칸 → <b>가운데</b></li><li>나머지는 <b>열(세로줄)마다</b> 따로 비교해요</li><li>길이가 <b>같은</b> 글자·숫자 → <b>가운데</b></li><li>길이가 <b>다른 숫자</b> → <b>오른쪽</b></li><li>길이가 <b>다른 글자</b> → <b>왼쪽</b></li></ul></section>
   <section><h3>⚠️ 자주 틀리는 곳</h3><ul><li>스페이스바로 위치 맞추기 → <b>여백 숫자</b>로</li><li>날짜·쪽 번호·각주 번호를 <b>직접 타이핑</b></li><li>색에서 ‘50% 어둡게’와 ‘25% 어둡게’ 혼동</li><li>글자 스타일(참고문헌 2)을 문단 전체에 적용</li><li>합계 위 이중선을 먼저 해서 덮어씀</li><li>문제지의 <b>지시사항 글자</b>를 문서에 입력</li></ul></section>
-  <section class="wide"><h3>🏆 마스터 순서</h3><ul><li><b>1회차</b>: 1~16번을 입력 내용을 보면서 따라 하기</li><li><b>2회차</b>: ↺ 초기화 후, 입력 내용을 <b>숨기고</b> 막힐 때만 펴 보기</li><li><b>3회차</b>: ② 단축키 퀴즈 10점 → ③ 실전 모의를 <b>30분 안에, 힌트 0번</b></li></ul></section></div>
+  <section class="wide"><h3>🏆 마스터 순서</h3><ul><li><b>1번째</b>: 1~16번을 입력 내용을 보면서 따라 하기</li><li><b>2번째</b>: ↺ 초기화 후 입력 내용을 <b>숨기고</b> 막힐 때만 펼쳐 보기</li><li><b>3번째</b>: ② 단축키 퀴즈 10점 → ③ 실전 모의를 <b>30분 안에, 힌트 0번</b></li></ul></section></div>
   <p class="mnote">시험 형식은 이 페이지의 문제 PDF(대한상공회의소 워드프로세서 실기 B형) 기준이에요. 실제 시험은 문서와 숫자가 바뀌어 나와요.</p>`}
 function quizHTML(){
   if(!quiz)return `<div class="qcard"><p class="qq">단축키 퀴즈 ${QUIZ_N}문제</p><p>기능을 보고 맞는 단축키를 골라요.<br>내 최고 점수: <b>${S.quizBest||0}/${QUIZ_N}</b></p><button class="bnext go" data-quiz="start">시작 →</button></div>`;
@@ -1175,7 +1175,7 @@ function startQuiz(){const pick=shuffle(KEYS).slice(0,QUIZ_N);
   quiz={i:0,score:0,miss:[],picked:null,qs:pick.map(([f,a])=>({f,a,opts:shuffle([a,...shuffle(KEYS.map(x=>x[1]).filter(x=>x!==a)).slice(0,3)])}))}}
 function examHTML(){
   const e=S.exam;
-  if(!e)return `<div class="qcard"><p class="qq">실전 모의 30분</p><p style="text-align:left">① 한글에서 <b>본문 원본</b>을 새로 열고 다른 이름으로 저장해요.<br>② 시작을 누르면 <b>시험지의 지시사항만</b> 보여요(색의 RGB 값만 줄였어요). 입력 내용·그림은 없어요.<br>③ 끝낸 항목을 체크해요. 막히면 <b>힌트</b>(그 조건 화면)를 볼 수 있지만 기록에 남아요.<br>④ 30분이 지나도 계속할 수 있어요(시계가 빨간색으로 넘은 시간을 보여 줘요).<br>⑤ 목표: <b>30분 안에 16개, 힌트 0개</b></p>
+  if(!e)return `<div class="qcard"><p class="qq">실전 모의 30분</p><p style="text-align:left">① 한글에서 <b>본문 원본</b>을 새로 열고 다른 이름으로 저장해요.<br>② 시작을 누르면 <b>시험지의 지시사항만</b> 보여요(색의 RGB 값만 뺐어요). 입력 내용·그림은 없어요.<br>③ 끝낸 항목을 체크해요. 막히면 <b>힌트</b>(그 조건 화면)를 볼 수 있지만 기록에 남아요.<br>④ 30분이 지나도 계속할 수 있어요(시계가 빨간색으로 넘은 시간을 보여 줘요).<br>⑤ 목표: <b>30분 안에 16개, 힌트 0개</b></p>
     ${S.examLog.length?`<p><b>지난 기록</b><br>${S.examLog.slice(-3).map(x=>`${x.d} · ${x.n}/16 · ${mmss(x.ms)} · 힌트 본 조건 ${x.h}개`).join('<br>')}</p>`:''}<button class="bnext go" data-exam="start">시작 →</button></div>`;
   const n=e.c.filter(Boolean).length,h=e.h.filter(Boolean).length,ms=(e.end||Date.now())-e.start,left=30*60e3-ms;
   return `<div class="examhead"><span class="timer ${left<0?'late':''}" id="examClock">${left<0?'+'+mmss(-left):mmss(left)}</span><span><b>${n}/16</b> 완료 · 힌트 본 조건 ${h}개</span>
