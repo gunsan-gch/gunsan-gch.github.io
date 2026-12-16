@@ -449,6 +449,11 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
   .subjc{padding:11px;gap:4px 10px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#subjCancel[hidden]{display:none}
+.subjc.cbtEntry{--subject:#2445a7;color:#182e58;text-decoration:none;background:#f2f6ff;border-color:#bacbf4}
+.cbtEntry:focus-visible,.cbtQuick:focus-visible{outline:3px solid #dc8200;outline-offset:2px}
+.tbtn.cbtQuick{display:inline-flex;align-items:center;justify-content:center;background:#2445a7;color:#fff;text-decoration:none}
+.tbtn.cbtQuick:hover{background:#183373;color:white}
 </style>
 </head>
 <body>
@@ -463,6 +468,7 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
     <button class="tbtn fs" id="fsUp" aria-label="글자 크게">가+</button>
     <button class="tbtn reset" id="resetTop" aria-label="이 회차 처음부터 다시 하기">↺ 초기화</button>
     <button class="tbtn master" id="masterBtn" aria-label="실기 마스터">🎓<span class="wl"> 실기 마스터</span></button>
+    <a class="tbtn cbtQuick" id="cbtLink" href="cbt.html?subject=hangul" target="_blank" rel="noopener" aria-label="현재 회차 자동채점 (새 탭)">자동채점</a>
     <button class="tbtn" id="helpBtn" aria-label="도움말">?</button>
     <button class="tbtn subj" id="subjBtn" aria-haspopup="dialog" aria-controls="subjDlg" aria-label="과목 바꾸기 (워드프로세서 / ITQ 아래한글 / ITQ 엑셀 / ITQ 한글파워포인트)">⇄<span class="wl"> 과목</span></button>
   </div>
@@ -569,6 +575,7 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
     <button class="subjc" data-subj="hangul"><span class="ic" aria-hidden="true">한</span><b>ITQ 아래한글</b><small>한글 2022 / 2020 · 1~3회차 (A · B · C형)</small></button>
     <button class="subjc" data-subj="excel"><span class="ic" aria-hidden="true">📊</span><b>ITQ 엑셀</b><small>MS 엑셀 2021 · 1~3회차 (A · B · C형)</small></button>
     <button class="subjc" data-subj="ppt"><span class="ic" aria-hidden="true">P</span><b>ITQ 한글파워포인트</b><small>MS 파워포인트 2021 · 1~3회차 (A · B · C형)</small></button>
+    <a class="subjc cbtEntry" href="cbt.html?subject=hangul"><span class="ic" aria-hidden="true">✓</span><b>ITQ 실기 자동채점</b><small>파워포인트 · 엑셀 · 아래한글 답안 확인</small></a>
   </div>
   <button class="btn" id="subjCancel" hidden>현재 과목으로 돌아가기</button>
 </div></dialog>
@@ -1396,6 +1403,8 @@ function render(){
   const n=doneCount(),r=rankOf(n);
   $('#rank').innerHTML=`<span class="em">${r[2]}</span>${r[1]} · ${n}/${condN(rk)}`;
   $('#whoChip').textContent=who?whoShort(who):'학생 선택';
+  $('#cbtLink').href='cbt.html?subject=hangul&round='+RK();
+  $('.cbtEntry').href=$('#cbtLink').href;
   $('#roundChip').textContent=S.round?`${T.no}회차 ${T.type}`:'회차';
   bottom();save();
 }

@@ -1,0 +1,245 @@
+import {unpack,message} from './cbt-core.js';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const el=(tag,text,cls)=>{
+  const o=document.createElement(tag);
+  if(text!==undefined)o.textContent=text;
+  if(cls)o.className=cls;
+  return o;
+};
+const subjects={
+  ppt:{name:'파워포인트',ext:'pptx',pages:['표지','목차','텍스트와 동영상','표','차트','도형'],keys:['s1','s2','s3','s4','s5','s6'],load:()=>import('./cbt-ppt.js')},
+  excel:{name:'엑셀',ext:'xlsx',pages:['제1작업','제2작업','제3작업','제4작업'],keys:['t1','t2','t3','t4'],load:()=>import('./cbt-excel.js')},
+  hangul:{name:'아래한글',ext:'hwpx',pages:['스타일','표','차트','수식','그리기','문서 작성 상단','문서 작성 하단'],keys:['q1','q2t','q2c','q3','q4','p3a','p3b'],load:()=>import('./cbt-hangul.js')}
+};
+const q=new URLSearchParams(location.search);
+let sub=Object.hasOwn(subjects,q.get('subject'))?q.get('subject'):'ppt';
+let round=['A','B','C'].includes(q.get('round'))?q.get('round'):'A';
+let item=null,answer=null,result=null,index=0,version=0,busy=false;
+let remaining=3600000,deadline=null;
+const results=$('#results'),status=$('#status'),drop=$('#drop'),model=$('#model');
+const press=(list,test)=>list.forEach(b=>b.setAttribute('aria-pressed',String(test(b))));
+function tick(){
+  if(deadline)remaining=Math.max(0,deadline-Date.now());
+  const t=Math.ceil(remaining/1000);
+  if(t===0)deadline=null;
+  const pad=n=>String(n).padStart(2,'0');
+  $('#time').textContent=t?pad(Math.floor(t/60))+':'+pad(t%60):'시간 종료';
+  $('#time').classList.toggle('late',!t);
+  $('#start').textContent=deadline?'일시 정지':remaining===3600000?'연습 시작':t?'계속하기':'다시 시작';
+  $('#reset').hidden=!deadline&&remaining===3600000;
+}
+function reset(){deadline=null;remaining=3600000;tick()}
+$('#start').onclick=()=>{
+  if(deadline){tick();deadline=null}
+  else {if(!remaining)remaining=3600000;deadline=Date.now()+remaining}
+  tick();
+};
+$('#reset').onclick=()=>{if(confirm('연습 시간을 60분으로 되돌릴까요?'))reset()};
+setInterval(tick,500);
+function view(n){
+  const s=subjects[sub];
+  index=(n+s.keys.length)%s.keys.length;
+  const title=(index+1)+' / '+s.keys.length+'　'+s.pages[index];
+  $('#viewTitle').textContent=title;
+  $('#preview').alt=round+'형 '+s.pages[index]+' 출력 예시';
+  $('#preview').src='img/'+sub+'/'+round.toLowerCase()+'-'+s.keys[index]+'.webp';
+  $('#preview').onerror=()=>{$('#viewTitle').textContent='예시를 불러오지 못했어요. 문제지 PDF를 열어 주세요.'};
+  press($$('#pages button'),b=>Number(b.dataset.n)===index);
+}
+function showLarge(){
+  $('#largeTitle').textContent=$('#preview').alt;
+  $('#big').src=$('#preview').src;
+  $('#large').showModal();
+}
+$('#zoom').onclick=showLarge;
+$('#prev').onclick=()=>view(index-1);
+$('#next').onclick=()=>view(index+1);
+$('#help').onclick=()=>$('#info').showModal();
+$('#print').onclick=()=>window.print();
+let beforePrint='all';
+window.addEventListener('beforeprint',()=>{
+  if(result){beforePrint=$('[data-filter][aria-pressed=true]').dataset.filter;filter('all')}
+});
+window.addEventListener('afterprint',()=>{if(result)filter(beforePrint)});
+$('#again').onclick=()=>{drop.focus();$('#answer').click()};
+function clear(){
+  result=null;
+  results.hidden=true;
+  $('#sections').replaceChildren();$('#comparison').replaceChildren();$('#scores').replaceChildren();
+  $('#resultName').textContent='';
+  status.textContent='';
+}
+function setFile(file){
+  if(busy)return;
+  const ext=subjects[sub].ext;
+  clear();
+  answer=null;
+  $('#answer').value='';
+  if(file){
+    if(!file.name.toLowerCase().endsWith('.'+ext)){
+      status.textContent=/\.hwp$/i.test(file.name)?'한글에서 다른 이름으로 저장 → 한글 표준 문서(.hwpx)를 선택하세요.':'선택한 과목에 맞는 .'+ext+' 파일을 선택하세요.';
+    }else if(!file.size||file.size>125*1024*1024)status.textContent='0바이트보다 크고 125MB 이하인 파일을 골라 주세요.';
+    else answer=file;
+  }
+  $('#filename').textContent=answer?.name||'답안 파일 선택';
+  $('#format').textContent=answer?'다른 파일로 바꾸려면 눌러 주세요.':'.'+ext+' 파일을 여기에 끌어 놓아도 돼요.';
+  $('#grade').disabled=!answer||!item;
+}
+drop.onclick=()=>$('#answer').click();
+$('#answer').onchange=e=>{if(e.target.files.length)setFile(e.target.files[0])};
+for(const event of ['dragover','drop'])window.addEventListener(event,e=>e.preventDefault());
+drop.ondragover=()=>drop.classList.add('over');
+drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{
+  drop.classList.remove('over');
+  if(busy)return;
+  if(e.dataTransfer.files.length!==1){status.textContent='답안은 한 번에 한 개씩 넣어 주세요.';return}
+  setFile(e.dataTransfer.files[0]);
+};
+model.onchange=()=>{clear();$('#clearModel').hidden=!model.files.length};
+$('#clearModel').onclick=()=>{model.value='';model.onchange()};
+const data=new Map();
+async function load(){
+  const v=++version, s=subjects[sub],k=sub,lc=round.toLowerCase();
+  item=null;
+  setFile(null);model.value='';$('#clearModel').hidden=true;
+  $('#refBox').open=false;$('#refBox').hidden=sub!=='ppt';
+  reset();
+  press($$('[data-sub]'),b=>b.dataset.sub===sub);
+  press($$('[data-round]'),b=>b.dataset.round===round);
+  history.replaceState(null,'','?subject='+sub+'&round='+round);
+  $('#answer').accept='.'+s.ext;
+  $('#hint').textContent=sub==='hangul'?'한글에서 한글 표준 문서(.hwpx)로 저장하세요.':s.name+'에서 작업한 파일을 저장하고 선택하세요.';
+  $('#tutorial').href=sub+'.html#'+sub;
+  $('#pdf').href='files/itq-'+sub+'-'+lc+'.pdf';
+  $('#question').textContent='문제를 불러오는 중…';
+  $('#media').replaceChildren();
+  $('#pages').replaceChildren(...s.pages.map((p,i)=>{
+    const b=el('button');b.dataset.n=i;b.setAttribute('aria-label',p+' 예시');b.onclick=()=>view(i);return b;
+  }));
+  view(0);
+  try{
+    if(!data.has(k)){
+      const response=await fetch('cbt-'+k+'.json');
+      if(!response.ok)throw new Error();
+      data.set(k,await response.json());
+    }
+    if(v!==version)return;
+    item=data.get(k)[round];
+    $('#question').textContent=item.title;
+    const assets=sub==='ppt'?[['logo1.jpg','로고1.jpg'],['pic1.jpg','그림1.jpg'],[item.s2.picFile,item.s2.picName],['video.wmv','동영상.wmv']]:sub==='hangul'?[['logo3.jpg','로고3.jpg'],['pic4.jpg','그림4.jpg']]:[];
+    if(!assets.length)$('#media').textContent='문제지의 표를 새 통합 문서에 입력하세요.';
+    for(const [path,name] of assets){
+      const a=el('a',name+' ↓');a.href='files/'+path;a.download=name;$('#media').append(a);
+    }
+    $('#grade').disabled=!answer;
+  }catch{
+    if(v===version){$('#question').textContent='문제 정보를 불러오지 못했어요.';status.textContent='페이지를 새로 고쳐 주세요.'}
+  }
+}
+function change(s,r){
+  if(busy||s===sub&&r===round)return;
+  if((answer||model.files.length||deadline||remaining<3600000)&&!confirm('과목이나 유형을 바꾸면 현재 답안 선택, 결과와 연습 시간이 초기화돼요. 바꿀까요?'))return;
+  sub=s;round=r;load();
+}
+$$('[data-sub]').forEach(b=>b.onclick=()=>change(b.dataset.sub,'A'));
+$$('[data-round]').forEach(b=>b.onclick=()=>change(sub,b.dataset.round));
+const sum=(rows,key)=>rows.reduce((s,r)=>s+(r[key]??0),0);
+const state=r=>r.score===null?'manual':r.score===r.max?'pass':'fail';
+function scores(){
+  const rows=result.groups.flatMap(g=>g.rows),automatic=rows.filter(r=>!r.manual),manual=rows.filter(r=>r.manual);
+  const pending=manual.filter(r=>r.score===null),points=sum(rows,'score');
+  const items=[el('strong',(pending.length?'확인된 점수 ':'연습 점수 ')+points+' / 500점'),
+    el('span','자동 '+sum(automatic,'score')+' / '+sum(automatic,'max')+'점'),
+    el('span','직접 확인 '+sum(manual,'score')+' / '+sum(manual,'max')+'점')];
+  if(pending.length)items.push(el('b','미확인 '+pending.length+'개 · '+sum(pending,'max')+'점 남음'));
+  $('#scores').replaceChildren(...items);
+  result.groups.forEach((g,i)=>{
+    $('#g'+i).textContent=sum(g.rows,'score')+' / '+sum(g.rows,'max')+'점';
+  });
+}
+function filter(mode){
+  press($$('[data-filter]'),b=>b.dataset.filter===mode);
+  let count=0;
+  $$('#sections article').forEach(art=>{
+    let shown=false;
+    art.querySelectorAll('.row').forEach(row=>{
+      row.hidden=mode!=='all'&&!(mode==='manual'?row.dataset.self==='true':row.classList.contains('fail'));
+      if(!row.hidden){shown=true;count++}
+    });
+    art.hidden=!shown;
+  });
+  $('#empty').hidden=!!count;
+}
+$$('[data-filter]').forEach(b=>b.onclick=()=>filter(b.dataset.filter));
+function render(){
+  $('#resultName').textContent=subjects[sub].name+' '+round+'형 · '+item.title;
+  $('#resultTime').textContent=remaining===3600000?'시간을 재지 않은 연습':'연습 시간 '+Math.floor((3600000-remaining)/60000)+'분 '+Math.floor((3600000-remaining)%60000/1000)+'초'+(remaining===0?' 이상':'');
+  const root=$('#sections');root.replaceChildren();
+  if(result.unrelated)root.append(el('p','선택한 문제와 일치하는 내용이 거의 없어요. 과목과 유형, 답안 파일을 다시 확인하세요.','notice'));
+  result.groups.forEach((g,i)=>{
+    const article=el('article'),top=el('div',undefined,'part'),score=el('b'),jump=el('button','예시 보기','jump');
+    score.id='g'+i;
+    jump.onclick=()=>{view(sub==='ppt'?Math.max(0,i-1):sub==='hangul'?[0,1,3,4,5][i]:i);showLarge()};
+    top.append(el('h3',g.name),score,jump);article.append(top);
+    g.rows.forEach(r=>{
+      const row=el('div'),flag=el('span',undefined,'flag'),info=el('div'),points=el('div',undefined,'points'),value=el('span');
+      row.dataset.self=r.manual;
+      const refresh=()=>{
+        row.className='row '+state(r);
+        flag.textContent=r.manual?(r.score===null?'직접 확인':r.score?'직접 ✓':'직접 보완'):r.score===r.max?'일치':'다시 연습';
+        value.textContent=(r.score??'–')+' / '+r.max+'점';
+      };
+      refresh();
+      info.append(el('b',r.title));
+      if(r.hint)info.append(el('p',r.hint));
+      points.append(value);
+      if(r.manual){
+        const select=el('select');select.setAttribute('aria-label',g.name+' '+r.title);
+        for(const [name,v] of [['미확인',''],['맞음','yes'],['보완','no']])select.add(new Option(name,v));
+        select.onchange=()=>{r.score=select.value===''?null:select.value==='yes'?r.max:0;refresh();scores()};
+        points.append(select);
+      }
+      row.append(flag,info,points);article.append(row);
+    });
+    root.append(article);
+  });
+  const empty=el('p','표시할 항목이 없어요.');empty.id='empty';root.append(empty);
+  const comparison=$('#comparison');
+  comparison.hidden=!result.comparison;
+  if(result.comparison){
+    comparison.append(el('h2','모범답안과 도형 비교'),el('p','문구 또는 도형 종류가 같은 개체를 가까운 순으로 연결해요. 위치와 크기는 2mm를 넘는 차이만, 채우기는 직접 지정한 단색 RGB끼리 비교해요. 회전·반전된 그룹의 좌표, 테마 색과 효과는 제외해요. 점수에는 반영되지 않아요.'));
+    if(result.sizeDiff)comparison.append(el('p','두 문서의 슬라이드 크기가 달라요. 크기를 맞춘 뒤 비교하세요.'));
+    for(const row of result.comparison){
+      const d=el('details'),ul=el('ul');
+      d.append(el('summary',row.n+'번 · 위치 비교 '+row.positions+'개 · 색상 비교 '+row.colors+'개 · 확인할 항목 '+row.lines.length+'개'));
+      if(row.extra)ul.append(el('li','학생 답안에서 대응하지 못한 개체 '+row.extra+'개'));
+      for(const s of row.lines)ul.append(el('li',s));
+      if(!ul.childElementCount)ul.append(el('li','비교 가능한 항목에서 차이를 찾지 못했어요.'));
+      d.append(ul);comparison.append(d);
+    }
+    root.before(comparison);
+  }
+  scores();filter('all');results.hidden=false;
+  results.focus({preventScroll:true});results.scrollIntoView({block:'start'});
+}
+$('#grade').onclick=async()=>{
+  if(!answer||!item||busy)return;
+  clear();busy=true;
+  const lock=$$('[data-sub],[data-round],#grade,#drop,#model,#clearModel');
+  lock.forEach(b=>b.disabled=true);
+  status.textContent='이 기기에서 답안을 확인하고 있어요…';
+  try{
+    const chosen=model.files[0];
+    if(chosen&&!/\.pptx$/i.test(chosen.name))message('비교용 모범답안은 PPTX 파일로 선택하세요.');
+    const engine=await subjects[sub].load();
+    result=await engine.grade(await unpack(answer),item,chosen?await unpack(chosen):null);
+    tick();deadline=null;tick();
+    status.textContent='';render();
+  }catch(err){
+    clear();
+    status.textContent=/^[가-힣0-9]/.test(err.message)?err.message:'파일을 분석하지 못했어요. 최신 엣지나 크롬에서 원본 프로그램으로 다시 저장한 파일을 선택해 주세요.';
+    status.focus();
+  }finally{busy=false;lock.forEach(b=>b.disabled=false)}
+};
+load();

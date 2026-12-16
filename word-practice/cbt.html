@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>ITQ 실기 자동채점 · 군산여상 실습실</title>
+<link rel="stylesheet" href="cbt.css">
+<script type="module" src="cbt.js"></script>
+</head>
+<body>
+<header><div class="bar wrap">
+<a href="index.html?subjects" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg>과목 선택</a>
+<div class="school">군산여자상업고등학교 <span>경영실습실</span></div>
+<button id="help">이용 방법</button>
+</div></header>
+<main class="wrap">
+<div class="heading">
+<h1>ITQ 실기 자동채점</h1>
+<span class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 7 9 10 9-3 9-10V6Z M8 12l3 3 5-6"/></svg>답안은 이 기기에서만 분석해요</span>
+</div>
+<nav aria-label="실기 과목">
+<button data-sub="ppt"><b>P</b>파워포인트</button>
+<button data-sub="excel"><b>X</b>엑셀</button>
+<button data-sub="hangul"><b>한</b>아래한글</button>
+</nav>
+<section id="work" aria-label="실기 연습">
+<div class="exam">
+<div class="rounds" aria-label="문제 유형" role="group">
+<button data-round="A">1회차 <strong>A형</strong></button>
+<button data-round="B">2회차 <strong>B형</strong></button>
+<button data-round="C">3회차 <strong>C형</strong></button></div>
+<div class="paper">
+<div class="titleRow"><h2 id="question">문제를 불러오는 중…</h2><a id="pdf" target="_blank" rel="noopener">문제지 PDF ↗</a></div>
+<div class="viewer">
+<button id="prev" aria-label="이전 예시">‹</button>
+<button id="zoom" aria-label="출력 예시 확대"><img id="preview" alt=""><span>확대</span></button>
+<button id="next" aria-label="다음 예시">›</button>
+</div>
+<div class="caption"><span id="viewTitle"></span><div id="pages"></div></div>
+<div class="downloads"><strong>실습 자료</strong><div id="media"></div></div>
+</div>
+</div>
+<aside>
+<section class="timer" aria-label="연습 시간">
+<div><h2>남은 시간</h2><output id="time" role="timer" aria-live="off">60:00</output></div>
+<div class="timerCtrl"><button id="start">연습 시작</button><button id="reset" hidden>시간 초기화</button></div>
+</section>
+<section class="submit">
+<h2>내 답안 채점하기</h2>
+<p id="hint"></p>
+<input type="file" id="answer" hidden>
+<button id="drop" class="drop"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 3h13l8 8v20a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM21 3v9h8M12 22l4 4 8-9"/></svg><b id="filename">답안 파일 선택</b><span id="format"></span></button>
+<details id="refBox"><summary>모범답안과 위치·색상 비교 <small>선택</small></summary>
+<p>같은 유형의 모범 PPTX가 있으면 도형별 차이도 표시해요. 비교 결과는 점수에 포함하지 않아요.</p>
+<input type="file" id="model" aria-label="비교할 모범답안" accept=".pptx"><button id="clearModel">지우기</button>
+</details>
+<button id="grade" class="primary" disabled>채점하기</button>
+<p id="status" role="status" tabindex="-1"></p>
+</section>
+<a id="tutorial" class="learn" target="_blank" rel="noopener">실습 단계별 설명 보기 ↗</a>
+</aside>
+</section>
+<section id="results" hidden tabindex="-1" aria-label="채점 결과">
+<div class="titleRow"><h2 id="resultName"></h2><button id="print">인쇄 · PDF 저장</button></div>
+<p id="resultTime"></p>
+<div id="scores" aria-live="polite"></div>
+<p>자동 확인한 항목과 직접 확인한 항목을 합산해요. 파일에서 판단하기 어려운 부분은 출력 예시와 비교해 주세요.</p>
+<div id="filters"><button data-filter="all" aria-pressed="true">전체</button><button data-filter="fail">다시 연습</button><button data-filter="manual">직접 확인</button></div>
+<div id="sections"></div>
+<section id="comparison" hidden></section>
+<button id="again">답안 바꿔서 다시 채점하기 ↑</button>
+</section>
+<footer>학교 실습용 채점 기준을 사용해요. 실제 ITQ 시험 결과와 다를 수 있어요. 연습이 끝나면 이 탭을 닫아 주세요.</footer>
+</main>
+<dialog id="info"><form method="dialog"><button class="close">닫기 ✕</button></form>
+<h2>실기 연습 방법</h2>
+<ol><li>과목과 유형을 고르고 문제지 PDF와 실습 자료를 여세요.</li>
+<li>시간을 재려면 ‘연습 시작’을 누르세요. 시간이 지나도 채점할 수 있어요.</li>
+<li>컴퓨터에 설치된 프로그램에서 작업한 뒤 PPTX, XLSX, HWPX 형식으로 저장하세요. HWP는 한글에서 HWPX로 다시 저장하세요.</li>
+<li>답안을 선택해서 채점하세요. 결과의 ‘직접 확인’은 예시와 비교해 맞음 또는 보완을 선택하세요.</li></ol>
+<p>띄어쓰기와 줄바꿈을 제외한 문구, 개체와 수식 등 파일에 저장된 정보를 확인해요. 판정이 애매한 항목은 직접 확인으로 남겨요. 시각 효과, 인쇄 결과, 수식의 모든 계산 결과는 따로 확인하세요.</p>
+<p>답안과 결과는 서버에 전송하거나 브라우저에 따로 저장하지 않아요. 페이지를 새로 고치면 선택한 파일과 점수가 사라져요. 결과를 보관하려면 인쇄에서 PDF로 저장하세요.</p></dialog>
+<dialog id="large"><form method="dialog"><button class="close">닫기 ✕</button></form><h2 id="largeTitle"></h2><div class="scroll"><img id="big" alt="출력 예시 확대"></div></dialog>
+<noscript>자동채점은 자바스크립트를 켜야 이용할 수 있어요.</noscript>
+</body></html>
