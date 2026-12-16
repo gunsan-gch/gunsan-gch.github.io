@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="ITQ 엑셀(MS 엑셀 2021) 실기를 3개 회차로 한 단계씩 따라 하며 연습해요.">
 <title>ITQ 엑셀 연습 · 군산여상</title>
+<link rel="stylesheet" href="practice-basics.css?v=1">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -534,6 +535,7 @@ dialog::backdrop{background:rgba(17,24,39,.55)}
 </div></dialog>
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
+<script src="practice-basics.js?v=1"></script>
 <script>
 'use strict';
 const k=s=>s.split(',').map(g=>g.split('+').map(x=>`<kbd>${x}</kbd>`).join('+')).join(', ');
@@ -1349,6 +1351,11 @@ function render(){
   html+=`<div class="grid"><div class="col">${left}${m.extra==='start'?extraHTML('start'):''}${help}</div><div class="col">${todo}</div></div>`;
   if(m.extra==='finish')html+=extraHTML('finish');
   $('#main').innerHTML=html;
+  const basics=document.createElement('div');
+  const anchor=$('#main .hero');
+  if(anchor)anchor.after(basics);
+  else $('#main').prepend(basics);
+  window.showPracticeBasics?.(basics,'excel',RK(),R(),i===0);
   // 상단 지도
   let w=-1;
   $('#map').innerHTML=M.map((x,j)=>{let g='';if(x.w!==w){w=x.w;if(w>=1&&w<=4)g=`<span class="mapg" aria-hidden="true">${w}작업</span>`}
@@ -1523,10 +1530,12 @@ function openWho(){
   ['#wC','#wN'].forEach(q=>$(q).selectedIndex=0);$('#whoGo').disabled=true;$('#whoGo').textContent='시작하기 →';
   if(!$('#whoDlg').open)$('#whoDlg').showModal();
 }
+let linkedRound=new URLSearchParams(location.search).get('round');
 function useStudent(id,quiet){
   who=id;S=loadState(id);quiz=null;
   store.set(localStorage,WHO,id);store.set(sessionStorage,WHO_TAB,id);
   if($('#whoDlg').open)$('#whoDlg').close();
+  if(['A','B','C'].includes(linkedRound)){S.round=linkedRound;linkedRound=null}
   if(S.round){setRound(S.round,true);if(!quiet)toast(`${whoLabel(id)} · ${RD[S.round].no}회차 이어서`)}
   else{render();openRound();if(!quiet)toast(`${whoLabel(id)} 안녕하세요! 회차를 골라요`)}
 }

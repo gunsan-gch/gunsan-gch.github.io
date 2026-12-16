@@ -7,8 +7,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>ITQ 실기 자동채점 · 군산여상 실습실</title>
+<link rel="stylesheet" href="practice-basics.css?v=1">
 <link rel="stylesheet" href="cbt.css?v=2">
-<script type="module" src="cbt.js?v=2"></script>
+<script defer src="practice-basics.js?v=1"></script>
+<script type="module" src="cbt.js?v=3"></script>
 </head>
 <body>
 <header><div class="bar wrap">
@@ -34,6 +36,7 @@
 <button data-round="C">3회차 <strong>C형</strong></button></div>
 <div class="paper">
 <div class="titleRow"><h2 id="question">문제를 불러오는 중…</h2><a id="pdf" target="_blank" rel="noopener">문제지 PDF ↗</a></div>
+<div id="basics"></div>
 <div class="viewer">
 <button id="prev" aria-label="이전 예시">‹</button>
 <button id="zoom" aria-label="출력 예시 확대"><img id="preview" alt=""><span>확대</span></button>

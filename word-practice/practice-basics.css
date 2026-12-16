@@ -1,0 +1,16 @@
+.practiceBasics{--accent:var(--brand,var(--blue,#204cc5));margin:14px 0;border:1px solid var(--line,#d9e1ee);border-radius:12px;background:white;color:var(--ink,#152744);font-size:.94rem;line-height:1.48;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.practiceBasics summary{display:flex;align-items:center;gap:8px;color:var(--accent);padding:13px 16px;cursor:pointer;list-style:none;font-weight:700}
+.practiceBasics summary::-webkit-details-marker{display:none}
+.practiceBasics summary:after{content:"";border-right:2px solid;border-bottom:2px solid;width:7px;height:7px;transform:rotate(45deg);margin:0 3px 4px}
+.practiceBasics[open] summary:after{transform:rotate(225deg);margin:4px 3px 0}
+.practiceBasics summary span{margin-left:auto;white-space:nowrap;font-size:.88em;font-variant-numeric:tabular-nums}
+.practiceBasics label{display:grid;grid-template-columns:18px 6.2em 1fr;gap:10px;border-top:1px solid var(--line,#d9e1ee);padding:9px 16px;align-items:start;cursor:pointer}
+.practiceBasics input{appearance:auto;accent-color:var(--accent);margin:2px 0 0;width:17px;height:17px;cursor:pointer}
+.practiceBasics label:hover{background:var(--brand-l,#f5f8ff)}
+.practiceBasics input:checked+b{color:var(--accent)}
+.practiceBasics :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:580px){
+  .practiceBasics label{grid-template-columns:18px 1fr;gap:2px 9px;padding:10px 12px}
+  .practiceBasics label span{grid-column:2}
+  .practiceBasics summary{padding:12px;gap:6px}
+}

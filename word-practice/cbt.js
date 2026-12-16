@@ -97,7 +97,7 @@ drop.ondrop=e=>{
   if(e.dataTransfer.files.length!==1){status.textContent='답안은 한 번에 한 개씩 넣어 주세요.';return}
   setFile(e.dataTransfer.files[0]);
 };
-const data=new Map();
+const data=new Map(), practiceChecks=new Map();
 async function load(){
   const v=++version, s=subjects[sub],k=sub,lc=round.toLowerCase();
   item=null;
@@ -109,7 +109,10 @@ async function load(){
   history.replaceState(null,'','?subject='+sub+'&round='+round);
   $('#answer').accept=sub==='hangul'?'.hwpx,.hwp':'.'+s.ext;
   $('#hint').textContent=sub==='hangul'?'내 답안 한 개를 선택하세요. 한글 표준 문서(.hwpx)를 권장해요.':'내 답안 파일 한 개만 선택하세요.';
-  $('#tutorial').href=sub+'.html#'+sub;
+  $('#tutorial').href=sub+'.html?round='+round+'#'+sub;
+  const practiceKey=sub+round;
+  if(!practiceChecks.has(practiceKey))practiceChecks.set(practiceKey,{});
+  window.showPracticeBasics?.($('#basics'),sub,round,practiceChecks.get(practiceKey));
   $('#pdf').href='files/itq-'+sub+'-'+lc+'.pdf';
   $('#question').textContent='문제를 불러오는 중…';
   $('#media').replaceChildren();
