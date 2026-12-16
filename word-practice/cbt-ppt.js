@@ -139,7 +139,13 @@ function compare(base,s,i){
   return row;
 }
 
-const face=(n,font)=>['ea','latin'].some(t=>attr(one(n,t),'typeface')===font);
+// The same Windows font can be saved under its Korean or English family
+// name. Keep fixed-width variants (GulimChe, DotumChe) distinct.
+const aliases=new Map([['gulim','굴림'],['dotum','돋움'],['gungsuh','궁서']]);
+const face=(n,font)=>['ea','latin'].some(t=>{
+  const family=attr(one(n,t),'typeface').trim().toLowerCase();
+  return (aliases.get(family)??family)===font;
+});
 const font=(n,name,size)=>face(n,name)&&(!size||+(attr(n,'sz')||1800)===size);
 const transparent=n=>all(n,'clrTo').some(t=>all(t,'alpha').some(a=>val(a)==='0'));
 const rounded=n=>Math.round(n*100)+'%';
@@ -176,15 +182,32 @@ export async function grade(z,T,bank={}){
   });
   add(0,'마스터 하단 로고와 배경 투명',10,ratio(masters,m=>m.logo)/2+ratio(masters,m=>m.clear)/2,'2~6번 레이아웃 또는 마스터 하단의 로고 배경을 투명하게 바꾸세요.');
   add(0,'마스터 제목과 도형',20,ratio(masters,m=>m.correct)*.75+ratio(masters,m=>m.band)*.25,'제목은 돋움 40pt 흰색, 가운데 정렬, 배경 도형은 선 없음으로 지정하세요.');
-  const numbered=s=>all(s.doc,'fld').some(n=>attr(n,'type').toLowerCase()==='slidenum');
+  // A slide-number field may be drawn by the assigned layout. A stock
+  // footer placeholder in a template is not evidence of an enabled footer.
+  const numbered=s=>{
+    const hasNumber=el=>all(el,'fld').some(n=>attr(n,'type').toLowerCase()==='slidenum');
+    const visibleField=o=>o.kind==='sp'&&!enabled(one(o.el,'cNvPr'),'hidden')&&hasNumber(o.el);
+    if(s.obj.some(visibleField))return true;
+    const hidesMaster=d=>/^(0|false|off)$/i.test(attr(d?.documentElement,'showMasterSp'));
+    if(hidesMaster(s.doc))return false;
+    return s.templates.some((doc,i)=>{
+      if(i>0&&hidesMaster(s.templates[0]))return false;
+      return objects(one(doc,'spTree')).some(o=>visibleField(o)&&!one(o.el,'ph')&&
+        o.located&&o.w>0&&o.h>0&&o.x+o.w>0&&o.y+o.h>0&&o.x<f.w&&o.y<f.h);
+    });
+  };
   add(0,'슬라이드 번호',10,(!numbered(a)?1:0)/6+slides.slice(1).filter(numbered).length/6,'첫 장을 제외하고 2~6번에 슬라이드 번호 필드를 넣으세요.');
 
   words(1,'표지 제목',8,[T.s1.art]);
   const cover=a.obj.find(o=>o.kind==='sp'&&one(o.el,'blipFill'))?.el;
-  const art=a.obj.find(o=>has(o.text,T.s1.art))?.el,logo=a.obj.find(o=>o.kind==='pic');
+  const art=a.obj.find(o=>has(o.text,T.s1.art))?.el;
+  // The background picture can be earlier in the shape tree than the logo.
+  const topRight=o=>o.located&&o.w>0&&o.h>0&&o.x+o.w/2>f.w*.7&&o.x+o.w/2<f.w&&
+    o.y+o.h/2>0&&o.y+o.h/2<f.h*.3;
+  const logos=a.obj.filter(o=>o.kind==='pic'&&topRight(o)&&!enabled(one(o.el,'cNvPr'),'hidden'));
   check(1,'표지 그림 채우기와 효과',10,[[cover,'도형에 그림 채우기'],[num(one(cover,'alphaModFix'),'amt')===50000,'투명도 50%'],[num(one(cover,'softEdge'),'rad')===63500,'부드러운 가장자리 5pt']]);
   check(1,'워드아트와 반사',10,[[attr(one(art,'prstTxWarp'),'prst')==='textChevron','갈매기형 수장 위로'],[all(art,'rPr').some(n=>face(n,'굴림')&&enabled(n,'b')),'굴림 굵게'],[one(art,'reflection'),'근접 반사']]);
-  check(1,'오른쪽 위 로고',6,[[logo&&logo.x+logo.w/2>f.w*.7&&logo.y+logo.h/2<f.h*.3,'오른쪽 위에 그림 삽입'],[transparent(logo?.el),'회색 배경 투명']]);
+  check(1,'오른쪽 위 로고',6,[[logos.length>0,'오른쪽 위에 그림 삽입'],[logos.some(o=>transparent(o.el)),'회색 배경 투명']]);
   layout(1,6);
 
   words(2,'목차 문구 4개',16,T.s2.items);

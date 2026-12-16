@@ -7,7 +7,7 @@ const el=(tag,text,cls)=>{
   return o;
 };
 const subjects={
-  ppt:{name:'파워포인트',ext:'pptx',pages:['표지','목차','텍스트와 동영상','표','차트','도형'],keys:['s1','s2','s3','s4','s5','s6'],load:()=>import('./cbt-ppt.js?v=2')},
+  ppt:{name:'파워포인트',ext:'pptx',pages:['표지','목차','텍스트와 동영상','표','차트','도형'],keys:['s1','s2','s3','s4','s5','s6'],load:()=>import('./cbt-ppt.js?v=3')},
   excel:{name:'엑셀',ext:'xlsx',pages:['제1작업','제2작업','제3작업','제4작업'],keys:['t1','t2','t3','t4'],load:()=>import('./cbt-excel.js?v=2')},
   hangul:{name:'아래한글',ext:'hwpx',pages:['스타일','표','차트','수식','그리기','문서 작성 상단','문서 작성 하단'],keys:['q1','q2t','q2c','q3','q4','p3a','p3b'],load:()=>import('./cbt-hangul.js?v=2')}
 };
