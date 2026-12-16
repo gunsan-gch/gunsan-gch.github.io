@@ -131,3 +131,16 @@ body{background:white;font-size:11pt}header,nav,.heading,#work,#filters,#again,#
 #comparison{margin-bottom:18px}
 .notice button{color:var(--blue);margin-left:10px;text-decoration:underline}
 @media print{.notice button{display:none}}
+
+#comparison .positionGuide{margin-top:8px;color:var(--blue);font-size:14px}
+#comparison .positionGuide p:last-child{margin-bottom:13px}
+.tolerance,.layoutPair{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:11px 0}
+.tolerance span{color:var(--muted);background:#f2f6fd;text-align:center;border-radius:6px;font-size:13px;padding:8px 0}
+.tolerance b{display:block;color:var(--ink);font-size:16px}
+.layoutPair{grid-template-columns:1fr 1fr;gap:15px;max-width:780px}
+.layoutPair figure{margin:0;min-width:0}
+.layoutPair figcaption{font-size:14px;font-weight:bold;color:var(--blue);margin-bottom:5px}
+.layoutPair figure+figure figcaption{color:var(--mint)}
+.layoutPair canvas{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+@media(max-width:560px){.layoutPair{gap:8px}.tolerance{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{.layoutPair{break-inside:avoid;max-width:540px}.positionGuide{display:none}}

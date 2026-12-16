@@ -7,7 +7,7 @@ const el=(tag,text,cls)=>{
   return o;
 };
 const subjects={
-  ppt:{name:'파워포인트',ext:'pptx',pages:['표지','목차','텍스트와 동영상','표','차트','도형'],keys:['s1','s2','s3','s4','s5','s6'],load:()=>import('./cbt-ppt.js?v=3')},
+  ppt:{name:'파워포인트',ext:'pptx',pages:['표지','목차','텍스트와 동영상','표','차트','도형'],keys:['s1','s2','s3','s4','s5','s6'],load:()=>import('./cbt-ppt.js?v=4')},
   excel:{name:'엑셀',ext:'xlsx',pages:['제1작업','제2작업','제3작업','제4작업'],keys:['t1','t2','t3','t4'],load:()=>import('./cbt-excel.js?v=2')},
   hangul:{name:'아래한글',ext:'hwpx',pages:['스타일','표','차트','수식','그리기','문서 작성 상단','문서 작성 하단'],keys:['q1','q2t','q2c','q3','q4','p3a','p3b'],load:()=>import('./cbt-hangul.js?v=2')}
 };
@@ -174,8 +174,8 @@ function filter(mode){
     art.hidden=!shown;
   });
   $('#empty').hidden=!!count;
-  $('#comparison').hidden=!result.comparison||mode==='manual'||mode==='fail'&&!result.comparison.some(r=>r.geometry<1);
-  $$('#comparison details').forEach((d,i)=>d.hidden=mode==='fail'&&result.comparison[i].geometry===1);
+  $('#comparison').hidden=!result.comparison||mode==='manual'||mode==='fail'&&!result.comparison.some(r=>r.lines.length||r.extra);
+  $$('#comparison details:not(.positionGuide)').forEach((d,i)=>d.hidden=mode==='fail'&&!result.comparison[i].lines.length&&!result.comparison[i].extra);
 }
 $$('[data-filter]').forEach(b=>b.onclick=()=>filter(b.dataset.filter));
 function render(){
@@ -229,11 +229,28 @@ function render(){
   const comparison=$('#comparison');
   comparison.hidden=!result.comparison;
   if(result.comparison){
-    comparison.append(el('h2','모범답안과 도형 비교'),el('p','문구와 모양이 가까운 개체끼리 연결해 위치·크기가 2mm를 넘게 다르면 표시해요. 위치 차이는 부분 점수에 반영해요. 단색과 테마 채우기의 차이는 참고용이며, 문제에서 지정한 색상은 별도로 채점해요.'));
+    comparison.append(el('h2','모범답안과 도형 비교'),el('p','번호를 누르면 두 배치도와 차이를 볼 수 있어요. 위치와 크기는 각각 3mm까지 모두 인정해요. 지정된 색상만 점수에 반영해요.'));
+    const guide=el('details',undefined,'positionGuide');
+    guide.append(el('summary','부분 점수는 어떻게 계산하나요?'),
+      el('p','위치는 가로와 세로 중 더 큰 차이로, 크기는 너비와 높이 중 더 큰 차이로 계산해요. 모양과 위치, 크기를 따로 평가해요.'));
+    const grid=el('div',undefined,'tolerance');
+    for(const [limit,part] of [['3mm 이내','100%'],['5mm 이내','90%'],['10mm 이내','70%'],['15mm 이내','40%'],['15mm 초과','0%']]){
+      const span=el('span',limit);span.append(el('b',part));grid.append(span);
+    }
+    guide.append(grid,el('p','그림은 원본과 잘라낸 부분을 비교해요. 일반 도형으로 작성한 도식도 문구와 배치 점수를 받을 수 있어요. SmartArt와 애니메이션은 실제 기능을 사용해야 해요.'));
+    comparison.append(guide);
     if(result.sizeDiff)comparison.append(el('p','두 문서의 슬라이드 크기가 달라요. 크기를 맞춘 뒤 비교하세요.'));
     for(const row of result.comparison){
       const d=el('details'),ul=el('ul');
       d.append(el('summary',row.n+'번 · 위치 비교 '+row.positions+'개 · 색상 비교 '+row.colors+'개 · 확인할 항목 '+(row.lines.length+row.extra)+'개'));
+      const maps=el('div',undefined,'layoutPair'),canvases=[];
+      for(const title of ['모범답안 배치','내 답안 배치']){
+        const fig=el('figure'),canvas=el('canvas');canvas.width=576;canvas.height=400;
+        canvas.setAttribute('role','img');canvas.setAttribute('aria-label',row.n+'번 슬라이드 '+title);
+        canvases.push(canvas);fig.append(el('figcaption',title),canvas);maps.append(fig);
+      }
+      const overlap=result.drawComparison(row,result.dimensions,...canvases);
+      d.append(maps,el('p','개체 영역 겹침 '+overlap+'% · 마스터와 글자를 생략한 간략한 배치도예요. 겹침 비율은 참고용이에요.'));
       if(row.extra)ul.append(el('li','학생 답안에서 대응하지 못한 개체 '+row.extra+'개'));
       for(const s of row.lines)ul.append(el('li',s));
       if(!ul.childElementCount)ul.append(el('li','비교 가능한 항목에서 차이를 찾지 못했어요.'));
