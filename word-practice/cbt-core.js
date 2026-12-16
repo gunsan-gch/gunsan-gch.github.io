@@ -1,4 +1,4 @@
-// Read only named XML parts. Never load linked documents, run macros, or decode embedded media.
+// Only read local document parts. Never load links, run macros or play media.
 export const all = (node,name) => node ? Array.from(node.getElementsByTagNameNS('*',name)) : [];
 export const one = (node,name) => node?.getElementsByTagNameNS('*',name)[0];
 export const child = (node,name) => node && Array.from(node.children).find(e=>e.localName===name);
@@ -32,8 +32,7 @@ export async function unpack(file){
     parts.set(name,{method:u(10),compressed:d(20),size:d(24),offset:d(42)});
     i+=46+u(28)+u(30)+u(32);
   }
-  async function xml(name){
-    if(cache.has(name))return cache.get(name);
+  async function bytes(name){
     if(!parts.has(name))return null;
     const {method,compressed,size,offset}=parts.get(name);
     total+=size;
@@ -56,6 +55,12 @@ export async function unpack(file){
       buf.set(value,at);at+=value.length;
     }
     if(at!==size)invalid();
+    return buf;
+  }
+  async function xml(name){
+    if(cache.has(name))return cache.get(name);
+    const buf=await bytes(name);
+    if(!buf)return null;
     const source=buf[0]===255&&buf[1]===254?new TextDecoder('utf-16le').decode(buf):dec.decode(buf);
     if(/<!DOCTYPE|<!ENTITY/i.test(source))invalid();
     const doc=new DOMParser().parseFromString(source,'application/xml');
@@ -75,20 +80,37 @@ export async function unpack(file){
     }
     return map;
   }
-  return {xml,rels,names:[...parts.keys()],has:p=>parts.has(p)};
+  return {xml,rels,bytes,names:[...parts.keys()],has:p=>parts.has(p)};
 }
 export function rubric(names){
   const groups=names.map(name=>({name,rows:[]}));
   const add=(group,title,max,value,hint='')=>{
     const manual=value==null;
-    const score=manual?null:Math.round(max*Number(value));
+    const score=manual?null:Math.min(value<1?max-1:max,Math.round(max*Number(value)));
     if(!manual&&(!Number.isFinite(score)||score<0||score>max))message('채점 항목을 확인하지 못했어요.');
     groups[group].rows.push({title,max,manual,score,hint});
   };
-  const review=(i,title,max,hint)=>add(i,title,max,null,hint);
   const finish=()=>{
     if(groups.flatMap(g=>g.rows).reduce((a,r)=>a+r.max,0)!==500)message('채점표 배점을 확인하지 못했어요.');
     return {groups};
   };
-  return {add,review,finish};
+  const check=(i,title,max,tests)=>{
+    const issues=tests.filter(([ok])=>!ok).map(([,what])=>what);
+    add(i,title,max,1-issues.length/tests.length,issues.length?'확인할 부분 · '+issues.join(' / '):'');
+  };
+  return {add,finish,check};
+}
+
+export const val=n=>attr(n,'val');
+export const enabled=(n,key)=>/^(1|true|on)$/.test(attr(n,key));
+export const chartValues=n=>all(n,'pt').sort((a,b)=>+attr(a,'idx')- +attr(b,'idx')).map(pt=>one(pt,'v')?.textContent);
+export function seriesScore(chart,expected){
+  if(!chart)return 0;
+  const series=all(chart,'ser');
+  return ratio(expected,([name,categories,numbers],i)=>{
+    const actual=series[i],labels=chartValues(one(actual,'cat')),values=chartValues(one(actual,'val'));
+    const numeric=x=>Number(norm(x).replace(/,/g,''));
+    return match(one(one(actual,'tx'),'v')?.textContent,name[0])&&labels.length===categories.length&&values.length===numbers.length&&
+      categories.every((v,j)=>match(labels[j],v)&&values[j]!=null&&Math.abs(numeric(values[j])-numeric(numbers[j]))<0.0001);
+  });
 }

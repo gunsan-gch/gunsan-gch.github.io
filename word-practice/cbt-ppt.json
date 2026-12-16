@@ -178,6 +178,602 @@
         ]
       ],
       "link": "곡선 화살표 연결선 (당뇨병 치료 중 → 체중 감소 효과)"
+    },
+    "model": {
+      "shapes": [
+        [
+          {
+            "kind": "sp",
+            "preset": "snip1Rect",
+            "text": "",
+            "color": "",
+            "box": [
+              0,
+              0,
+              137.583,
+              190.5
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "Anti-ObesityDrug",
+            "color": "",
+            "box": [
+              33.198,
+              68.246,
+              208.77,
+              60.09
+            ]
+          },
+          {
+            "kind": "pic",
+            "preset": "rect",
+            "text": "",
+            "color": "",
+            "box": [
+              230.627,
+              6.94,
+              39.635,
+              13.015
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              102.117,
+              54.908,
+              147.55,
+              10.142
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "homePlate",
+            "text": "1",
+            "color": "#548235",
+            "box": [
+              91.609,
+              40.284,
+              37.642,
+              24.63
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              102.117,
+              88.775,
+              147.55,
+              10.142
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "homePlate",
+            "text": "2",
+            "color": "#548235",
+            "box": [
+              91.609,
+              74.151,
+              37.642,
+              24.63
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              102.117,
+              122.625,
+              147.55,
+              10.142
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "homePlate",
+            "text": "3",
+            "color": "#548235",
+            "box": [
+              91.609,
+              108.001,
+              37.642,
+              24.63
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              102.117,
+              156.339,
+              147.55,
+              10.142
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "homePlate",
+            "text": "4",
+            "color": "#548235",
+            "box": [
+              91.609,
+              141.715,
+              37.642,
+              24.63
+            ]
+          },
+          {
+            "kind": "pic",
+            "preset": "rect",
+            "text": "",
+            "color": "",
+            "box": [
+              28.892,
+              38.863,
+              47.721,
+              42.093
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "비만치료제",
+            "color": "",
+            "box": [
+              132.538,
+              41.88,
+              135,
+              12.824
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "음식섭취내분비조절자",
+            "color": "",
+            "box": [
+              132.538,
+              75.621,
+              135,
+              12.824
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "연령대별성인비만율",
+            "color": "",
+            "box": [
+              132.538,
+              109.7,
+              135,
+              12.824
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "비만치료제주요기전",
+            "color": "",
+            "box": [
+              132.538,
+              143.297,
+              135,
+              12.824
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sp",
+            "preset": "",
+            "text": "Anti-ObesityDrugsWiththeriseinobesi",
+            "color": "",
+            "box": [
+              18.918,
+              41.989,
+              175.419,
+              62.177
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "비만치료제비만치료는섭취열량을줄이고,에너지소비량을늘리는방법권장생활",
+            "color": "",
+            "box": [
+              18.918,
+              109.726,
+              237.331,
+              62.177
+            ]
+          },
+          {
+            "kind": "pic",
+            "preset": "rect",
+            "text": "",
+            "color": "",
+            "box": [
+              206.6,
+              54.422,
+              49.649,
+              38.207
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "",
+            "color": "#548235",
+            "box": [
+              55.365,
+              42.479,
+              102.3,
+              24.117
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "hexagon",
+            "text": "상황",
+            "color": "#A9D18E",
+            "box": [
+              55.365,
+              42.479,
+              102.3,
+              24.117
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "",
+            "color": "#548235",
+            "box": [
+              157.627,
+              42.479,
+              102.3,
+              24.117
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "hexagon",
+            "text": "조절자",
+            "color": "#A9D18E",
+            "box": [
+              157.627,
+              42.479,
+              102.3,
+              24.117
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "round1Rect",
+            "text": "단기반응",
+            "color": "",
+            "box": [
+              15.24,
+              66.596,
+              40.125,
+              67.019
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "round1Rect",
+            "text": "장기반응",
+            "color": "",
+            "box": [
+              15.24,
+              133.615,
+              40.125,
+              25.165
+            ]
+          },
+          {
+            "kind": "graphicFrame",
+            "preset": "",
+            "text": "음식물섭취가예상될때그렐린음식물섭취이후콜레시스토키닌,펩타이드YY,",
+            "color": "",
+            "box": [
+              55.404,
+              66.596,
+              204.523,
+              92.184
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "graphicFrame",
+            "preset": "",
+            "text": "",
+            "color": "",
+            "box": [
+              18.918,
+              43.183,
+              237.331,
+              120.871
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rightArrow",
+            "text": "여성비만증가",
+            "color": "#4472C4",
+            "box": [
+              161.303,
+              57.158,
+              55.102,
+              19.72
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sp",
+            "preset": "round2DiagRect",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              138.03,
+              35.649,
+              129.561,
+              127.487
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "round2DiagRect",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              6.684,
+              35.649,
+              127.784,
+              127.487
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "plus",
+            "text": "최근비만치료제",
+            "color": "#E2F0D9",
+            "box": [
+              159.739,
+              41.2,
+              86.144,
+              14.484
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "식이요법과규칙적운동",
+            "color": "#BDD7EE",
+            "box": [
+              159.739,
+              144.884,
+              86.144,
+              14.009
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "hexagon",
+            "text": "과거비만치료제",
+            "color": "#D9D9D9",
+            "box": [
+              11.08,
+              44.459,
+              65.12,
+              14.484
+            ]
+          },
+          {
+            "kind": "graphicFrame",
+            "preset": "",
+            "text": "",
+            "color": "",
+            "box": [
+              17.487,
+              103.58,
+              106.178,
+              49.611
+            ]
+          },
+          {
+            "kind": "graphicFrame",
+            "preset": "",
+            "text": "",
+            "color": "",
+            "box": [
+              70.129,
+              39.571,
+              69.106,
+              67.737
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "foldedCorner",
+            "text": "시판후실패사례다수발생",
+            "color": "#767171",
+            "box": [
+              17.553,
+              64.146,
+              52.174,
+              27.324
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "star8",
+            "text": "포만감",
+            "color": "#ADB9CA",
+            "box": [
+              197.167,
+              58.444,
+              35.725,
+              33.01
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "flowChartOnlineStorage",
+            "text": "혈압감소",
+            "color": "#EDEDED",
+            "box": [
+              198.741,
+              122.222,
+              60.226,
+              15.828
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "parallelogram",
+            "text": "당뇨병치료중",
+            "color": "#EDEDED",
+            "box": [
+              147.019,
+              94.926,
+              47.138,
+              18.84
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "quadArrow",
+            "text": "GLP-1",
+            "color": "#BDD7EE",
+            "box": [
+              143.081,
+              62.814,
+              44.175,
+              24.269
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "horizontalScroll",
+            "text": "",
+            "color": "#EDEDED",
+            "box": [
+              198.883,
+              94.572,
+              59.943,
+              20.841
+            ]
+          },
+          {
+            "kind": "cxnSp",
+            "preset": "curvedConnector3",
+            "text": "",
+            "color": "#4472C4",
+            "box": [
+              149.374,
+              104.346,
+              0,
+              24.685
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "parallelogram",
+            "text": "체중감소효과",
+            "color": "#EDEDED",
+            "box": [
+              147.019,
+              119.611,
+              47.138,
+              18.84
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "upArrow",
+            "text": "증가",
+            "color": "#A9D18E",
+            "box": [
+              234.725,
+              62.814,
+              30.922,
+              24.269
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "식욕조절호르몬",
+            "color": "",
+            "box": [
+              196.722,
+              99.863,
+              64.265,
+              10.259
+            ]
+          }
+        ]
+      ],
+      "axes": [
+        [
+          "l",
+          "",
+          ""
+        ],
+        [
+          "r",
+          "60",
+          "20"
+        ]
+      ],
+      "label": "line",
+      "crop": [
+        50720,
+        31819,
+        0,
+        35846
+      ],
+      "smart": [
+        {
+          "kind": "matrix1",
+          "style": "3d5",
+          "words": [
+            "비만치료제",
+            "교감신경",
+            "세로토닌",
+            "중독위험",
+            "신경계"
+          ]
+        },
+        {
+          "kind": "funnel1",
+          "style": "3d3",
+          "words": [
+            "식욕억제제",
+            "부작용"
+          ]
+        }
+      ]
     }
   },
   "B": {
@@ -361,6 +957,616 @@
         ]
       ],
       "link": "곡선 화살표 연결선 (개인정보 보호 ↔ 보안 우려)"
+    },
+    "model": {
+      "shapes": [
+        [
+          {
+            "kind": "sp",
+            "preset": "parallelogram",
+            "text": "",
+            "color": "",
+            "box": [
+              0,
+              0,
+              137.583,
+              190.5
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "DigitalWallet",
+            "color": "",
+            "box": [
+              33.198,
+              68.246,
+              208.77,
+              60.09
+            ]
+          },
+          {
+            "kind": "pic",
+            "preset": "rect",
+            "text": "",
+            "color": "",
+            "box": [
+              230.627,
+              6.94,
+              39.635,
+              13.015
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              91.703,
+              54.908,
+              165.421,
+              10.142
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "flowChartDelay",
+            "text": "1",
+            "color": "#548235",
+            "box": [
+              81.195,
+              40.284,
+              31.835,
+              24.63
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              91.703,
+              88.775,
+              165.421,
+              10.142
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "flowChartDelay",
+            "text": "2",
+            "color": "#548235",
+            "box": [
+              81.195,
+              74.151,
+              31.835,
+              24.63
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              91.703,
+              122.625,
+              165.421,
+              10.142
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "flowChartDelay",
+            "text": "3",
+            "color": "#548235",
+            "box": [
+              81.195,
+              108.001,
+              31.835,
+              24.63
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              91.703,
+              156.339,
+              165.421,
+              10.142
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "flowChartDelay",
+            "text": "4",
+            "color": "#548235",
+            "box": [
+              81.195,
+              141.715,
+              31.835,
+              24.63
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "간편결제시스템이란?",
+            "color": "",
+            "box": [
+              114.975,
+              41.88,
+              135,
+              12.824
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "간편결제서비스비교",
+            "color": "",
+            "box": [
+              114.975,
+              75.621,
+              135,
+              12.824
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "간편결제서비스일평균이용현황",
+            "color": "",
+            "box": [
+              114.975,
+              109.7,
+              135,
+              12.824
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "간편결제프로세스",
+            "color": "",
+            "box": [
+              114.975,
+              143.297,
+              135,
+              12.824
+            ]
+          },
+          {
+            "kind": "pic",
+            "preset": "rect",
+            "text": "",
+            "color": "",
+            "box": [
+              14.625,
+              39.83,
+              51.22,
+              49.698
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sp",
+            "preset": "",
+            "text": "DigitalWalletAdigitalwalletisanelec",
+            "color": "",
+            "box": [
+              7.874,
+              41.989,
+              202.32,
+              62.177
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "간편결제시스템간편결제시스템은소비자가자신의신용카드,은행계좌,또는선",
+            "color": "",
+            "box": [
+              7.874,
+              109.726,
+              243.549,
+              62.177
+            ]
+          },
+          {
+            "kind": "pic",
+            "preset": "rect",
+            "text": "",
+            "color": "",
+            "box": [
+              214.956,
+              54.422,
+              49.649,
+              38.207
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "",
+            "color": "#548235",
+            "box": [
+              55.365,
+              42.479,
+              102.3,
+              24.117
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "round1Rect",
+            "text": "카카오페이",
+            "color": "",
+            "box": [
+              15.24,
+              66.596,
+              40.164,
+              30.7
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "teardrop",
+            "text": "핵심강점",
+            "color": "#A9D18E",
+            "box": [
+              55.365,
+              42.479,
+              102.3,
+              24.117
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "",
+            "color": "#548235",
+            "box": [
+              157.627,
+              42.479,
+              102.3,
+              24.117
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "teardrop",
+            "text": "특징",
+            "color": "#A9D18E",
+            "box": [
+              157.627,
+              42.479,
+              102.3,
+              24.117
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "round1Rect",
+            "text": "네이버페이",
+            "color": "",
+            "box": [
+              15.24,
+              97.296,
+              40.164,
+              30.7
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "round1Rect",
+            "text": "토스페이",
+            "color": "",
+            "box": [
+              15.24,
+              127.996,
+              40.164,
+              30.7
+            ]
+          },
+          {
+            "kind": "graphicFrame",
+            "preset": "",
+            "text": "송금/결제및금융서비스확장높은접근성,금융슈퍼앱지향네이버쇼핑특화,포",
+            "color": "",
+            "box": [
+              55.404,
+              66.596,
+              204.523,
+              92.184
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "graphicFrame",
+            "preset": "",
+            "text": "",
+            "color": "",
+            "box": [
+              18.918,
+              43.183,
+              237.331,
+              120.871
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "horizontalScroll",
+            "text": "단위:만건,억원",
+            "color": "#4472C4",
+            "box": [
+              82.481,
+              64.742,
+              66.363,
+              16.228
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sp",
+            "preset": "snip1Rect",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              138.03,
+              35.649,
+              129.561,
+              127.487
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "snip1Rect",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              6.684,
+              35.649,
+              127.784,
+              127.487
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "bevel",
+            "text": "간편결제미이용사유",
+            "color": "#B4C7E7",
+            "box": [
+              164.166,
+              100.034,
+              77.29,
+              14.009
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "chevron",
+            "text": "오프라인",
+            "color": "#D9D9D9",
+            "box": [
+              11.08,
+              41.373,
+              57.5,
+              14.484
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "plaque",
+            "text": "온라인",
+            "color": "#548235",
+            "box": [
+              11.08,
+              89.237,
+              57.5,
+              16.153
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "snip2DiagRect",
+            "text": "개인정보보호",
+            "color": "#EDEDED",
+            "box": [
+              145.639,
+              125.381,
+              47.138,
+              16.123
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "quadArrow",
+            "text": "간편결제이용사유",
+            "color": "#BDD7EE",
+            "box": [
+              159.739,
+              37.411,
+              86.144,
+              24.269
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "horizontalScroll",
+            "text": "",
+            "color": "#EDEDED",
+            "box": [
+              172.839,
+              142.429,
+              59.943,
+              19.055
+            ]
+          },
+          {
+            "kind": "cxnSp",
+            "preset": "curvedConnector3",
+            "text": "",
+            "color": "#4472C4",
+            "box": [
+              201.89,
+              92.178,
+              1.774,
+              63.108
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "snip2DiagRect",
+            "text": "보안우려",
+            "color": "#EDEDED",
+            "box": [
+              212.777,
+              123.607,
+              47.138,
+              16.123
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "이용절차불편",
+            "color": "",
+            "box": [
+              170.678,
+              146.827,
+              64.265,
+              10.259
+            ]
+          },
+          {
+            "kind": "graphicFrame",
+            "preset": "",
+            "text": "",
+            "color": "",
+            "box": [
+              14.03,
+              50.78,
+              112.792,
+              41.7
+            ]
+          },
+          {
+            "kind": "graphicFrame",
+            "preset": "",
+            "text": "",
+            "color": "",
+            "box": [
+              13.913,
+              115.117,
+              112.792,
+              41.7
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "teardrop",
+            "text": "지인추천",
+            "color": "#EDEDED",
+            "box": [
+              208.843,
+              80.572,
+              49.494,
+              16.123
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "flowChartDisplay",
+            "text": "이용편리",
+            "color": "#B4C7E7",
+            "box": [
+              146.896,
+              61.779,
+              51.769,
+              15.006
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "flowChartMagneticTape",
+            "text": "호기심",
+            "color": "#9DC3E6",
+            "box": [
+              147.851,
+              79.954,
+              49.494,
+              17.32
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "적립금",
+            "color": "#B4C7E7",
+            "box": [
+              208.843,
+              61.202,
+              49.494,
+              16.123
+            ]
+          }
+        ]
+      ],
+      "axes": [
+        [
+          "l",
+          "",
+          ""
+        ],
+        [
+          "r",
+          "",
+          "4000"
+        ]
+      ],
+      "label": "bar",
+      "crop": [
+        52222,
+        0,
+        3781,
+        67219
+      ],
+      "smart": [
+        {
+          "kind": "hProcess9",
+          "style": "3d3",
+          "words": [
+            "소비자",
+            "간편결제",
+            "가맹점",
+            "VAN사"
+          ]
+        },
+        {
+          "kind": "default",
+          "style": "3d5",
+          "words": [
+            "소비자",
+            "가맹점간편결제",
+            "PG사",
+            "VAN사",
+            "카드사"
+          ]
+        }
+      ]
     }
   },
   "C": {
@@ -543,6 +1749,615 @@
         ]
       ],
       "link": "곡선 화살표 연결선 (걱정 → 우울)"
+    },
+    "model": {
+      "shapes": [
+        [
+          {
+            "kind": "sp",
+            "preset": "trapezoid",
+            "text": "",
+            "color": "",
+            "box": [
+              0,
+              0,
+              137.583,
+              190.5
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "AlcoholandHealth",
+            "color": "",
+            "box": [
+              33.198,
+              68.246,
+              208.77,
+              60.09
+            ]
+          },
+          {
+            "kind": "pic",
+            "preset": "rect",
+            "text": "",
+            "color": "",
+            "box": [
+              229.891,
+              5.467,
+              39.635,
+              13.015
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              91.703,
+              54.908,
+              165.421,
+              10.142
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "pentagon",
+            "text": "1",
+            "color": "#548235",
+            "box": [
+              81.195,
+              40.284,
+              31.835,
+              24.63
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              91.703,
+              88.775,
+              165.421,
+              10.142
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "pentagon",
+            "text": "2",
+            "color": "#548235",
+            "box": [
+              81.195,
+              74.151,
+              31.835,
+              24.63
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              91.703,
+              122.625,
+              165.421,
+              10.142
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "pentagon",
+            "text": "3",
+            "color": "#548235",
+            "box": [
+              81.195,
+              108.001,
+              31.835,
+              24.63
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "octagon",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              91.703,
+              156.339,
+              165.421,
+              10.142
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "pentagon",
+            "text": "4",
+            "color": "#548235",
+            "box": [
+              81.195,
+              141.715,
+              31.835,
+              24.63
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "알코올이인체에미치는영향",
+            "color": "",
+            "box": [
+              114.975,
+              41.88,
+              135,
+              12.824
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "알코올관련주요질병",
+            "color": "",
+            "box": [
+              114.975,
+              75.621,
+              135,
+              12.824
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "성인알코올의존도추이",
+            "color": "",
+            "box": [
+              114.975,
+              109.7,
+              135,
+              12.824
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "알코올에취약한영역",
+            "color": "",
+            "box": [
+              114.975,
+              143.297,
+              135,
+              12.824
+            ]
+          },
+          {
+            "kind": "pic",
+            "preset": "rect",
+            "text": "",
+            "color": "",
+            "box": [
+              14.625,
+              39.83,
+              51.22,
+              49.698
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sp",
+            "preset": "",
+            "text": "AlcoholandHealthAlcohol,whenconsume",
+            "color": "",
+            "box": [
+              7.874,
+              41.989,
+              202.32,
+              62.177
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "알코올과건강알코올은면역계를억제하여폐렴,결핵을포함한감염및질병에신체",
+            "color": "",
+            "box": [
+              7.874,
+              109.726,
+              243.549,
+              62.177
+            ]
+          },
+          {
+            "kind": "pic",
+            "preset": "rect",
+            "text": "",
+            "color": "",
+            "box": [
+              214.956,
+              54.422,
+              49.649,
+              38.207
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "",
+            "color": "#548235",
+            "box": [
+              55.365,
+              42.479,
+              84.589,
+              24.117
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "snip2DiagRect",
+            "text": "간질환",
+            "color": "",
+            "box": [
+              15.24,
+              66.596,
+              40.164,
+              30.7
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "flowChartDisplay",
+            "text": "발생률특징",
+            "color": "#A9D18E",
+            "box": [
+              55.365,
+              42.479,
+              84.589,
+              24.117
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "",
+            "color": "#548235",
+            "box": [
+              139.954,
+              42.479,
+              119.973,
+              24.117
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "flowChartDisplay",
+            "text": "주요증상및특징",
+            "color": "#A9D18E",
+            "box": [
+              139.954,
+              42.479,
+              119.973,
+              24.117
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "snip2DiagRect",
+            "text": "알코올중독",
+            "color": "",
+            "box": [
+              15.24,
+              97.296,
+              40.164,
+              30.7
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "snip2DiagRect",
+            "text": "알코올성췌장염",
+            "color": "",
+            "box": [
+              15.24,
+              127.996,
+              40.164,
+              30.7
+            ]
+          },
+          {
+            "kind": "graphicFrame",
+            "preset": "",
+            "text": "비교적높은발생률지방간,간염,간경변등간기능손상상당한발생률술에대한의",
+            "color": "",
+            "box": [
+              55.404,
+              66.596,
+              204.523,
+              92.184
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "graphicFrame",
+            "preset": "",
+            "text": "",
+            "color": "",
+            "box": [
+              18.918,
+              43.183,
+              237.331,
+              120.871
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "horizontalScroll",
+            "text": "(단위:%)",
+            "color": "#4472C4",
+            "box": [
+              90.889,
+              63.638,
+              45.13,
+              16.228
+            ]
+          }
+        ],
+        [
+          {
+            "kind": "sp",
+            "preset": "snipRoundRect",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              138.03,
+              35.649,
+              129.561,
+              127.487
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "snipRoundRect",
+            "text": "",
+            "color": "#C5E0B4",
+            "box": [
+              6.684,
+              37.173,
+              127.784,
+              127.487
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "flowChartDocument",
+            "text": "정서변화",
+            "color": "#B4C7E7",
+            "box": [
+              170.163,
+              103.567,
+              65.295,
+              14.009
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "cube",
+            "text": "알코올성치매요인",
+            "color": "#D9D9D9",
+            "box": [
+              32.926,
+              43.967,
+              75.3,
+              17.236
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "homePlate",
+            "text": "40/50대",
+            "color": "#548235",
+            "box": [
+              17.052,
+              110.531,
+              39.456,
+              33.471
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "parallelogram",
+            "text": "걱정",
+            "color": "#EDEDED",
+            "box": [
+              153.638,
+              121.805,
+              47.138,
+              16.696
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "quadArrow",
+            "text": "소뇌의손상",
+            "color": "#BDD7EE",
+            "box": [
+              159.739,
+              37.411,
+              86.144,
+              24.269
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "horizontalScroll",
+            "text": "",
+            "color": "#EDEDED",
+            "box": [
+              205.994,
+              125.222,
+              42.747,
+              29.629
+            ]
+          },
+          {
+            "kind": "cxnSp",
+            "preset": "curvedConnector3",
+            "text": "",
+            "color": "#4472C4",
+            "box": [
+              155.725,
+              130.153,
+              0,
+              19.168
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "parallelogram",
+            "text": "우울",
+            "color": "#EDEDED",
+            "box": [
+              153.638,
+              140.974,
+              47.138,
+              16.696
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "rect",
+            "text": "감정반응저하",
+            "color": "",
+            "box": [
+              199.387,
+              131.06,
+              55.962,
+              17.954
+            ]
+          },
+          {
+            "kind": "graphicFrame",
+            "preset": "",
+            "text": "",
+            "color": "",
+            "box": [
+              14.18,
+              55.249,
+              112.792,
+              41.7
+            ]
+          },
+          {
+            "kind": "graphicFrame",
+            "preset": "",
+            "text": "",
+            "color": "",
+            "box": [
+              53.377,
+              92.165,
+              73.328,
+              70.203
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "star8",
+            "text": "수면장애",
+            "color": "#EDEDED",
+            "box": [
+              202.953,
+              83.286,
+              61.066,
+              16.123
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "snip2DiagRect",
+            "text": "균형감각상실",
+            "color": "#B4C7E7",
+            "box": [
+              146.896,
+              61.761,
+              51.769,
+              15.006
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "plus",
+            "text": "성격변화",
+            "color": "#9DC3E6",
+            "box": [
+              154.294,
+              82.687,
+              36.973,
+              17.32
+            ]
+          },
+          {
+            "kind": "sp",
+            "preset": "pentagon",
+            "text": "기억력저하",
+            "color": "#B4C7E7",
+            "box": [
+              202.953,
+              61.202,
+              61.066,
+              19.611
+            ]
+          }
+        ]
+      ],
+      "axes": [
+        [
+          "l",
+          "",
+          ""
+        ],
+        [
+          "r",
+          "",
+          "1"
+        ]
+      ],
+      "label": "bar",
+      "crop": [
+        52222,
+        0,
+        3781,
+        67219
+      ],
+      "smart": [
+        {
+          "kind": "chevron1",
+          "style": "3d3",
+          "words": [
+            "어린나이",
+            "음주",
+            "위험"
+          ]
+        },
+        {
+          "kind": "VerticalCurvedList",
+          "style": "3d5",
+          "words": [
+            "습관적음주",
+            "과다섭취",
+            "폭음",
+            "장기간과음",
+            "영양결핍"
+          ]
+        }
+      ]
     }
   }
 }

@@ -35,7 +35,7 @@ nav b{display:grid;place-items:center;background:#c14825;color:white;line-height
 .rounds strong{margin-left:3px}
 .paper{padding:22px 26px 20px}
 .titleRow{flex-wrap:wrap}
-.titleRow a,#print,.learn,#again,#clearModel,.jump{font-size:14px;color:var(--blue)}
+.titleRow a,#print,.learn,#again,.jump{font-size:14px;color:var(--blue)}
 .viewer{margin:19px 0 10px;display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:5px;background:#edf1f7;border:1px solid #dee4ef;border-radius:10px;padding:13px 4px}
 #prev,#next{font-size:28px;min-height:48px;line-height:1}
 #zoom{position:relative;display:block;width:100%;aspect-ratio:1.65;background:#fff;cursor:zoom-in;box-shadow:0 2px 6px #1935611a}
@@ -64,11 +64,8 @@ aside{min-width:0}
 .drop svg{width:34px;height:34px;margin-bottom:5px}
 .drop span{font-size:13px;color:var(--muted);font-weight:500}
 .drop b{max-width:100%}
-#refBox{font-size:14px;margin-top:15px;color:#415678}
 summary{font-weight:700;cursor:pointer}
 summary small{font-weight:500;color:var(--muted);margin-left:4px}
-#refBox p{margin:8px 0}
-#model{max-width:80%}
 .primary{width:100%;margin-top:17px;min-height:48px;border-radius:9px;background:var(--blue);color:#fff;font-size:17px}
 .primary:hover:not(:disabled){background:#173b9f;color:white}
 .primary:disabled{opacity:1;color:#63738d;background:#e3eaf5}
@@ -125,3 +122,12 @@ body{background:white;font-size:11pt}header,nav,.heading,#work,#filters,#again,#
 
 .notice{background:#fff2ce;color:#734000;padding:12px 16px;border-radius:8px;margin:10px 0 18px;font-weight:700}
 #resultTime{margin-top:4px}
+#applied:not(:empty){display:inline-block;margin-top:10px;padding:4px 10px;font-size:14px;color:#00654e;background:#e4f6ef;border-radius:7px;font-weight:700}
+#comparison{padding:16px 19px;border:1px solid var(--line);border-radius:12px}
+#comparison details+details{border-top:1px solid var(--line)}
+#comparison summary{cursor:pointer;font-weight:600}
+#comparison ul{padding-left:22px;overflow-wrap:anywhere}
+#comparison li{padding:4px 0}
+#comparison{margin-bottom:18px}
+.notice button{color:var(--blue);margin-left:10px;text-decoration:underline}
+@media print{.notice button{display:none}}

@@ -7,8 +7,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>ITQ 실기 자동채점 · 군산여상 실습실</title>
-<link rel="stylesheet" href="cbt.css">
-<script type="module" src="cbt.js"></script>
+<link rel="stylesheet" href="cbt.css?v=2">
+<script type="module" src="cbt.js?v=2"></script>
 </head>
 <body>
 <header><div class="bar wrap">
@@ -50,13 +50,11 @@
 </section>
 <section class="submit">
 <h2>내 답안 채점하기</h2>
+<div id="applied" role="status"></div>
 <p id="hint"></p>
 <input type="file" id="answer" hidden>
 <button id="drop" class="drop"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 3h13l8 8v20a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM21 3v9h8M12 22l4 4 8-9"/></svg><b id="filename">답안 파일 선택</b><span id="format"></span></button>
-<details id="refBox"><summary>모범답안과 위치·색상 비교 <small>선택</small></summary>
-<p>같은 유형의 모범 PPTX가 있으면 도형별 차이도 표시해요. 비교 결과는 점수에 포함하지 않아요.</p>
-<input type="file" id="model" aria-label="비교할 모범답안" accept=".pptx"><button id="clearModel">지우기</button>
-</details>
+
 <button id="grade" class="primary" disabled>채점하기</button>
 <p id="status" role="status" tabindex="-1"></p>
 </section>
@@ -66,8 +64,9 @@
 <section id="results" hidden tabindex="-1" aria-label="채점 결과">
 <div class="titleRow"><h2 id="resultName"></h2><button id="print">인쇄 · PDF 저장</button></div>
 <p id="resultTime"></p>
+<div id="mismatch"></div>
 <div id="scores" aria-live="polite"></div>
-<p>자동 확인한 항목과 직접 확인한 항목을 합산해요. 파일에서 판단하기 어려운 부분은 출력 예시와 비교해 주세요.</p>
+<p>학교 연습용 점수예요. ‘다시 연습’을 누르면 보완할 항목만 볼 수 있어요.</p>
 <div id="filters"><button data-filter="all" aria-pressed="true">전체</button><button data-filter="fail">다시 연습</button><button data-filter="manual">직접 확인</button></div>
 <div id="sections"></div>
 <section id="comparison" hidden></section>
@@ -79,9 +78,9 @@
 <h2>실기 연습 방법</h2>
 <ol><li>과목과 유형을 고르고 문제지 PDF와 실습 자료를 여세요.</li>
 <li>시간을 재려면 ‘연습 시작’을 누르세요. 시간이 지나도 채점할 수 있어요.</li>
-<li>컴퓨터에 설치된 프로그램에서 작업한 뒤 PPTX, XLSX, HWPX 형식으로 저장하세요. HWP는 한글에서 HWPX로 다시 저장하세요.</li>
-<li>답안을 선택해서 채점하세요. 결과의 ‘직접 확인’은 예시와 비교해 맞음 또는 보완을 선택하세요.</li></ol>
-<p>띄어쓰기와 줄바꿈을 제외한 문구, 개체와 수식 등 파일에 저장된 정보를 확인해요. 판정이 애매한 항목은 직접 확인으로 남겨요. 시각 효과, 인쇄 결과, 수식의 모든 계산 결과는 따로 확인하세요.</p>
+<li>컴퓨터에 설치된 프로그램에서 작업한 뒤 PPTX, XLSX, HWPX 형식으로 저장하세요. 한글은 HWP 5.0 문서도 읽을 수 있어요.</li>
+<li>선택한 유형의 모범답안이 자동으로 적용돼요. 내 답안 한 개만 선택하고 채점하세요. 결과의 ‘직접 확인’은 예시와 비교해 맞음 또는 보완을 선택하세요.</li></ol>
+<p>띄어쓰기와 줄바꿈을 제외한 문구, 개체와 수식 등 파일에 저장된 정보를 확인해요. 판정이 애매한 항목은 직접 확인으로 남겨요. 저장된 수식과 계산값을 확인하며 수식을 다시 실행하지 않아요. 인쇄 모양과 실제 재생 화면은 프로그램에서 확인하세요.</p>
 <p>답안과 결과는 서버에 전송하거나 브라우저에 따로 저장하지 않아요. 페이지를 새로 고치면 선택한 파일과 점수가 사라져요. 결과를 보관하려면 인쇄에서 PDF로 저장하세요.</p></dialog>
 <dialog id="large"><form method="dialog"><button class="close">닫기 ✕</button></form><h2 id="largeTitle"></h2><div class="scroll"><img id="big" alt="출력 예시 확대"></div></dialog>
 <noscript>자동채점은 자바스크립트를 켜야 이용할 수 있어요.</noscript>

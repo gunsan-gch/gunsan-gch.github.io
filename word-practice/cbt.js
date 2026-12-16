@@ -1,4 +1,4 @@
-import {unpack,message} from './cbt-core.js';
+import {unpack} from './cbt-core.js?v=2';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const el=(tag,text,cls)=>{
   const o=document.createElement(tag);
@@ -7,16 +7,16 @@ const el=(tag,text,cls)=>{
   return o;
 };
 const subjects={
-  ppt:{name:'파워포인트',ext:'pptx',pages:['표지','목차','텍스트와 동영상','표','차트','도형'],keys:['s1','s2','s3','s4','s5','s6'],load:()=>import('./cbt-ppt.js')},
-  excel:{name:'엑셀',ext:'xlsx',pages:['제1작업','제2작업','제3작업','제4작업'],keys:['t1','t2','t3','t4'],load:()=>import('./cbt-excel.js')},
-  hangul:{name:'아래한글',ext:'hwpx',pages:['스타일','표','차트','수식','그리기','문서 작성 상단','문서 작성 하단'],keys:['q1','q2t','q2c','q3','q4','p3a','p3b'],load:()=>import('./cbt-hangul.js')}
+  ppt:{name:'파워포인트',ext:'pptx',pages:['표지','목차','텍스트와 동영상','표','차트','도형'],keys:['s1','s2','s3','s4','s5','s6'],load:()=>import('./cbt-ppt.js?v=2')},
+  excel:{name:'엑셀',ext:'xlsx',pages:['제1작업','제2작업','제3작업','제4작업'],keys:['t1','t2','t3','t4'],load:()=>import('./cbt-excel.js?v=2')},
+  hangul:{name:'아래한글',ext:'hwpx',pages:['스타일','표','차트','수식','그리기','문서 작성 상단','문서 작성 하단'],keys:['q1','q2t','q2c','q3','q4','p3a','p3b'],load:()=>import('./cbt-hangul.js?v=2')}
 };
 const q=new URLSearchParams(location.search);
 let sub=Object.hasOwn(subjects,q.get('subject'))?q.get('subject'):'ppt';
 let round=['A','B','C'].includes(q.get('round'))?q.get('round'):'A';
 let item=null,answer=null,result=null,index=0,version=0,busy=false;
 let remaining=3600000,deadline=null;
-const results=$('#results'),status=$('#status'),drop=$('#drop'),model=$('#model');
+const results=$('#results'),status=$('#status'),drop=$('#drop');
 const press=(list,test)=>list.forEach(b=>b.setAttribute('aria-pressed',String(test(b))));
 function tick(){
   if(deadline)remaining=Math.max(0,deadline-Date.now());
@@ -64,6 +64,7 @@ window.addEventListener('afterprint',()=>{if(result)filter(beforePrint)});
 $('#again').onclick=()=>{drop.focus();$('#answer').click()};
 function clear(){
   result=null;
+  $('#mismatch').replaceChildren();
   results.hidden=true;
   $('#sections').replaceChildren();$('#comparison').replaceChildren();$('#scores').replaceChildren();
   $('#resultName').textContent='';
@@ -76,13 +77,13 @@ function setFile(file){
   answer=null;
   $('#answer').value='';
   if(file){
-    if(!file.name.toLowerCase().endsWith('.'+ext)){
-      status.textContent=/\.hwp$/i.test(file.name)?'한글에서 다른 이름으로 저장 → 한글 표준 문서(.hwpx)를 선택하세요.':'선택한 과목에 맞는 .'+ext+' 파일을 선택하세요.';
+    if(!file.name.toLowerCase().endsWith('.'+ext)&&!(sub==='hangul'&&/\.hwp$/i.test(file.name))){
+      status.textContent='선택한 과목에 맞는 .'+ext+' 파일을 선택하세요.';
     }else if(!file.size||file.size>125*1024*1024)status.textContent='0바이트보다 크고 125MB 이하인 파일을 골라 주세요.';
     else answer=file;
   }
   $('#filename').textContent=answer?.name||'답안 파일 선택';
-  $('#format').textContent=answer?'다른 파일로 바꾸려면 눌러 주세요.':'.'+ext+' 파일을 여기에 끌어 놓아도 돼요.';
+  $('#format').textContent=answer?'다른 파일로 바꾸려면 눌러 주세요.':(sub==='hangul'?'.hwpx 또는 .hwp':'.'+ext)+' 파일을 여기에 끌어 놓아도 돼요.';
   $('#grade').disabled=!answer||!item;
 }
 drop.onclick=()=>$('#answer').click();
@@ -96,20 +97,18 @@ drop.ondrop=e=>{
   if(e.dataTransfer.files.length!==1){status.textContent='답안은 한 번에 한 개씩 넣어 주세요.';return}
   setFile(e.dataTransfer.files[0]);
 };
-model.onchange=()=>{clear();$('#clearModel').hidden=!model.files.length};
-$('#clearModel').onclick=()=>{model.value='';model.onchange()};
 const data=new Map();
 async function load(){
   const v=++version, s=subjects[sub],k=sub,lc=round.toLowerCase();
   item=null;
-  setFile(null);model.value='';$('#clearModel').hidden=true;
-  $('#refBox').open=false;$('#refBox').hidden=sub!=='ppt';
+  setFile(null);
+  $('#applied').textContent='';
   reset();
   press($$('[data-sub]'),b=>b.dataset.sub===sub);
   press($$('[data-round]'),b=>b.dataset.round===round);
   history.replaceState(null,'','?subject='+sub+'&round='+round);
-  $('#answer').accept='.'+s.ext;
-  $('#hint').textContent=sub==='hangul'?'한글에서 한글 표준 문서(.hwpx)로 저장하세요.':s.name+'에서 작업한 파일을 저장하고 선택하세요.';
+  $('#answer').accept=sub==='hangul'?'.hwpx,.hwp':'.'+s.ext;
+  $('#hint').textContent=sub==='hangul'?'내 답안 한 개를 선택하세요. 한글 표준 문서(.hwpx)를 권장해요.':'내 답안 파일 한 개만 선택하세요.';
   $('#tutorial').href=sub+'.html#'+sub;
   $('#pdf').href='files/itq-'+sub+'-'+lc+'.pdf';
   $('#question').textContent='문제를 불러오는 중…';
@@ -120,12 +119,13 @@ async function load(){
   view(0);
   try{
     if(!data.has(k)){
-      const response=await fetch('cbt-'+k+'.json');
+      const response=await fetch('cbt-'+k+'.json?v=2');
       if(!response.ok)throw new Error();
       data.set(k,await response.json());
     }
     if(v!==version)return;
     item=data.get(k)[round];
+    $('#applied').textContent='✓ '+round+'형 모범답안 적용됨';
     $('#question').textContent=item.title;
     const assets=sub==='ppt'?[['logo1.jpg','로고1.jpg'],['pic1.jpg','그림1.jpg'],[item.s2.picFile,item.s2.picName],['video.wmv','동영상.wmv']]:sub==='hangul'?[['logo3.jpg','로고3.jpg'],['pic4.jpg','그림4.jpg']]:[];
     if(!assets.length)$('#media').textContent='문제지의 표를 새 통합 문서에 입력하세요.';
@@ -139,7 +139,7 @@ async function load(){
 }
 function change(s,r){
   if(busy||s===sub&&r===round)return;
-  if((answer||model.files.length||deadline||remaining<3600000)&&!confirm('과목이나 유형을 바꾸면 현재 답안 선택, 결과와 연습 시간이 초기화돼요. 바꿀까요?'))return;
+  if((answer||deadline||remaining<3600000)&&!confirm('과목이나 유형을 바꾸면 현재 답안 선택, 결과와 연습 시간이 초기화돼요. 바꿀까요?'))return;
   sub=s;round=r;load();
 }
 $$('[data-sub]').forEach(b=>b.onclick=()=>change(b.dataset.sub,'A'));
@@ -150,8 +150,9 @@ function scores(){
   const rows=result.groups.flatMap(g=>g.rows),automatic=rows.filter(r=>!r.manual),manual=rows.filter(r=>r.manual);
   const pending=manual.filter(r=>r.score===null),points=sum(rows,'score');
   const items=[el('strong',(pending.length?'확인된 점수 ':'연습 점수 ')+points+' / 500점'),
-    el('span','자동 '+sum(automatic,'score')+' / '+sum(automatic,'max')+'점'),
-    el('span','직접 확인 '+sum(manual,'score')+' / '+sum(manual,'max')+'점')];
+    el('span',manual.length?'자동채점 '+sum(automatic,'score')+' / '+sum(automatic,'max')+'점':automatic.length+'개 항목 자동채점 완료')];
+  $('[data-filter=manual]').hidden=!manual.length;
+  if(manual.length)items.push(el('span','직접 확인 '+sum(manual,'score')+' / '+sum(manual,'max')+'점'));
   if(pending.length)items.push(el('b','미확인 '+pending.length+'개 · '+sum(pending,'max')+'점 남음'));
   $('#scores').replaceChildren(...items);
   result.groups.forEach((g,i)=>{
@@ -170,13 +171,30 @@ function filter(mode){
     art.hidden=!shown;
   });
   $('#empty').hidden=!!count;
+  $('#comparison').hidden=!result.comparison||mode==='manual'||mode==='fail'&&!result.comparison.some(r=>r.geometry<1);
+  $$('#comparison details').forEach((d,i)=>d.hidden=mode==='fail'&&result.comparison[i].geometry===1);
 }
 $$('[data-filter]').forEach(b=>b.onclick=()=>filter(b.dataset.filter));
 function render(){
   $('#resultName').textContent=subjects[sub].name+' '+round+'형 · '+item.title;
   $('#resultTime').textContent=remaining===3600000?'시간을 재지 않은 연습':'연습 시간 '+Math.floor((3600000-remaining)/60000)+'분 '+Math.floor((3600000-remaining)%60000/1000)+'초'+(remaining===0?' 이상':'');
   const root=$('#sections');root.replaceChildren();
-  if(result.unrelated)root.append(el('p','선택한 문제와 일치하는 내용이 거의 없어요. 과목과 유형, 답안 파일을 다시 확인하세요.','notice'));
+  if(result.unrelated){
+    const other=result.detected;
+    const notice=el('div',other?'이 답안은 '+other+'형과 일치해요. 아래 점수는 선택한 '+round+'형 기준이에요.':'선택한 문제와 일치하는 내용이 거의 없어요. 과목과 유형, 답안 파일을 확인하세요.','notice');
+    if(other&&other!==round){
+      const action=el('button',other+'형으로 다시 채점하기');
+      action.onclick=async()=>{
+        const keep=answer,elapsed=remaining;
+        round=other;
+        await load();
+        remaining=elapsed;tick();
+        setFile(keep);$('#grade').click();
+      };
+      notice.append(action);
+    }
+    $('#mismatch').append(notice);
+  }
   result.groups.forEach((g,i)=>{
     const article=el('article'),top=el('div',undefined,'part'),score=el('b'),jump=el('button','예시 보기','jump');
     score.id='g'+i;
@@ -192,7 +210,7 @@ function render(){
       };
       refresh();
       info.append(el('b',r.title));
-      if(r.hint)info.append(el('p',r.hint));
+      if(r.hint&&r.score!==r.max)info.append(el('p',r.hint));
       points.append(value);
       if(r.manual){
         const select=el('select');select.setAttribute('aria-label',g.name+' '+r.title);
@@ -208,11 +226,11 @@ function render(){
   const comparison=$('#comparison');
   comparison.hidden=!result.comparison;
   if(result.comparison){
-    comparison.append(el('h2','모범답안과 도형 비교'),el('p','문구 또는 도형 종류가 같은 개체를 가까운 순으로 연결해요. 위치와 크기는 2mm를 넘는 차이만, 채우기는 직접 지정한 단색 RGB끼리 비교해요. 회전·반전된 그룹의 좌표, 테마 색과 효과는 제외해요. 점수에는 반영되지 않아요.'));
+    comparison.append(el('h2','모범답안과 도형 비교'),el('p','문구와 모양이 가까운 개체끼리 연결해 위치·크기가 2mm를 넘게 다르면 표시해요. 위치 차이는 부분 점수에 반영해요. 단색과 테마 채우기의 차이는 참고용이며, 문제에서 지정한 색상은 별도로 채점해요.'));
     if(result.sizeDiff)comparison.append(el('p','두 문서의 슬라이드 크기가 달라요. 크기를 맞춘 뒤 비교하세요.'));
     for(const row of result.comparison){
       const d=el('details'),ul=el('ul');
-      d.append(el('summary',row.n+'번 · 위치 비교 '+row.positions+'개 · 색상 비교 '+row.colors+'개 · 확인할 항목 '+row.lines.length+'개'));
+      d.append(el('summary',row.n+'번 · 위치 비교 '+row.positions+'개 · 색상 비교 '+row.colors+'개 · 확인할 항목 '+(row.lines.length+row.extra)+'개'));
       if(row.extra)ul.append(el('li','학생 답안에서 대응하지 못한 개체 '+row.extra+'개'));
       for(const s of row.lines)ul.append(el('li',s));
       if(!ul.childElementCount)ul.append(el('li','비교 가능한 항목에서 차이를 찾지 못했어요.'));
@@ -226,14 +244,14 @@ function render(){
 $('#grade').onclick=async()=>{
   if(!answer||!item||busy)return;
   clear();busy=true;
-  const lock=$$('[data-sub],[data-round],#grade,#drop,#model,#clearModel');
+  const lock=$$('[data-sub],[data-round],#grade,#drop');
   lock.forEach(b=>b.disabled=true);
   status.textContent='이 기기에서 답안을 확인하고 있어요…';
   try{
-    const chosen=model.files[0];
-    if(chosen&&!/\.pptx$/i.test(chosen.name))message('비교용 모범답안은 PPTX 파일로 선택하세요.');
     const engine=await subjects[sub].load();
-    result=await engine.grade(await unpack(answer),item,chosen?await unpack(chosen):null);
+    const legacy=sub==='hangul'&&await engine.isHwp(answer);
+    const doc=legacy?await engine.parseHwp(answer):await unpack(answer);
+    result=await engine.grade(doc,item,data.get(sub));
     tick();deadline=null;tick();
     status.textContent='';render();
   }catch(err){
